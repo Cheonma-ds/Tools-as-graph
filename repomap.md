@@ -1,9 +1,10 @@
 # Repository Map (`TAG`)
 
-**Version:** `1.05`  
+**Version:** `1.06`  
 **AGY CLI Session ID:** `ea6217b7-9f91-47c0-aa6e-f41f02e92b4f`
 
 ## Changelog
+- `1.06` — Synced `plan.md` (`v1.06`), `docs/eval_protocol.md` (`v1.02`), and `docs/tag_queries.md` (`v1.05`) summaries with `Relate v1.6.0`, Phase 2–3 completion, and Task 8 updates.
 - `1.05` — Added Task 8 specification (`Tasks/task-8.md`) and 300-episode verification artifacts (`audits/task8_smoke_eval.md`, `audits/task8_smoke_eval.json`); updated `docs/tag_queries.md` (`v1.04`) and `scripts/eval_tag.py` summaries for weighted `Q2`/`Q5`, `Q1b` alignment, score-aware fusion, and tightened `Q4` metadata/duplicate replacement.
 - `1.04` — Added Phase 3 evaluation harness (`scripts/eval_tag.py`) and smoke verification artifacts (`audits/phase3_smoke_eval.md`, `audits/phase3_smoke_eval.json`).
 - `1.03` — Flattened `Tasks/task-1..6/task-1..6.md` to `Tasks/task-1..6.md` (removing subfolders) and added `Tasks/task-7.md` for Phase 3 implementation and verification.
@@ -41,7 +42,7 @@ TAG/
 - `.gitignore` — Excludes large raw JSONL trace files (`2.2 GB`), `.venv/`, `cache/`, `stores/`, Python bytecode caches, and Relate runtime lock markers from git history.
 - `repomap.md` — Canonical repository map listing where every file lives, why it sits there, and a one-line summary.
 - `idea_proposal.md` — Original proposal defining Tools as Graphs (TAG), its three consumers (agent, tool author, executor), and why RelateDB fits.
-- `plan.md` — Master validation and build plan reconciling proposal assumptions against corpus audits and specifying Phases 1–5 and Go/No-Go criteria.
+- `plan.md` — Master validation and build plan (`v1.06`) aligned to `Relate v1.6.0` / Ontology `1.2.0`, marking Phases 1–3 `DONE` and specifying Phases 4–5 and Go/No-Go criteria.
 - `relate-1.6.0-release-notes.md` — Verbatim GitHub release notes for Relate `v1.6.0` documenting breaking changes, Cypher conformance, and performance/storage updates.
 
 ### `Tasks/` — Task Specifications & Audit Logs
@@ -55,8 +56,8 @@ TAG/
 - `Tasks/task-8.md` — Task 8 specification and verification record fixing Phase 3's four retrieval/ranking flaws (`Q1b`, `Q2`/`Q5`, score-aware fusion, `Q4` `healthier_alts`) prior to Phase 4.
 
 ### `docs/` — Normative Technical Specs
-- `docs/tag_queries.md` — Finalized `Relate v1.6.0` DDL (`'NONE'` vector index), dual-level + hub graph schema, Ontology `1.2.0` contract, and `Q1`–`Q6` Cypher query pack (updated `v1.04` with weighted `Q2`/`Q5`, `Q1b` trace alignment, and tightened `Q4`).
-- `docs/eval_protocol.md` — Episode-level split rules, baseline regimes (`FDR-Flat`, `FDR-Trace`, `Schema-Only TAG`, `Trace-Enriched TAG`, `FDR-Iterative`), and metric formulas.
+- `docs/tag_queries.md` — Finalized `Relate v1.6.0` DDL (`'NONE'` vector index), dual-level + hub graph schema, Ontology `1.2.0` contract, and `Q1`–`Q6` Cypher query pack (`v1.05` synced with Task 8 queries and `N=500` latencies).
+- `docs/eval_protocol.md` — Episode-level split rules, baseline regimes (`FDR-Flat`, `FDR-Trace`, `Schema-Only TAG`, `Trace-Enriched TAG`, `FDR-Iterative`), and metric formulas (`v1.02` synced with Task 8 and reconciled `D_t`).
 
 ### `audits/` — Empirical Audits & Benchmark Artifacts
 - `audits/to_tool_call_audit.md` — Summary report across all 10 `to-tool-call-datasets` files (244,949 samples, `0%` `outputSchema`, `~69%` `string` params).

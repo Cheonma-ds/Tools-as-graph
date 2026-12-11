@@ -1,9 +1,10 @@
 # TAG Relate Data Model & Cypher Query Pack
 
-**Version:** `1.04`  
+**Version:** `1.05`  
 **AGY CLI Session ID:** `ea6217b7-9f91-47c0-aa6e-f41f02e92b4f`
 
 ## Changelog
+- `1.05` — Updated Section 3 note #3 with Task 8 `N=500` query-conditioned `Q2`/`Q5` P95 latencies and documented `$limit` (`80`) candidate-pool parameterization in `Q1a`/`Q1b`.
 - `1.04` — Synced `Q1b`, `Q2`, `Q4`, and `Q5` Cypher templates with Task 8 fixes in `scripts/eval_tag.py`: aligned `Q1b` (`tool_trace_ft` + `freq_alpha` without destructive seed `error_rate` multiplication), upgraded `Q2` and `Q5` to weighted `$seeds` (`UNWIND $seeds AS s`) with `sum(s.weight * per_seed_w)` consensus and `query_sim` conditioning (`k_bridges = 45`, `k_cold = 40`), and tightened `Q4` `healthier_alts` (`t.call_count >= 5`, `warn_err = 0.30`, `alt_sim_min = 0.92`, returning `alt.name`).
 - `1.03` — Updated relative links to flattened `Tasks/task-6.md`.
 - `1.02` — Aligned schema DDL, ontology contract, and `Q1`–`Q5` notes to **`Relate v1.6.0`** per [task-6.md](../Tasks/task-6.md) and user lock-in: added explicit `` `vector.quantization.type`: 'NONE' `` on `tool_vec` (avoiding `v1.6.0`'s `BINARY` default), updated Ontology Spec to `1.2.0` (requiring `"type": "<REL_TYPE>"` on relationships and `ontology.supported_version` capability key), added confidence/probability predicate pushdown inside `Q2` `SHORTEST 1`, and noted `v1.6.0` read-only `CALL` classification (`r`) and cached fulltext posting lists.
@@ -81,7 +82,7 @@ Where `$ontology_spec` uses schema `https://neo4j.com/docs/ontology-graph-spec/1
 > **Relate `v1.6.0` scoring, read-only & fulltext sanitization notes:**
 > 1. `vector.similarity.cosine` and `db.index.vector.queryNodes` return rebounded cosine similarity in `[0, 1]` (`1.0` = identical, `0.5` = orthogonal). Because `BAAI/bge-small-en-v1.5` concentrates raw cosine similarities in `[0.6, 1.0]`, Relate's rebounded similarity sits mostly in `[0.80, 1.0]`. Exact `'NONE'` scan at `21,468` tools (`384`-dim `FLOAT32`) measures `12.99 ms` P50 / `13.78 ms` P95 (`Q1a-vec`), and `~13.48–14.85 ms` for `Q1-hybrid` (`v1.6.0` cached posting lists).
 > 2. `db.index.fulltext.queryNodes` throws a Lucene `42N06` syntax error on unescaped grouping/operator punctuation (`(`, `)`, `[`, `]`, `:`, `*`, etc.) or empty strings `""`, and returns unbounded rows unless `{limit: $k_ft}` is passed. Every caller **must** sanitize `$safe_query_text = " ".join(re.findall(r"[A-Za-z0-9_]+", raw_query))` and route empty `$safe_query_text` to the vector-only branch (`Q1a-vec` / `Q1b-vec`).
-> 3. **Read-only & `UNWIND` performance rule:** In `Relate v1.6.0`, read-only `CALL { ... }` and `CALL (seed) { ... }` subqueries classify as `r` (usable directly on `--read-only` / MCP `read_cypher`). `WHERE n.id IN $ids` and `*1..2` variable-length expansion trigger full scans (`119–168 ms`); all `Q2`–`Q5` queries below use `UNWIND $ids AS id MATCH (t:Tool {id: id})` and explicit 1–2 hop `CALL (seed) { UNION ALL }` blocks (`1.94–2.39 ms` P95 for `Q2`–`Q4`, `8.18 ms` P95 for `Q5` at `21,468` tools).
+> 3. **Read-only & `UNWIND` performance rule:** In `Relate v1.6.0`, read-only `CALL { ... }` and `CALL (seed) { ... }` subqueries classify as `r` (usable directly on `--read-only` / MCP `read_cypher`). `WHERE n.id IN $ids` and `*1..2` variable-length expansion trigger full scans (`119–168 ms`); all `Q2`–`Q5` queries below use `UNWIND $seeds AS s` / `UNWIND $selected_ids AS tid` index seeks and explicit 1–2 hop `CALL (seed) { UNION ALL }` blocks (Task 8 `N=500` warm P95 at `21,468` tools: `4.98 ms` `Q2`, `3.66 ms` `Q3`, `5.97 ms` `Q4`, `20.23 ms` `Q5` on exact `'NONE'` `.rl` stores). *(In `scripts/eval_tag.py`, `Q1a`/`Q1b` pass `$limit = 80` to fetch an `80`-tool candidate pool before `m_seeds = 8` slicing and score-aware fusion.)*
 
 ### Q1 — Seed Search (Strict Separation of Zero-Trace vs. Trace-Aware Modes)
 

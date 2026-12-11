@@ -1,9 +1,10 @@
 # TAG Evaluation Protocol Specification
 
-**Version:** `1.01`  
-**AGY CLI Session ID:** `1748f71c-a245-48e6-9d47-ff1b7ef480e9`
+**Version:** `1.02`  
+**AGY CLI Session ID:** `ea6217b7-9f91-47c0-aa6e-f41f02e92b4f`
 
 ## Changelog
+- `1.02` — Synced Sections 3–4 with Phase 2/3 & Task 8 (`scripts/eval_tag.py`): clarified `tool_ft` (`Q1a`) vs. `tool_trace_ft` (`Q1b`/`Q1c`) in hybrid mode, updated `Schema-Only TAG` and `Trace-Enriched TAG` descriptions to trace-aligned `Q1b` + weighted query-conditioned `Q2`/`Q5` + score-aware fusion + duplicate-only `Q4` replacement, updated exact `'NONE'` hot-path latency note, and added reconciled `graphsyn` `D_t` episode counts (`423`/`527`).
 - `1.01` — Reconciled pre-build audit issues ([pre_build_audit.md](../audits/pre_build_audit.md)): reconciled episode counts (`4,971`/`4,247` multi-tool vs. `4,309`/`4,385` total parallel-round incl. `1,091`/`467` same-tool repeats vs. `3,003`/`3,852` distinct-pair `Parallel-Batch Accuracy` cohort); separated zero-trace `Q1a` (`FDR-Flat`, `Schema-Only TAG`) from reliability-aware `Q1b` (`Trace-Enriched TAG`) and `Q1c` (`FDR-Trace`); pinned `BAAI/bge-small-en-v1.5` (`384`-dim) and specified both `Q1_vec` (`<20 ms` hot path) and `Q1_hybrid` (`tool_vec + tool_ft`) modes; mandated strictly within-episode `FOLLOWED_BY` and `CO_OCCURS` mining; added `All Multi-Tool` vs. `Multi-Hop (L >= 2)` slice reporting and `Producer Coverage (All Params)` companion metric; removed stale `relate-python` reference.
 - `1.0` — Defined user-turn episode evaluation units, pooled-catalog duplicate normalization, single-shot vs. multi-turn baseline regimes, exact metric formulas, and `error_rate` avoidance criteria based on [eval_hygiene_audit.md](../audits/eval_hygiene_audit.md).
 
@@ -49,7 +50,7 @@
 ## 3. Fair Baseline Regimes & Fixed Embedding Config
 
 - **Shared Embedding Model:** **`BAAI/bge-small-en-v1.5`** (`384`-dim, `FLOAT32`), embedded once over each tool's flat `search_text` (`name + description + category + param names/descriptions`) with no passage prefix, and over eval queries using BGE's `"Represent this sentence for searching relevant passages: "` retrieval prefix.
-- **Seed Modes:** Evaluate **Vector Hot-Path (`Q1-vec`, `<20 ms` P95)** and **Hybrid Lexical+Vector (`Q1-hybrid`, `tool_vec + tool_ft` over sanitized query tokens)** consistently across all methods in the same comparison table.
+- **Seed Modes:** Evaluate **Vector Hot-Path (`Q1-vec`, exact `'NONE'` `.rl`: `18.64 ms` P95 on `graphsyn`, `27.36 ms` P95 on `looptool_23k`)** and **Hybrid Lexical+Vector (`Q1-hybrid`: `tool_vec + tool_ft` for zero-trace `Q1a`; `tool_vec + tool_trace_ft` for trace-aware `Q1b`/`Q1c` over sanitized query tokens)** consistently across all methods in the same comparison table.
 - **Ingestion Hygiene:** Train `FOLLOWED_BY` and `CO_OCCURS` edges **strictly within user-turn episodes** (resetting context on each genuine user prompt).
 
 Never mix single-shot and multi-turn oracle-assisted baselines in the same leaderboard row:
@@ -60,8 +61,8 @@ All methods share the **exact same embedding model** and **persistent warm Relat
 
 1. **FDR-Flat (`Q1a`):** Relate `Q1a-vec` / `Q1a-hybrid` over flat `Tool.search_text` (`name + description + category + param names/descriptions`) with **zero graph traversal and zero trace metadata** (`error_rate` filtering/penalties disabled).
 2. **FDR-Trace *(Steelman FDR)* (`Q1c`):** Same flat catalog augmented with train-split co-occurrence phrases (`tool_trace_ft`) and re-ranked by train `log(1 + call_count)`, with zero graph traversal.
-3. **Schema-Only TAG (`Q1a + Q5`):** Zero-trace `Q1a` seed search + `Q5` (`Domain` + `ParamKey` sharing + `MENTIONS_PARAM_KEY` + optional `outputSchema` `FEEDS_PARAM`), zero runtime trace edges.
-4. **Trace-Enriched TAG (`Q1b + Q2 + Q3 + Q4`):** Null-safe reliability-aware `Q1b` seed search + `Q2` (bidirectional `FEEDS`/`FOLLOWED_BY` 1–2 hop + `CO_OCCURS` + `SHORTEST 1`) + `Q3` (`NOT EXISTS` unsatisfied required-`Param` gap resolution) + `Q4` (`in_deg` parallel-stage partitioning + `error_rate` healthier alternatives), using train-split traces only.
+3. **Schema-Only TAG (`Q1a + weighted Q5`):** Zero-trace `Q1a` seed search + weighted query-conditioned `Q5` (`Domain` + `ParamKey` sharing + `MENTIONS_PARAM_KEY` + optional `outputSchema` `FEEDS_PARAM`) via score-aware fusion (`_fuse_candidates`), zero runtime trace edges.
+4. **Trace-Enriched TAG (`Q1b + Q2 + Q3 + Q4`):** Trace-aligned `Q1b` seed search (matching `Q1c` top-`80` seeds without destructive seed-stage `error_rate` penalties) + weighted consensus & query-conditioned `Q2` (bidirectional `FEEDS`/`FOLLOWED_BY` 1–2 hop + `CO_OCCURS` + optional `SHORTEST 1`) + score-aware fusion with gentle post-discovery `err_tiebreak` + `Q3` (`NOT EXISTS` unsatisfied required-`Param` tail injection) + `Q4` (`in_deg` parallel-stage partitioning + `healthier_alts` executor metadata and duplicate-only 1-for-1 swaps), using train-split traces only.
 
 ### Regime 2 — Multi-Turn Interactive Comparison (Turns & Cumulative Tokens)
 
@@ -80,9 +81,9 @@ Let $C_k$ be the ordered set of top-$k$ tools (or top tools fitting within token
 2. **`Full-Chain Recall@k` / `@B` (Problem 1 — reported for both All Multi-Tool and Multi-Hop $L \ge 2$):**
    $$\text{Full-Chain Recall@k} = \mathbb{I}[G_t \subseteq C_k]$$
 3. **`Producer Coverage` (Problem 2):**
-   Let $D_t$ be the set of `(consumer_tool, required_param)` pairs in episode $e$ that have a ground-truth upstream dependency in $e$ (either an in-episode `value_flow` match or a train-verified `FEEDS_PARAM` edge from an earlier tool in $e$; covers `395` `graphsyn` and `218` `looptool_23k` eval episodes). Among those whose consumer $g_c \in C_k$:
+   Let $D_t$ be the set of `(consumer_tool, required_param)` pairs in episode $e$ that have a ground-truth upstream dependency in $e$ (either an in-episode `value_flow` match or a train-verified `FEEDS_PARAM` edge from an earlier tool in $e$; covers `423` `graphsyn` and `218` `looptool_23k` eval episodes in `tag_common.py` after mapping nested `a.b` argument paths to top-level `Param`s, vs. `395`/`218` in `audit_pre_build_data.py`). Among those whose consumer $g_c \in C_k$:
    $$\text{Producer Coverage} = \frac{|\{(g_c, p_{\text{in}}) \in D_t : g_c \in C_k \land \exists g_p \in C_k \text{ with } (g_p \to p_{\text{in}}) \in \text{FEEDS\_PARAM} \cup \text{gold\_flow}\}|}{|\{(g_c, p_{\text{in}}) \in D_t : g_c \in C_k\}|}$$
-   Also report **`Producer Coverage (All Params)`** (including optional parameters: `522` `graphsyn` / `234` `looptool_23k` eval episodes) as a companion sensitivity check.
+   Also report **`Producer Coverage (All Params)`** (including optional parameters: `527` `graphsyn` / `234` `looptool_23k` eval episodes in `tag_common.py`, vs. `522`/`234` in `audit_pre_build_data.py`) as a companion sensitivity check.
 4. **`Parallel-Batch Accuracy` (Problem 3 — evaluated on Distinct-Pair Parallel cohort: `3,003` / `3,852` episodes):**
    Ground truth is derived directly from assistant rounds $R_t$:
    - **Gold parallel pairs $P^{\text{gold}}_t$:** unordered pairs $\{a, b\} \subseteq r_\ell$ ($a \ne b$) called in the **same** assistant turn ($|r_\ell| \ge 2$) with no in-episode `value_flow` edge between them.
