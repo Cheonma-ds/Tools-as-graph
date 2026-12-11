@@ -25,6 +25,26 @@ os.environ.setdefault("TIKTOKEN_CACHE_DIR", str(Path.home() / ".cache" / "tiktok
 import numpy as np
 import tiktoken
 
+from tag_planner import (
+    PARAMS,
+    Q1A_HYBRID,
+    Q1A_VEC,
+    Q1B_HYBRID,
+    Q1B_VEC,
+    Q1C_HYBRID,
+    Q1C_VEC,
+    Q2_EXPAND,
+    Q2_SHORTEST,
+    Q3_PRODUCER_GAPS,
+    Q4_BATCH_AND_ALTS,
+    Q5_SCHEMA_ONLY,
+    _derive_dag_stages,
+    _fuse_candidates,
+    _is_functional_duplicate,
+    _make_weighted_seeds,
+    _run_q1,
+    sanitize_ft_query,
+)
 from audit_eval_hygiene import jaccard, tokenize
 from tag_common import (
     CACHE_DIR,
@@ -36,271 +56,12 @@ from tag_common import (
     RelateClient,
     free_port,
     parse_corpus_split,
-    sanitize_ft_query,
     wait_for_http,
 )
 
 AUDITS_DIR = REPO_ROOT / "audits"
 
-# ---------------------------------------------------------------------------
-# Fixed Shared Hyperparameters (locked across both datasets; no per-dataset tuning)
-# ---------------------------------------------------------------------------
-PARAMS: dict[str, Any] = {
-    "k_vec": 80,
-    "k_ft": 80,
-    "pool_limit": 80,
-    "hot_k_vec": 30,
-    "hot_m_seeds": 8,
-    "w_vec": 0.7,
-    "w_ft": 0.3,
-    "freq_alpha": 0.02,
-    "max_error_rate": 0.50,
-    "err_tiebreak": 0.05,
-    "m_seeds": 8,
-    "seed_decay": 0.25,
-    "k_bridges": 45,
-    "k_cold": 40,
-    "min_feeds_conf": 0.36,  # Isolates trace-verified value_flow (>0.35) from schema_match (<=0.35)
-    "min_follow_prob": 0.10,
-    "min_co_prob": 0.10,
-    "warn_err": 0.30,
-    "alt_sim_min": 0.92,
-    "alt_dup_sim_min": 0.96,
-    "alt_dup_desc_jacc": 0.75,
-    "alt_dup_name_jacc": 0.50,
-    "max_param_df": 50,
-    "anchor_k": 2,
-    "w_q2": 0.85,
-    "g_sat_q2": 0.06,
-    "w_q2_qsim": 0.25,
-    "w_q5": 0.85,
-    "g_sat_q5": 0.35,
-    "w_q5_qsim": 0.25,
-    "min_q5_qsim": 0.80,
-    "q3_inject_after": 8,
-    "max_q3_inject": 2,
-}
-
-# ---------------------------------------------------------------------------
-# Parameterized Relate v1.6.0 Cypher Queries (docs/tag_queries.md v1.04)
-# ---------------------------------------------------------------------------
-Q1A_VEC = """
-CALL db.index.vector.queryNodes('tool_vec', $k_vec, $query_vec) YIELD node AS t, score
-RETURN t.id AS tool_id, t.name AS name, score AS seed_score
-ORDER BY seed_score DESC
-LIMIT $limit
-"""
-
-Q1A_HYBRID = """
-CALL {
-  CALL db.index.vector.queryNodes('tool_vec', $k_vec, $query_vec) YIELD node, score
-  RETURN node AS t, score * $w_vec AS part_score
-  UNION ALL
-  CALL db.index.fulltext.queryNodes('tool_ft', $safe_query_text, {limit: $k_ft}) YIELD node, score
-  RETURN node AS t, (score / (1.0 + score)) * $w_ft AS part_score
-}
-WITH t, sum(part_score) AS seed_score
-ORDER BY seed_score DESC
-LIMIT $limit
-RETURN t.id AS tool_id, t.name AS name, seed_score
-"""
-
-Q1B_VEC = """
-CALL db.index.vector.queryNodes('tool_vec', $k_vec, $query_vec) YIELD node AS t, score
-WITH t, score * (1.0 + $freq_alpha * log(1.0 + coalesce(t.call_count, 0))) AS seed_score
-ORDER BY seed_score DESC
-LIMIT $limit
-RETURN t.id AS tool_id, t.name AS name, t.error_rate AS error_rate, t.call_count AS call_count, seed_score
-"""
-
-Q1B_HYBRID = """
-CALL {
-  CALL db.index.vector.queryNodes('tool_vec', $k_vec, $query_vec) YIELD node, score
-  RETURN node AS t, score * $w_vec AS part_score
-  UNION ALL
-  CALL db.index.fulltext.queryNodes('tool_trace_ft', $safe_query_text, {limit: $k_ft}) YIELD node, score
-  RETURN node AS t, (score / (1.0 + score)) * $w_ft AS part_score
-}
-WITH t, sum(part_score) AS raw_score
-WITH t, raw_score * (1.0 + $freq_alpha * log(1.0 + coalesce(t.call_count, 0))) AS seed_score
-ORDER BY seed_score DESC
-LIMIT $limit
-RETURN t.id AS tool_id, t.name AS name, t.error_rate AS error_rate, t.call_count AS call_count, seed_score
-"""
-
-Q1C_VEC = """
-CALL db.index.vector.queryNodes('tool_vec', $k_vec, $query_vec) YIELD node AS t, score
-WITH t, score * (1.0 + $freq_alpha * log(1.0 + coalesce(t.call_count, 0))) AS fdr_trace_score
-ORDER BY fdr_trace_score DESC
-LIMIT $limit
-RETURN t.id AS tool_id, t.name AS name, fdr_trace_score
-"""
-
-Q1C_HYBRID = """
-CALL {
-  CALL db.index.vector.queryNodes('tool_vec', $k_vec, $query_vec) YIELD node, score
-  RETURN node AS t, score * $w_vec AS part_score
-  UNION ALL
-  CALL db.index.fulltext.queryNodes('tool_trace_ft', $safe_query_text, {limit: $k_ft}) YIELD node, score
-  RETURN node AS t, (score / (1.0 + score)) * $w_ft AS part_score
-}
-WITH t, sum(part_score) AS raw_score
-WITH t, raw_score * (1.0 + $freq_alpha * log(1.0 + coalesce(t.call_count, 0))) AS fdr_trace_score
-ORDER BY fdr_trace_score DESC
-LIMIT $limit
-RETURN t.id AS tool_id, t.name AS name, fdr_trace_score
-"""
-
-Q2_EXPAND = """
-UNWIND $seeds AS s
-MATCH (seed:Tool {id: s.id})
-CALL (seed) {
-  MATCH (prod:Tool)-[r:FEEDS|FOLLOWED_BY]->(seed)
-  WHERE prod.id <> seed.id
-    AND coalesce(prod.error_rate, 0.0) <= $max_error_rate
-    AND ((type(r) = 'FEEDS' AND r.confidence >= $min_feeds_conf)
-      OR (type(r) = 'FOLLOWED_BY' AND r.cond_prob >= $min_follow_prob))
-  RETURN prod AS cand,
-         CASE WHEN type(r) = 'FEEDS' THEN r.confidence ELSE r.cond_prob * 0.75 END AS w
-  UNION ALL
-  MATCH (p2:Tool)-[r2:FEEDS|FOLLOWED_BY]->(mid:Tool)-[r1:FEEDS|FOLLOWED_BY]->(seed)
-  WHERE p2.id <> seed.id AND p2.id <> mid.id
-    AND coalesce(p2.error_rate, 0.0) <= $max_error_rate
-    AND ((type(r1) = 'FEEDS' AND r1.confidence >= $min_feeds_conf)
-      OR (type(r1) = 'FOLLOWED_BY' AND r1.cond_prob >= $min_follow_prob))
-    AND ((type(r2) = 'FEEDS' AND r2.confidence >= $min_feeds_conf)
-      OR (type(r2) = 'FOLLOWED_BY' AND r2.cond_prob >= $min_follow_prob))
-  RETURN p2 AS cand,
-         (CASE WHEN type(r1) = 'FEEDS' THEN r1.confidence ELSE r1.cond_prob * 0.75 END)
-         * (CASE WHEN type(r2) = 'FEEDS' THEN r2.confidence ELSE r2.cond_prob * 0.75 END) AS w
-  UNION ALL
-  MATCH (seed)-[r:FEEDS|FOLLOWED_BY]->(nxt:Tool)
-  WHERE nxt.id <> seed.id
-    AND coalesce(nxt.error_rate, 0.0) <= $max_error_rate
-    AND ((type(r) = 'FEEDS' AND r.confidence >= $min_feeds_conf)
-      OR (type(r) = 'FOLLOWED_BY' AND r.cond_prob >= $min_follow_prob))
-  RETURN nxt AS cand,
-         0.85 * (CASE WHEN type(r) = 'FEEDS' THEN r.confidence ELSE r.cond_prob * 0.75 END) AS w
-  UNION ALL
-  MATCH (seed)-[c:CO_OCCURS]-(peer:Tool)
-  WHERE peer.id <> seed.id
-    AND coalesce(peer.error_rate, 0.0) <= $max_error_rate
-    AND c.cond_prob >= $min_co_prob
-  RETURN peer AS cand, 0.70 * c.cond_prob AS w
-}
-WITH s, cand, max(w) AS per_seed_w
-WITH cand,
-     sum(s.weight * per_seed_w) AS raw_bridge_score,
-     count(DISTINCT s.id) AS seed_support,
-     vector.similarity.cosine(cand.embedding, $query_vec) AS query_sim
-WITH cand,
-     raw_bridge_score,
-     seed_support,
-     query_sim,
-     raw_bridge_score * (CASE WHEN query_sim > 0.5 THEN (query_sim - 0.5) ELSE 0.05 END) AS bridge_score
-ORDER BY bridge_score DESC
-LIMIT $k_bridges
-RETURN cand.id AS tool_id, cand.name AS name, cand.error_rate AS error_rate,
-       cand.call_count AS call_count, bridge_score, raw_bridge_score, seed_support, query_sim
-"""
-
-Q2_SHORTEST = """
-MATCH p = SHORTEST 1 (src:Tool {id: $src_id})-[r:FEEDS|FOLLOWED_BY WHERE
-  (type(r) = 'FEEDS' AND r.confidence >= $min_feeds_conf)
-  OR (type(r) = 'FOLLOWED_BY' AND r.cond_prob >= $min_follow_prob)
-]->+(dst:Tool {id: $dst_id})
-RETURN [n IN nodes(p) | n.id] AS chain_ids
-"""
-
-Q3_PRODUCER_GAPS = """
-UNWIND $selected_ids AS cid
-MATCH (cand:Tool {id: cid})-[:ACCEPTS]->(req:Param {required: true})
-WHERE NOT EXISTS {
-  MATCH (sup:Tool)-[:EMITS]->(:OutputKey)-[fp_ex:FEEDS_PARAM]->(req)
-  WHERE sup.id IN $selected_ids AND sup.id <> cand.id AND fp_ex.confidence >= $min_feeds_conf
-}
-OPTIONAL MATCH (prod:Tool)-[:EMITS]->(ok:OutputKey)-[fp:FEEDS_PARAM]->(req)
-WHERE prod.id <> cand.id
-  AND coalesce(prod.error_rate, 0.0) <= $max_error_rate
-  AND fp.confidence >= $min_feeds_conf
-WITH cand, req, prod, ok, fp
-ORDER BY fp.confidence DESC
-RETURN cand.id AS target_tool,
-       req.name AS missing_param,
-       req.json_type AS param_type,
-       [x IN collect({
-         producer_id: prod.id,
-         from_key: ok.key_path,
-         match_kind: fp.match_kind,
-         confidence: fp.confidence,
-         error_rate: prod.error_rate
-       }) WHERE x.producer_id IS NOT NULL][0..5] AS candidate_producers
-"""
-
-Q4_BATCH_AND_ALTS = """
-WITH $selected_ids AS sel
-UNWIND sel AS tid
-MATCH (t:Tool {id: tid})
-WITH sel, t,
-     COUNT {
-       MATCH (up:Tool)-[f:FEEDS]->(t)
-       WHERE up.id IN sel AND up.id <> t.id AND f.confidence >= $min_feeds_conf
-     } AS in_deg
-OPTIONAL MATCH (t)-[e:FEEDS|FOLLOWED_BY]->(nxt:Tool)
-WHERE nxt.id IN sel AND nxt.id <> t.id
-OPTIONAL MATCH (t)-[:IN_DOMAIN]->(:Domain)<-[:IN_DOMAIN]-(alt:Tool)
-WHERE alt.id <> t.id
-  AND coalesce(t.call_count, 0) >= 5
-  AND coalesce(t.error_rate, 0.0) >= $warn_err
-  AND coalesce(alt.error_rate, 1.0) + 0.15 < t.error_rate
-  AND alt.call_count >= 5
-  AND vector.similarity.cosine(t.embedding, alt.embedding) >= $alt_sim_min
-WITH t, in_deg,
-     [x IN collect(DISTINCT {to: nxt.id, rel: type(e), conf: coalesce(e.confidence, e.cond_prob)}) WHERE x.to IS NOT NULL] AS out_edges,
-     [a IN collect(DISTINCT {id: alt.id, name: alt.name, err: alt.error_rate, calls: alt.call_count, sim: vector.similarity.cosine(t.embedding, alt.embedding)}) WHERE a.id IS NOT NULL][0..5] AS healthier_alts
-RETURN t.id AS tool_id,
-       t.name AS name,
-       t.error_rate AS error_rate,
-       t.call_count AS call_count,
-       in_deg,
-       CASE WHEN in_deg = 0 THEN 'batch_0_parallel' ELSE 'dependent' END AS exec_stage,
-       out_edges,
-       healthier_alts
-ORDER BY in_deg ASC, coalesce(t.error_rate, 0.0) ASC
-"""
-
-# Strict zero-trace Q5: omits trace-mined OutputKey FEEDS_PARAM branch when catalogs have 0% outputSchema.
-Q5_SCHEMA_ONLY = """
-UNWIND $seeds AS s
-MATCH (seed:Tool {id: s.id})
-CALL (seed) {
-  MATCH (seed)-[:IN_DOMAIN]->(d:Domain)<-[:IN_DOMAIN]-(peer:Tool)
-  WHERE peer.id <> seed.id
-  RETURN peer, 1.0 AS struct_w, 'domain:' + d.id AS reason
-  UNION ALL
-  MATCH (seed)-[:ACCEPTS]->(:Param {required: true})-[:HAS_KEY]->(pk:ParamKey)<-[:MENTIONS_PARAM_KEY]-(peer:Tool)
-  WHERE peer.id <> seed.id AND NOT pk.is_generic AND pk.df <= $max_param_df
-  RETURN peer, 0.8 / log(1.0 + pk.df) AS struct_w, 'mentions:' + pk.id AS reason
-  UNION ALL
-  MATCH (seed)-[:ACCEPTS]->(:Param)-[:HAS_KEY]->(pk:ParamKey)<-[:HAS_KEY]-(:Param)<-[:ACCEPTS]-(peer:Tool)
-  WHERE peer.id <> seed.id AND NOT pk.is_generic AND pk.df <= $max_param_df
-  RETURN peer, 0.6 / log(1.0 + pk.df) AS struct_w, 'shared_param:' + pk.id AS reason
-}
-WITH s, peer, max(struct_w) AS per_seed_w, head(collect(DISTINCT reason)) AS top_reason
-WITH peer,
-     max(s.weight * per_seed_w) AS max_sw,
-     sum(s.weight * per_seed_w) AS raw_struct_score,
-     count(DISTINCT s.id) AS seed_support,
-     collect(DISTINCT top_reason)[0..3] AS reasons,
-     vector.similarity.cosine(peer.embedding, $query_vec) AS query_sim
-WITH peer, max_sw, raw_struct_score, seed_support, reasons, query_sim,
-     (0.5 * max_sw + 0.5 * (raw_struct_score / (1.0 + raw_struct_score)))
-     * (CASE WHEN query_sim > 0.5 THEN (query_sim - 0.5) ELSE 0.05 END) AS cold_start_score
-ORDER BY cold_start_score DESC
-LIMIT $k_cold
-RETURN peer.id AS peer_id, peer.name AS name, cold_start_score,
-       raw_struct_score, max_sw, seed_support, query_sim, reasons
-"""
+# Shared PARAMS and Cypher templates live in `scripts/tag_planner.py`.
 
 
 # ---------------------------------------------------------------------------
@@ -614,181 +375,8 @@ def _prepare_eval_truth(corpus: CorpusData) -> tuple[list[dict[str, Any]], dict[
 
 
 # ---------------------------------------------------------------------------
-# Retrieval Pipelines (Regime 1 & Regime 2)
+# Retrieval Pipelines (Regime 1 & Regime 2; shared helpers from tag_planner.py)
 # ---------------------------------------------------------------------------
-def _run_q1(
-    client: RelateClient,
-    vec_cypher: str,
-    hyb_cypher: str,
-    seed_mode: str,
-    q_vec: list[float],
-    raw_query_text: str,
-    extra_params: dict[str, Any],
-    stats: dict[str, int],
-) -> tuple[list[dict[str, Any]], float]:
-    params: dict[str, Any] = {
-        "k_vec": PARAMS["k_vec"],
-        "query_vec": q_vec,
-        "limit": PARAMS["pool_limit"],
-        **extra_params,
-    }
-    if seed_mode == "hybrid":
-        safe_txt = sanitize_ft_query(raw_query_text)
-        if safe_txt:
-            params.update({
-                "k_ft": PARAMS["k_ft"],
-                "w_vec": PARAMS["w_vec"],
-                "w_ft": PARAMS["w_ft"],
-                "safe_query_text": safe_txt,
-            })
-            return client.query_dicts(hyb_cypher, params)
-        stats["ft_empty_fallbacks"] += 1
-    return client.query_dicts(vec_cypher, params)
-
-
-def _make_weighted_seeds(q1_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Build rank-decayed weighted seed dicts for Q2 and Q5 expansion."""
-    decay = PARAMS["seed_decay"]
-    return [
-        {"id": r["tool_id"], "weight": round(1.0 / (1.0 + decay * i), 4)}
-        for i, r in enumerate(q1_rows[: PARAMS["m_seeds"]])
-    ]
-
-
-def _fuse_candidates(
-    q1_rows: list[dict[str, Any]],
-    sec_rows: list[dict[str, Any]],
-    *,
-    sec_id_key: str,
-    sec_score_key: str,
-    w_graph: float,
-    w_qsim: float,
-    g_sat: float,
-    anchor_k: int,
-    min_sec_qsim: float = 0.0,
-    err_tiebreak: float = 0.0,
-    limit: int = 80,
-) -> list[str]:
-    """Fuse Q1 query relevance with absolute-calibrated graph/schema support."""
-    q1_ids = [r["tool_id"] for r in q1_rows]
-    anchors = q1_ids[:anchor_k]
-    anchor_set = set(anchors)
-
-    q1_rel: dict[str, float] = {}
-    trusted_err: dict[str, float] = {}
-    if q1_rows:
-        s_vals = [float(r["seed_score"]) for r in q1_rows]
-        s_max, s_min = max(s_vals), min(s_vals)
-        span = max(1e-6, s_max - s_min)
-        for i, r in enumerate(q1_rows):
-            tid = r["tool_id"]
-            s_norm = (float(r["seed_score"]) - s_min) / span
-            r_norm = 1.0 / (1.0 + 0.25 * i)
-            q1_rel[tid] = 0.45 * s_norm + 0.55 * r_norm
-            calls = r.get("call_count")
-            if r.get("error_rate") is not None and (calls is None or calls >= 5):
-                trusted_err[tid] = float(r["error_rate"])
-
-    sec_norm: dict[str, float] = {}
-    sec_qsim: dict[str, float] = {}
-    kept_sec_ids: list[str] = []
-    if sec_rows:
-        g_max = max(1e-6, max(float(r[sec_score_key]) for r in sec_rows))
-        for j, r in enumerate(sec_rows):
-            tid = r[sec_id_key]
-            qs = float(r.get("query_sim") or 0.75)
-            if qs < min_sec_qsim and tid not in q1_rel:
-                continue
-            kept_sec_ids.append(tid)
-            g = float(r[sec_score_key])
-            g_abs = g / (g + g_sat)
-            g_rel = 0.5 * (g / g_max) + 0.5 * (1.0 / (1.0 + 0.25 * j))
-            sec_norm[tid] = min(1.0, g_abs * (0.4 + 0.6 * g_rel) / 0.85)
-            sec_qsim[tid] = qs
-            calls = r.get("call_count")
-            if tid not in trusted_err and r.get("error_rate") is not None and (calls is None or calls >= 5):
-                trusted_err[tid] = float(r["error_rate"])
-
-    all_cands = list(dict.fromkeys(q1_ids + kept_sec_ids))
-    scored: list[tuple[float, int, str]] = []
-    for order_idx, tid in enumerate(all_cands):
-        if tid in anchor_set:
-            continue
-        q_part = q1_rel.get(tid, 0.0)
-        g_part = w_graph * sec_norm.get(tid, 0.0)
-        qs = sec_qsim.get(tid, 0.0)
-        sim_part = w_qsim * max(0.0, min(1.0, (qs - 0.70) / 0.25)) if tid not in q1_rel and qs > 0.0 else 0.0
-        err_pen = err_tiebreak * trusted_err.get(tid, 0.0)
-        scored.append((q_part + g_part + sim_part - err_pen, -order_idx, tid))
-    scored.sort(reverse=True)
-    return (anchors + [tid for _, _, tid in scored])[:limit]
-
-
-def _is_functional_duplicate(
-    t_id: str,
-    alt_row: dict[str, Any],
-    tool_tok_meta: dict[str, tuple[str, set[str], set[str]]],
-) -> bool:
-    """Return True only when alt is a genuine functional near-duplicate of t_id."""
-    alt_id = str(alt_row.get("id") or "")
-    t_info = tool_tok_meta.get(t_id)
-    a_info = tool_tok_meta.get(alt_id)
-    if not t_info or not a_info:
-        return False
-    t_name, t_ntoks, t_dtoks = t_info
-    a_name, a_ntoks, a_dtoks = a_info
-    if a_name == t_name:
-        return True
-    sim = float(alt_row.get("sim") or 0.0)
-    if sim < PARAMS["alt_dup_sim_min"]:
-        return False
-    return (
-        jaccard(t_dtoks, a_dtoks) >= PARAMS["alt_dup_desc_jacc"]
-        and jaccard(t_ntoks, a_ntoks) >= PARAMS["alt_dup_name_jacc"]
-    )
-
-
-def _derive_dag_stages(tool_ids: list[str], q4_rows: list[dict[str, Any]], min_feeds_conf: float) -> dict[str, int]:
-    """Compute deterministic topological batch stage (0, 1, ...) from Q4 directed FEEDS edges."""
-    sel_set = set(tool_ids)
-    adj: dict[str, list[tuple[str, float]]] = defaultdict(list)
-    in_deg: dict[str, int] = {tid: 0 for tid in tool_ids}
-    edge_list: list[tuple[str, str, float]] = []
-
-    for row in q4_rows:
-        u = row["tool_id"]
-        if u not in sel_set:
-            continue
-        for e in row.get("out_edges") or []:
-            v = e.get("to")
-            if e.get("rel") == "FEEDS" and v in sel_set and v != u:
-                conf = float(e.get("conf") or 0.0)
-                if conf >= min_feeds_conf:
-                    edge_list.append((u, v, conf))
-
-    # Deduplicate and sort edges by confidence descending so cycle breaking removes weakest edge
-    best_edges: dict[tuple[str, str], float] = {}
-    for u, v, conf in edge_list:
-        if conf > best_edges.get((u, v), -1.0):
-            best_edges[(u, v)] = conf
-    for (u, v), conf in best_edges.items():
-        adj[u].append((v, conf))
-        in_deg[v] += 1
-
-    stages: dict[str, int] = {tid: 0 for tid in tool_ids}
-    remaining = set(tool_ids)
-    while remaining:
-        ready = [tid for tid in tool_ids if tid in remaining and in_deg[tid] == 0]
-        if not ready:
-            # Break cycle at node with smallest max incoming edge confidence
-            ready = [min(remaining, key=lambda t: in_deg[t])]
-        for u in ready:
-            remaining.remove(u)
-            for v, _ in adj.get(u, []):
-                if v in remaining:
-                    stages[v] = max(stages[v], stages[u] + 1)
-                    in_deg[v] = max(0, in_deg[v] - 1)
-    return stages
 
 
 def _run_tag_pipeline(

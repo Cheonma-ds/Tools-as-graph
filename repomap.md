@@ -1,9 +1,10 @@
 # Repository Map (`TAG`)
 
-**Version:** `1.06`  
-**AGY CLI Session ID:** `ea6217b7-9f91-47c0-aa6e-f41f02e92b4f`
+**Version:** `1.07`  
+**AGY CLI Session ID:** `6ee48675-c2d8-4284-ae21-6239cbb385f4`
 
 ## Changelog
+- `1.07` — Added Phase 5 deliverables (`DESIGN.md`, `README.md`, `Tasks/task-9.md`, `demo/curated_scenarios.json`, `scripts/tag_planner.py`, `scripts/tag_mcp_server.py`, `scripts/tag_demo_app.py`), tracked persistent `stores/*.rl` bundles (`stores/*_db/` ignored via `.gitignore`), and updated `scripts/eval_tag.py` summary to share `tag_planner.py`.
 - `1.06` — Synced `plan.md` (`v1.06`), `docs/eval_protocol.md` (`v1.02`), and `docs/tag_queries.md` (`v1.05`) summaries with `Relate v1.6.0`, Phase 2–3 completion, and Task 8 updates.
 - `1.05` — Added Task 8 specification (`Tasks/task-8.md`) and 300-episode verification artifacts (`audits/task8_smoke_eval.md`, `audits/task8_smoke_eval.json`); updated `docs/tag_queries.md` (`v1.04`) and `scripts/eval_tag.py` summaries for weighted `Q2`/`Q5`, `Q1b` alignment, score-aware fusion, and tightened `Q4` metadata/duplicate replacement.
 - `1.04` — Added Phase 3 evaluation harness (`scripts/eval_tag.py`) and smoke verification artifacts (`audits/phase3_smoke_eval.md`, `audits/phase3_smoke_eval.json`).
@@ -19,17 +20,20 @@
 ```text
 TAG/
 ├── AGENTS.md                        # Mandatory project rules, reading guide, setup, hackathon criteria, and git/code contracts
-├── .gitignore                       # Ignores 2.2 GB raw JSONLs, Python caches/venvs, cache/, stores/, and Relate lock files
+├── DESIGN.md                        # Nordic Plum dark-mode design system specification for the Phase 5 Web UI
+├── README.md                        # Clone-and-run guide, problem framing, schema summary, and verified benchmarks
+├── .gitignore                       # Ignores 2.2 GB raw JSONLs, Python caches/venvs, cache/, stores/*_db/, and Relate locks
 ├── repomap.md                       # Living index of every tracked file's location, purpose, and one-line summary
 ├── idea_proposal.md                 # Original product vision and thesis for Tools as Graphs on Relate
 ├── plan.md                          # Master validation and 5-phase build plan with audited metrics and Go/Pivot/Stop gates
 ├── relate-1.6.0-release-notes.md    # Official Relate v1.6.0 GitHub release notes pinned as the engine contract reference
-├── Tasks/                           # Phase-0/Phase-1 research & audit task specs and completion records
+├── Tasks/                           # Phase-0 through Phase-5 task specs and completion records
+├── demo/                            # Curated eval scenarios with precomputed 384-dim query vectors for zero-PyTorch presets
 ├── docs/                            # Normative graph schema, Cypher query pack, and evaluation protocol specs
 ├── audits/                          # Deterministic empirical audit reports (Markdown) and raw benchmark measurements (JSON)
-├── scripts/                         # Executable Python audit, ingestion, embedding, and Relate benchmark scripts
+├── scripts/                         # Executable Python audit, ingestion, planner, MCP server, Web UI, and eval scripts
 ├── cache/                           # Precomputed BAAI/bge-small-en-v1.5 .npz embedding caches (gitignored)
-├── stores/                          # Built per-dataset Relate directory stores and .rl bundles (gitignored)
+├── stores/                          # Shipped portable .rl bundles (tracked) alongside intermediate *_db/ directories (gitignored)
 └── trace_datasets/                  # Locally downloaded HuggingFace tool-call datasets (raw JSONLs gitignored)
 ```
 
@@ -39,7 +43,9 @@ TAG/
 
 ### Root
 - `AGENTS.md` — Project-wide agent contract covering documentation versioning, required reading, `repomap.md` maintenance, Relate v1.6.0 rules, setup commands, hackathon criteria, code quality, and git workflow.
-- `.gitignore` — Excludes large raw JSONL trace files (`2.2 GB`), `.venv/`, `cache/`, `stores/`, Python bytecode caches, and Relate runtime lock markers from git history.
+- `DESIGN.md` — Nordic Plum dark-mode design system tokens (colors, typography, spacing, radii, motion) governing the interactive Web UI.
+- `README.md` — Judge-ready root guide with problem framing, Relate schema connectivity, `N=300` verified results, Web UI / MCP launch commands, and direct `.rl` inspection snippets.
+- `.gitignore` — Excludes large raw JSONL trace files (`2.2 GB`), `.venv/`, `cache/`, intermediate `stores/*_db/` directories, Python bytecode caches, and Relate lock markers while tracking `stores/*.rl`.
 - `repomap.md` — Canonical repository map listing where every file lives, why it sits there, and a one-line summary.
 - `idea_proposal.md` — Original proposal defining Tools as Graphs (TAG), its three consumers (agent, tool author, executor), and why RelateDB fits.
 - `plan.md` — Master validation and build plan (`v1.06`) aligned to `Relate v1.6.0` / Ontology `1.2.0`, marking Phases 1–3 `DONE` and specifying Phases 4–5 and Go/No-Go criteria.
@@ -54,6 +60,12 @@ TAG/
 - `Tasks/task-6.md` — Task 6 record detailing the Relate `v1.5.0` → `v1.6.0` upgrade, live surface/query verification, and engineering findings for Phases 2–5.
 - `Tasks/task-7.md` — Task 7 specification and verification checklist for implementing Phase 3 (`scripts/eval_tag.py`).
 - `Tasks/task-8.md` — Task 8 specification and verification record fixing Phase 3's four retrieval/ranking flaws (`Q1b`, `Q2`/`Q5`, score-aware fusion, `Q4` `healthier_alts`) prior to Phase 4.
+- `Tasks/task-9.md` — Task 9 specification and verification record for the Phase 5 judge-ready prototype (Web UI, `mcp 2.x` server, curated scenarios, and `.rl` bundle shipping).
+
+### `demo/` & `stores/` — Curated Fixtures & Portable Relate Bundles
+- `demo/curated_scenarios.json` — Eight curated held-out `graphsyn` and `looptool_23k` scenarios with precomputed `384`-dim BGE-v1.5 query vectors and failure/fix explanations.
+- `stores/graphsyn.rl` — Persistent portable Relate `v1.6.0` bundle (`45.07 MB`, `14,730` tools, Ontology `1.2.0`) for zero-setup clone-and-run execution.
+- `stores/looptool_23k.rl` — Persistent portable Relate `v1.6.0` bundle (`63.86 MB`, `21,468` tools, Ontology `1.2.0`) for zero-setup clone-and-run execution.
 
 ### `docs/` — Normative Technical Specs
 - `docs/tag_queries.md` — Finalized `Relate v1.6.0` DDL (`'NONE'` vector index), dual-level + hub graph schema, Ontology `1.2.0` contract, and `Q1`–`Q6` Cypher query pack (`v1.05` synced with Task 8 queries and `N=500` latencies).
@@ -82,7 +94,10 @@ TAG/
 - `scripts/tag_common.py` — Shared corpus parser, strict `row_idx % 5` train/eval splitter, `V1` trace miner, Ontology `1.2.0` spec, and persistent Relate HTTP v2 client.
 - `scripts/precompute_embeddings.py` — Precomputes `384`-dim `FLOAT32` `BAAI/bge-small-en-v1.5` tool and eval-query `.npz` caches using the existing GPU parent `.venv`.
 - `scripts/ingest_mcp_graph.py` — Loads TAG graphs into Relate `v1.6.0` directory stores (`UNIQUE` constraints, `'NONE'` vector + fulltext indexes, Ontology `1.2.0`), clones `.rl` bundles, and verifies counts/`Q1`–`Q6`.
-- `scripts/eval_tag.py` — Phase 3/4 evaluation harness implementing Regime 1 (`FDR-Flat`, `FDR-Trace`, `Schema-Only TAG`, `Trace-Enriched TAG`), Regime 2 (`FDR-Iterative`), exact/intent metrics, and warm Relate latency benchmarks.
+- `scripts/tag_planner.py` — Shared Task 8 Cypher/fusion/DAG planner, Relate `.rl` store pool, lazy 3-tier query embedder (`--embed-worker`), Code-Mode compiler, and Q6 health auditor.
+- `scripts/tag_mcp_server.py` — Phase 5 `mcp 2.x` (`MCPServer`) exposing `plan_tools`, `compile_codemode_skeleton`, and `audit_tool_graph` over `stdio` or `streamable-http` on live `.rl` stores.
+- `scripts/tag_demo_app.py` — Starlette + Uvicorn Nordic Plum Web UI (`http://127.0.0.1:8080`) comparing `FDR-Flat`, `FDR-Trace`, and `TAG` alongside Code-Mode DAGs, Q6 health audits, and live Cypher proof.
+- `scripts/eval_tag.py` — Phase 3/4 evaluation harness (sharing `tag_planner.py`) implementing Regime 1 (`FDR-Flat`, `FDR-Trace`, `Schema-Only TAG`, `Trace-Enriched TAG`), Regime 2 (`FDR-Iterative`), and warm Relate latency benchmarks.
 - `scripts/audit_to_tool_call.py` — Streams all 10 `to-tool-call-datasets` JSONLs to measure schema, reuse, sequence, and prompt-subtracted `FEEDS` statistics.
 - `scripts/audit_feeds_precision.py` — Extracts key-preserving train `FEEDS` matches, computes value DFs, and builds the 70-edge stratified review sample.
 - `scripts/eval_feeds_refinements.py` — Benchmarks `V0`/`V1`/`V2` exogenous filters, IDF+key-similarity confidence scoring, and scoped `schema_match` recovery.

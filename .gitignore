@@ -18,6 +18,7 @@ __pycache__/
 *.tmp
 .DS_Store
 
-# Generated embedding caches and intermediate per-dataset Relate stores
+# Generated embedding caches and intermediate per-dataset Relate directory stores
+# Persistent single-file .rl bundles (stores/*.rl) are intentionally tracked for clone-and-run
 cache/
-stores/
+stores/*_db/
