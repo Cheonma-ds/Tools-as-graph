@@ -1,9 +1,10 @@
 # Repository Map (`TAG`)
 
-**Version:** `1.07`  
+**Version:** `1.08`  
 **AGY CLI Session ID:** `6ee48675-c2d8-4284-ae21-6239cbb385f4`
 
 ## Changelog
+- `1.08` — Synced `AGENTS.md` (`v1.03`), `plan.md` (`v1.07`), and `docs/tag_queries.md` (`v1.06`) summaries after marking Phase 4 deferred on Task 8 evidence and Phase 5 `DONE`.
 - `1.07` — Added Phase 5 deliverables (`DESIGN.md`, `README.md`, `Tasks/task-9.md`, `demo/curated_scenarios.json`, `scripts/tag_planner.py`, `scripts/tag_mcp_server.py`, `scripts/tag_demo_app.py`), tracked persistent `stores/*.rl` bundles (`stores/*_db/` ignored via `.gitignore`), and updated `scripts/eval_tag.py` summary to share `tag_planner.py`.
 - `1.06` — Synced `plan.md` (`v1.06`), `docs/eval_protocol.md` (`v1.02`), and `docs/tag_queries.md` (`v1.05`) summaries with `Relate v1.6.0`, Phase 2–3 completion, and Task 8 updates.
 - `1.05` — Added Task 8 specification (`Tasks/task-8.md`) and 300-episode verification artifacts (`audits/task8_smoke_eval.md`, `audits/task8_smoke_eval.json`); updated `docs/tag_queries.md` (`v1.04`) and `scripts/eval_tag.py` summaries for weighted `Q2`/`Q5`, `Q1b` alignment, score-aware fusion, and tightened `Q4` metadata/duplicate replacement.
@@ -42,13 +43,13 @@ TAG/
 ## File-by-File Index
 
 ### Root
-- `AGENTS.md` — Project-wide agent contract covering documentation versioning, required reading, `repomap.md` maintenance, Relate v1.6.0 rules, setup commands, hackathon criteria, code quality, and git workflow.
+- `AGENTS.md` — Project-wide agent contract (`v1.03`) covering documentation versioning, required reading, `repomap.md` maintenance, Relate v1.6.0 rules, Phase 5 setup/run commands, hackathon criteria, code quality, and git workflow.
 - `DESIGN.md` — Nordic Plum dark-mode design system tokens (colors, typography, spacing, radii, motion) governing the interactive Web UI.
 - `README.md` — Judge-ready root guide with problem framing, Relate schema connectivity, `N=300` verified results, Web UI / MCP launch commands, and direct `.rl` inspection snippets.
 - `.gitignore` — Excludes large raw JSONL trace files (`2.2 GB`), `.venv/`, `cache/`, intermediate `stores/*_db/` directories, Python bytecode caches, and Relate lock markers while tracking `stores/*.rl`.
 - `repomap.md` — Canonical repository map listing where every file lives, why it sits there, and a one-line summary.
 - `idea_proposal.md` — Original proposal defining Tools as Graphs (TAG), its three consumers (agent, tool author, executor), and why RelateDB fits.
-- `plan.md` — Master validation and build plan (`v1.06`) aligned to `Relate v1.6.0` / Ontology `1.2.0`, marking Phases 1–3 `DONE` and specifying Phases 4–5 and Go/No-Go criteria.
+- `plan.md` — Master validation and build plan (`v1.07`) aligned to `Relate v1.6.0` / Ontology `1.2.0`, marking Phases 1–3 and Phase 5 `DONE` (Phase 4 full sweep deferred on Task 8 `N=300` `Strong Go` evidence).
 - `relate-1.6.0-release-notes.md` — Verbatim GitHub release notes for Relate `v1.6.0` documenting breaking changes, Cypher conformance, and performance/storage updates.
 
 ### `Tasks/` — Task Specifications & Audit Logs
@@ -68,7 +69,7 @@ TAG/
 - `stores/looptool_23k.rl` — Persistent portable Relate `v1.6.0` bundle (`63.86 MB`, `21,468` tools, Ontology `1.2.0`) for zero-setup clone-and-run execution.
 
 ### `docs/` — Normative Technical Specs
-- `docs/tag_queries.md` — Finalized `Relate v1.6.0` DDL (`'NONE'` vector index), dual-level + hub graph schema, Ontology `1.2.0` contract, and `Q1`–`Q6` Cypher query pack (`v1.05` synced with Task 8 queries and `N=500` latencies).
+- `docs/tag_queries.md` — Finalized `Relate v1.6.0` DDL (`'NONE'` vector index), dual-level + hub graph schema, Ontology `1.2.0` contract, and `Q1`–`Q6` Cypher query pack (`v1.06` synced with `scripts/tag_planner.py` and fulltext fallback variants).
 - `docs/eval_protocol.md` — Episode-level split rules, baseline regimes (`FDR-Flat`, `FDR-Trace`, `Schema-Only TAG`, `Trace-Enriched TAG`, `FDR-Iterative`), and metric formulas (`v1.02` synced with Task 8 and reconciled `D_t`).
 
 ### `audits/` — Empirical Audits & Benchmark Artifacts

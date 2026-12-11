@@ -1,9 +1,10 @@
 # Project Agent Contract (`TAG`)
 
-**Version:** `1.02`  
-**AGY CLI Session ID:** `68d94d19-1635-4459-ba9b-13c0f22e2f74`
+**Version:** `1.03`  
+**AGY CLI Session ID:** `6ee48675-c2d8-4284-ae21-6239cbb385f4`
 
 ## Changelog
+- `1.03` — Synced Section 3 and Section 5 with Phase 5 completion (`README.md`, `DESIGN.md`, `Tasks/task-9.md`, `scripts/tag_planner.py`, `scripts/tag_mcp_server.py`, `scripts/tag_demo_app.py`, shipped `stores/*.rl`, and minimal `.venv` packages).
 - `1.02` — Updated Section 8 to mandate immediate remote sync (`git push`) after every commit and align git author checks with repo-local `.git/config` + `.git/hooks/post-commit`.
 - `1.01` — Expanded `AGENTS.md` from version-only contract (`1.0`) to cover required reading order, mandatory `repomap.md` maintenance, Relate `v1.6.0` build-time alignment (`relate-1.6.0-release-notes.md`), repo setup/run commands, hackathon requirements & judging criteria tracking (non-scoring), code sanitation / simplicity standards, and git best practices.
 - `1.0` — Created `AGENTS.md` to establish the project-wide document versioning, session-ID tracking, and changelog contract.
@@ -40,13 +41,15 @@ Before proposing edits or writing code, read only the relevant sections of these
 | Document | Why Read It |
 |---|---|
 | [repomap.md](./repomap.md) | Orient quickly across folders, scripts, audits, and specs without blind file scanning. |
+| [README.md](./README.md) | Clone-and-run overview, `N=300` summary, Web UI / MCP launch commands, and direct `.rl` inspection examples. |
+| [DESIGN.md](./DESIGN.md) | Nordic Plum dark-mode design system tokens governing `scripts/tag_demo_app.py`. |
 | [idea_proposal.md](./idea_proposal.md) | Understand the product thesis: typed dataflow + trace-mined tool graphs, three consumers (agent, executor, author), and `.rl` portability. |
 | [plan.md](./plan.md) | Master 5-phase execution roadmap, corrected proposal assumptions, and Go/Pivot/Stop criteria. |
 | [relate-1.6.0-release-notes.md](./relate-1.6.0-release-notes.md) | **Mandatory before any Relate schema, query, CLI, or server work.** Installed runtime is **Relate `v1.6.0`**, while earlier Phase 1 docs/scripts (`plan.md` v1.05, `tag_queries.md` v1.01, `smoke_test_relate.py`) were verified against `v1.5.0`. |
 | [docs/tag_queries.md](./docs/tag_queries.md) | Authoritative Relate schema (`Tool`, `Param`, `ParamKey`, `OutputKey`, `Domain`), DDL indexes, ontology contract, and `Q1`–`Q6` Cypher query pack. |
 | [docs/eval_protocol.md](./docs/eval_protocol.md) | Authoritative train/eval split (`row_idx % 5`), user-turn episode rules, baseline isolation (`Q1a`/`Q1b`/`Q1c`), and exact metric formulas. |
 | [audits/pre_build_audit.md](./audits/pre_build_audit.md) | Empirical resolution of the 9 pre-build design/scale/coverage issues (`UNWIND` seeks, `FLOAT32` vectors, `bge-small-en-v1.5`, host RAM limits). |
-| [Tasks/task-1..5](./Tasks/) | Audit provenance if you need to check why a dataset, `FEEDS` filter, or metric definition was chosen. |
+| [Tasks/task-1..9](./Tasks/) | Task records & audit provenance across Phase 0 through Phase 5 ([task-9.md](./Tasks/task-9.md)). |
 
 ---
 
@@ -80,18 +83,21 @@ We build against **Relate `v1.6.0`** (`/home/pranay/.local/bin/relate`), not `v1
   python3 scripts/smoke_test_relate.py        # Note: update ontology rel "type" for v1.6.0 before re-running
   python3 scripts/bench_relate_scale.py
   ```
-- **Running Relate for TAG (`HTTP Query API v2` / `MCP`):**
+- **Phase 5 Judge-Ready Prototype (`TAG/.venv` with `mcp 2.x`, `starlette`, `uvicorn`, `httpx`, `numpy`, `tiktoken` — zero `torch`/`sentence-transformers`):**
   ```bash
-  # Writable directory store (ingestion / live writer)
-  relate serve --database ./mcp_tools_db --http 7474 --auth user:pass --preview ontology --durability-mode everysecond
+  # Launch interactive Nordic Plum Web UI (http://127.0.0.1:8080) over shipped stores/*.rl
+  .venv/bin/python scripts/tag_demo_app.py --port 8080
 
-  # Package portable single-file .rl store for judges/shipping
-  relate clone ./mcp_tools_db ./mcp_tools.rl
-
-  # Read-only single-file .rl HTTP + MCP server (no file lock conflicts when no writer holds it)
-  relate serve --database ./mcp_tools.rl --http 7474 --mcp 8000 --read-only --preview ontology
+  # Run TAG MCP 2.x planner server (stdio or streamable-http)
+  .venv/bin/python scripts/tag_mcp_server.py --transport stdio --dataset graphsyn
+  .venv/bin/python scripts/tag_mcp_server.py --transport http --port 8001 --dataset graphsyn
   ```
-- **Phase 2+ Python ML environment (`.venv` via `uv`):** Ask the user before installing heavy dependencies (`torch`, `sentence-transformers`) into a `uv`-managed `.venv` (`uv venv .venv`). Cached HuggingFace weights (`BAAI/bge-small-en-v1.5`) already live under `~/.cache/huggingface/hub/`.
+- **Running Relate directly on shipped `.rl` bundles (`HTTP Query API v2` / `MCP`):**
+  ```bash
+  # Note: each .rl bundle admits one Relate process at a time
+  relate serve --database stores/graphsyn.rl --http 7474 --mcp 8000 --read-only --preview ontology
+  ```
+- **Python ML environment (`../.venv` vs. `TAG/.venv`):** Keep `TAG/.venv` lightweight (`mcp`, `starlette`, `uvicorn`, `httpx`, `numpy`, `tiktoken`); `scripts/tag_planner.py` optionally invokes `../.venv/bin/python` (`--embed-worker`) lazily for custom live BGE query embeddings and falls back to Relate fulltext+graph traversal when absent. Cached HuggingFace weights (`BAAI/bge-small-en-v1.5`) live under `~/.cache/huggingface/hub/`.
 - **Dataset reproduction:** `trace_datasets/to-tool-call-datasets/*.jsonl` (`2.2 GB`, gitignored) comes from `zhangdw/to-tool-call-datasets` on HuggingFace. Keep any fresh-clone setup instructions clear on how to fetch or generate a reproducible subset/store.
 
 ---

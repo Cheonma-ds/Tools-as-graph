@@ -1,9 +1,10 @@
 # Tools as Graphs (TAG) on Relate — Validation & Build Plan
 
-**Version:** `1.06`  
-**AGY CLI Session ID:** `ea6217b7-9f91-47c0-aa6e-f41f02e92b4f`
+**Version:** `1.07`  
+**AGY CLI Session ID:** `6ee48675-c2d8-4284-ae21-6239cbb385f4`
 
 ## Changelog
+- `1.07` — Synced Phases 4–5 status with Phase 5 completion ([task-9.md](./Tasks/task-9.md)): marked Phase 4's full 4,971 / 4,247 sweep intentionally deferred/skipped after Task 8's `N=300` benchmarks ([task8_smoke_eval.md](./audits/task8_smoke_eval.md)) satisfied the `Strong Go` gate, and marked Phase 5 `DONE` (`scripts/tag_planner.py`, `scripts/tag_mcp_server.py`, `scripts/tag_demo_app.py`, `demo/curated_scenarios.json`, shipped `stores/*.rl`, `DESIGN.md`, `README.md`).
 - `1.06` — Synced Relate runtime contract (`v1.6.0`, Ontology `1.2.0`) and Phase 2–3 execution status with [task-6.md](./Tasks/task-6.md)–[task-8.md](./Tasks/task-8.md): marked Phase 2 (`stores/*.rl`) and Phase 3 (`scripts/eval_tag.py` + Task 8 fixes) `DONE`, updated Sections 0.3, 4, and 6 to trace-aligned `Q1b`, weighted query-conditioned `Q2`/`Q5`, score-aware fusion, and duplicate-only `Q4` swaps, and recorded Task 8 `N=500` live `.rl` latencies.
 - `1.05` — Completed Pre-Build Audit ([pre_build_audit.md](./audits/pre_build_audit.md)) resolving all 9 open issues: fixed `Q1` `FDR-Flat` leakage/`null` `error_rate` filtering & fulltext sanitization (`Q1a`/`Q1b`/`Q1c`), redesigned `Q5` `Schema-Only TAG` around `ParamKey` + `MENTIONS_PARAM_KEY` + `Domain` (zero-trace `OutputKey`s are `0%`), reconciled parallel episode counts (`3,003`/`3,852` distinct-pair vs. `4,309`/`4,385` total incl. same-tool repeats), removed residual `embedded`/`relate-python` wording, benchmarked `Relate v1.5.0` at full `14.7k`/`21.5k` scale (`FLOAT32` vectors + `UNWIND` queries achieve `8.07–11.84 ms` P95 `Q1_vec` and `2.05–5.07 ms` P95 `Q2–Q5`), pinned `BAAI/bge-small-en-v1.5` (`384`-dim) and `.venv` setup plan, verified `required: true` prevalence (`96.4%`/`95.7%` of param-bearing tools), measured graph coverage ceilings (adding strictly within-episode `CO_OCCURS` + bidirectional `Q2`), and added **Phase 5 (`tag_mcp_server.py` + code-mode DAG compiler)**.
 - `1.04` — Completed Task 4 ([relate_surface_verification.md](./audits/relate_surface_verification.md), [smoke_test_relate.py](./scripts/smoke_test_relate.py)): verified `Relate v1.5.0` `--mcp stdio|PORT`, HTTP Query API v2 (`POST /db/neo4j/query/v2` via `httpx`), `--read-only=live` (directory-only), `relate clone` (`.rl`), Ontology Spec `1.1.0` `set`/`get`, and `1.34 ms`–`6.04 ms` warm P50/P95 latencies over 500 tools (384-dim); marked Phase 1.1 Gate PASSED and updated Section 0.3 & Section 4.
@@ -169,8 +170,8 @@ Implement all methods over **user-turn eval episodes** against the **pooled glob
    - **Trace-Enriched TAG (`Q1b + Q2–Q4`):** Trace-aligned `Q1b` seed search (`tool_trace_ft` + `freq_alpha`) + weighted consensus & query-conditioned `Q2` (bidirectional `FEEDS`/`FOLLOWED_BY` 1–2 hop + `CO_OCCURS` + optional `SHORTEST 1`) + score-aware `_fuse_candidates` with gentle post-discovery `err_tiebreak` + `Q3` (`NOT EXISTS` required-`Param` tail injection) + `Q4` (`in_deg` parallel-batch partitioning, `healthier_alts` metadata, and duplicate-only 1-for-1 replacement).
 2. **Regime 2 — Multi-Turn Interactive Comparison (`FDR-Iterative`):** Re-runs `FDR-Flat` (`Q1a`) at each assistant round of the gold trajectory using intermediate tool names/response keys; compared against single-shot TAG on retrieval round-trips ($1$ vs. $L$), cumulative schema tokens, and end-of-episode recall.
 
-### Phase 4 — Evaluation & Honest Reporting (see [eval_protocol.md](./docs/eval_protocol.md))
-Measure and report per-problem metrics on held-out multi-tool user-turn episodes (`4,971` `graphsyn`, `4,247` `looptool_23k`), reporting **All Multi-Tool** (`4,971` / `4,247`) and **Multi-Hop ($L \ge 2$)** (`2,300` / `546`) slices, **Exact Tool ID** (primary) and **Intent-Equivalent** (duplicate-sensitivity check), plus **seen-tool** (`4,845` / `3,933` at $\ge 1$) vs. **cold-start** (`126` / `314`) slices:
+### Phase 4 — Full-Split Evaluation Sweep *(DEFERRED / SKIPPED in favor of Phase 5 — `Strong Go` validated by Task 8 `N=300` in [task8_smoke_eval.md](./audits/task8_smoke_eval.md))*
+The full-split sweep (`4,971` `graphsyn`, `4,247` `looptool_23k`) is intentionally skipped for hackathon delivery because Task 8's 300-episode strided verification already establishes the `Strong Go` deltas (`+7.7` to `+18.0 pp` `All Full@10`, `+14.5` to `+22.7 pp` `L>=2 Full@10`, `18.64 / 27.36 ms` P95 hot-path latency). If run later via `scripts/eval_tag.py` ([eval_protocol.md](./docs/eval_protocol.md)), the sweep covers **All Multi-Tool** (`4,971` / `4,247`) and **Multi-Hop ($L \ge 2$)** (`2,300` / `546`) slices, **Exact Tool ID** (primary) and **Intent-Equivalent** (duplicate-sensitivity check), plus **seen-tool** (`4,845` / `3,933` at $\ge 1$) vs. **cold-start** (`126` / `314`) slices:
 1. **Problem 1 (Multi-hop & Bridge Tools):**
    - `Bridge-Tool Recall@k` (recall on downstream / low-lexical-overlap bridge tools in $L \ge 2$ episodes).
    - `Full-Chain Recall@k` and `@Budget B` (fraction of episodes where *every* required tool in $G_t$ is retrieved).
@@ -183,11 +184,11 @@ Measure and report per-problem metrics on held-out multi-tool user-turn episodes
    - Prompt tokens consumed (candidate schemas returned vs. full catalog).
    - Warm P50 / P95 query latency (ms) via persistent `relate serve --http` (`Q1-vec + Q2–Q4` hot-path vs. `Q1-hybrid`).
 
-### Phase 5 — Reference Prototype: TAG MCP Planner & Code-Mode Compiler (`tag_mcp_server.py`, gated on Phase 4)
-Once Phase 4 validates TAG (`Strong Go` or `Schema-Driven Pivot`), deliver a runnable reference workflow fulfilling [idea_proposal.md](./idea_proposal.md)'s three consumers over `./mcp_tools.rl` (or `--read-only=live` `./mcp_tools_db`):
-1. **Agent Consumer (`plan_tools` over MCP):** Thin Python MCP server (`mcp` SDK over `stdio`/HTTP, backed by `relate serve --http`) wrapping `Q1`–`Q5` into a single `plan_tools(query, k, mode)` tool alongside Relate's native `relate serve --mcp` (`read_cypher`, `get_schema`).
-2. **Executor Consumer (`compile_codemode_skeleton`):** Deterministic DAG-to-code-mode stage compiler turning `Q4` topological batches (`batch_0_parallel` $\to$ `batch_1` $\to \dots$) and `Q3`/`FEEDS_PARAM` (`from_key -> to_param`) edges into typed parallel (`asyncio.gather` / `Promise.all`) orchestration skeletons.
-3. **Tool-Author Consumer (`audit_tool_graph`):** Runs `Q6` diagnostics surfacing high-error bottlenecks, uncalled/isolated dead-end tools, and high-support hot chains for fusion/caching.
+### Phase 5 — Reference Prototype: TAG Web UI, MCP Planner & Code-Mode Compiler *(DONE — see [task-9.md](./Tasks/task-9.md))*
+Delivered and verified end-to-end against live `Relate v1.6.0` (`stores/graphsyn.rl` and `stores/looptool_23k.rl`), fulfilling [idea_proposal.md](./idea_proposal.md)'s three consumers via shared `scripts/tag_planner.py`, `demo/curated_scenarios.json` (`8` presets), `scripts/tag_mcp_server.py` (`mcp 2.x` `MCPServer` over `stdio` / `streamable-http`), and `scripts/tag_demo_app.py` (Nordic Plum Starlette Web UI, `DESIGN.md`):
+1. **Agent Consumer (`plan_tools`):** `Q1b + Q2 + Q3 + Q4` side-by-side against `FDR-Flat` (`Q1a`) and `FDR-Trace` (`Q1c`) with 3-tier query embedding (`cached preset`, lazy `../.venv` BGE worker, portable `fulltext+graph fallback`), SVG dependency subgraph, `tiktoken` savings, and live Cypher trace.
+2. **Executor Consumer (`compile_codemode_skeleton`):** Deterministic DAG-to-code-mode compiler turning `Q4` topological batches (`Batch 0` parallel `asyncio.gather` $\to$ `Batch 1+`) and `Q3`/`FEEDS_PARAM` (`from_key -> to_param`) edges into typed Python orchestration skeletons with `healthier_alts` warnings.
+3. **Tool-Author Consumer (`audit_tool_graph`):** Live `Q6` diagnostics surfacing high-error bottlenecks (`error_rate >= 0.30`), uncalled/isolated dead-end tools, recurring hot chains (`count >= 3`), `GRAPH COUNTS`, and Ontology `1.2.0`.
 
 ---
 
