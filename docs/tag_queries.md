@@ -1,9 +1,10 @@
 # TAG Relate Data Model & Cypher Query Pack
 
-**Version:** `1.03`  
-**AGY CLI Session ID:** `68d94d19-1635-4459-ba9b-13c0f22e2f74`
+**Version:** `1.04`  
+**AGY CLI Session ID:** `ea6217b7-9f91-47c0-aa6e-f41f02e92b4f`
 
 ## Changelog
+- `1.04` — Synced `Q1b`, `Q2`, `Q4`, and `Q5` Cypher templates with Task 8 fixes in `scripts/eval_tag.py`: aligned `Q1b` (`tool_trace_ft` + `freq_alpha` without destructive seed `error_rate` multiplication), upgraded `Q2` and `Q5` to weighted `$seeds` (`UNWIND $seeds AS s`) with `sum(s.weight * per_seed_w)` consensus and `query_sim` conditioning (`k_bridges = 45`, `k_cold = 40`), and tightened `Q4` `healthier_alts` (`t.call_count >= 5`, `warn_err = 0.30`, `alt_sim_min = 0.92`, returning `alt.name`).
 - `1.03` — Updated relative links to flattened `Tasks/task-6.md`.
 - `1.02` — Aligned schema DDL, ontology contract, and `Q1`–`Q5` notes to **`Relate v1.6.0`** per [task-6.md](../Tasks/task-6.md) and user lock-in: added explicit `` `vector.quantization.type`: 'NONE' `` on `tool_vec` (avoiding `v1.6.0`'s `BINARY` default), updated Ontology Spec to `1.2.0` (requiring `"type": "<REL_TYPE>"` on relationships and `ontology.supported_version` capability key), added confidence/probability predicate pushdown inside `Q2` `SHORTEST 1`, and noted `v1.6.0` read-only `CALL` classification (`r`) and cached fulltext posting lists.
 - `1.01` — Resolved pre-build audit issues ([pre_build_audit.md](../audits/pre_build_audit.md)): pinned `BAAI/bge-small-en-v1.5` (`384`-dim) and native `vector(..., 384, FLOAT32)` storage (`3.4x` faster scan); unified flat search text on `t.search_text` + `t.trace_text` (`2.1x` faster fulltext + param parity); split `Q1` into zero-trace `Q1a` (`FDR-Flat` / `Schema-Only TAG`), null-safe reliability-aware `Q1b` (`Trace-Enriched TAG`), and `Q1c` (`FDR-Trace`) with `{limit: $k_ft}` and query sanitization; rewrote `Q2`–`Q4` using `UNWIND` index seeks and explicit bidirectional 1–2 hop + within-episode `CO_OCCURS` expansion (`1.68–1.87 ms` P50 at 21.5k tools); redesigned `Q5` around `(:ParamKey)` + `(:Tool)-[:MENTIONS_PARAM_KEY]->(:ParamKey)` + `(:Domain)` via `CALL (seed) { UNION ALL }` (`4.64 ms` P50 at 21.5k tools) without zero-trace `OutputKey` dependency; calibrated `Q4` `$alt_sim_min` (`0.85`) for BGE-v1.5; expanded `Q6` with uncalled/dead-end and hot-chain queries.
@@ -109,24 +110,23 @@ LIMIT $m_seeds
 RETURN t.id AS tool_id, t.name AS name, seed_score;
 ```
 
-#### Q1b — Reliability-Aware Seed Search (`Trace-Enriched TAG` only, null-safe `error_rate`)
+#### Q1b — Trace-Aligned Seed Search (`Trace-Enriched TAG` only, matches `Q1c` top-80 seeds)
 
-*(Swap `Q1b-vec` by omitting the `tool_ft` branch in `<20 ms` hot-path mode.)*
+*(Swap `Q1b-vec` by omitting the `tool_trace_ft` branch in `<20 ms` hot-path mode; reliability is handled post-discovery via gentle tie-breaking and `Q4`.)*
 
 ```cypher
 CALL {
   CALL db.index.vector.queryNodes('tool_vec', $k_vec, $query_vec) YIELD node, score
   RETURN node AS t, score * $w_vec AS part_score
   UNION ALL
-  CALL db.index.fulltext.queryNodes('tool_ft', $safe_query_text, {limit: $k_ft}) YIELD node, score
+  CALL db.index.fulltext.queryNodes('tool_trace_ft', $safe_query_text, {limit: $k_ft}) YIELD node, score
   RETURN node AS t, (score / (1.0 + score)) * $w_ft AS part_score
 }
-WITH t, sum(part_score) AS raw_seed_score
-WHERE coalesce(t.error_rate, 0.0) <= $max_error_rate
-WITH t, raw_seed_score * (1.0 - $err_penalty * coalesce(t.error_rate, 0.0)) AS seed_score
+WITH t, sum(part_score) AS raw_score
+WITH t, raw_score * (1.0 + $freq_alpha * log(1.0 + coalesce(t.call_count, 0))) AS seed_score
 ORDER BY seed_score DESC
 LIMIT $m_seeds
-RETURN t.id AS tool_id, t.name AS name, t.error_rate AS error_rate, seed_score;
+RETURN t.id AS tool_id, t.name AS name, t.error_rate AS error_rate, t.call_count AS call_count, seed_score;
 ```
 
 #### Q1c — `FDR-Trace` (Steelman Trace-Enriched Flat Baseline, zero graph traversal)
@@ -148,13 +148,13 @@ LIMIT $k_out
 RETURN t.id AS tool_id, t.name AS name, fdr_trace_score;
 ```
 
-### Q2 — Scenario A: Bidirectional Multi-Hop Bridge & Co-Occurrence Expansion (`UNWIND` + Explicit Hops)
+### Q2 — Scenario A: Weighted Consensus & Query-Conditioned Bridge Expansion (`UNWIND` + Explicit Hops)
 
-Starting from top-$m$ seed IDs `$seed_ids`, expands **upstream** 1–2 hops (`FEEDS|FOLLOWED_BY`), **downstream** 1 hop (`FEEDS|FOLLOWED_BY`, covering the ~30% of multi-hop episodes where the prompt matches the first tool best), and 1-hop parallel **co-occurrence** (`CO_OCCURS`) via `UNWIND` + `CALL (seed) { UNION ALL }` (`1.68 ms` P50 / `2.05 ms` P95 at `21,468` tools):
+Starting from rank-weighted top-$m$ seeds `$seeds` (`{id, weight}`), expands **upstream** 1–2 hops (`FEEDS|FOLLOWED_BY`), **downstream** 1 hop (`FEEDS|FOLLOWED_BY`, covering the ~30% of multi-hop episodes where the prompt matches the first tool best), and 1-hop parallel **co-occurrence** (`CO_OCCURS`) via `UNWIND $seeds AS s` + `CALL (seed) { UNION ALL }`, deduplicating per `(seed, cand)` before summing weighted multi-seed support and conditioning on `vector.similarity.cosine(cand.embedding, $query_vec)` (`~3.5–4.7 ms` P50/P95 at `k_bridges = 45`):
 
 ```cypher
-UNWIND $seed_ids AS sid
-MATCH (seed:Tool {id: sid})
+UNWIND $seeds AS s
+MATCH (seed:Tool {id: s.id})
 CALL (seed) {
   -- 1-hop upstream producer
   MATCH (prod:Tool)-[r:FEEDS|FOLLOWED_BY]->(seed)
@@ -193,10 +193,20 @@ CALL (seed) {
     AND c.cond_prob >= $min_co_prob
   RETURN peer AS cand, 0.70 * c.cond_prob AS w
 }
-WITH cand, max(w) AS bridge_score
+WITH s, cand, max(w) AS per_seed_w
+WITH cand,
+     sum(s.weight * per_seed_w) AS raw_bridge_score,
+     count(DISTINCT s.id) AS seed_support,
+     vector.similarity.cosine(cand.embedding, $query_vec) AS query_sim
+WITH cand,
+     raw_bridge_score,
+     seed_support,
+     query_sim,
+     raw_bridge_score * (CASE WHEN query_sim > 0.5 THEN (query_sim - 0.5) ELSE 0.05 END) AS bridge_score
 ORDER BY bridge_score DESC
 LIMIT $k_bridges
-RETURN cand.id AS tool_id, cand.name AS name, cand.error_rate AS error_rate, bridge_score;
+RETURN cand.id AS tool_id, cand.name AS name, cand.error_rate AS error_rate,
+       cand.call_count AS call_count, bridge_score, raw_bridge_score, seed_support, query_sim;
 ```
 
 For pairwise chain completion between two selected anchor tools `$src_id` and `$dst_id` (`v1.6.0` search-time relationship predicate pushdown):
@@ -241,7 +251,7 @@ RETURN cand.id AS target_tool,
 
 ### Q4 — Scenario C: Induced Subgraph, Parallel-Batch Partitioning & Failure Alternatives
 
-Computes each selected tool's in-degree inside the induced directed `[:FEEDS]` subgraph via `COUNT { ... }` (`in_deg = 0` forms **Batch 0**, executable in parallel; `CO_OCCURS` edges are intentionally excluded from `in_deg` / `out_edges` so co-occurring tools remain parallel) and surfaces healthier domain alternatives whenever `t.error_rate >= $warn_err` (`$alt_sim_min = 0.85` calibrated for `bge-small-en-v1.5`; `1.87 ms` P50 / `2.61 ms` P95 at `21,468` tools):
+Computes each selected tool's in-degree inside the induced directed `[:FEEDS]` subgraph via `COUNT { ... }` (`in_deg = 0` forms **Batch 0**, executable in parallel; `CO_OCCURS` edges are intentionally excluded from `in_deg` / `out_edges` so co-occurring tools remain parallel) and surfaces healthier domain alternatives as structured metadata whenever `t.call_count >= 5` and `t.error_rate >= $warn_err` (`$warn_err = 0.30`, `$alt_sim_min = 0.92` calibrated for `bge-small-en-v1.5`, with rank-replacement gated strictly on functional near-duplicates):
 
 ```cypher
 WITH $selected_ids AS sel
@@ -256,16 +266,18 @@ OPTIONAL MATCH (t)-[e:FEEDS|FOLLOWED_BY]->(nxt:Tool)
 WHERE nxt.id IN sel AND nxt.id <> t.id
 OPTIONAL MATCH (t)-[:IN_DOMAIN]->(:Domain)<-[:IN_DOMAIN]-(alt:Tool)
 WHERE alt.id <> t.id
+  AND coalesce(t.call_count, 0) >= 5
   AND coalesce(t.error_rate, 0.0) >= $warn_err
   AND coalesce(alt.error_rate, 1.0) + 0.15 < t.error_rate
   AND alt.call_count >= 5
   AND vector.similarity.cosine(t.embedding, alt.embedding) >= $alt_sim_min
 WITH t, in_deg,
      [x IN collect(DISTINCT {to: nxt.id, rel: type(e), conf: coalesce(e.confidence, e.cond_prob)}) WHERE x.to IS NOT NULL] AS out_edges,
-     [a IN collect(DISTINCT {id: alt.id, err: alt.error_rate, calls: alt.call_count, sim: vector.similarity.cosine(t.embedding, alt.embedding)}) WHERE a.id IS NOT NULL][0..3] AS healthier_alts
+     [a IN collect(DISTINCT {id: alt.id, name: alt.name, err: alt.error_rate, calls: alt.call_count, sim: vector.similarity.cosine(t.embedding, alt.embedding)}) WHERE a.id IS NOT NULL][0..5] AS healthier_alts
 RETURN t.id AS tool_id,
        t.name AS name,
        t.error_rate AS error_rate,
+       t.call_count AS call_count,
        in_deg,
        CASE WHEN in_deg = 0 THEN 'batch_0_parallel' ELSE 'dependent' END AS exec_stage,
        out_edges,
@@ -277,11 +289,11 @@ ORDER BY in_deg ASC, coalesce(t.error_rate, 0.0) ASC;
 
 ### Q5 — Schema-Only / Cold-Start TAG (Zero-Trace Regime)
 
-Works on **both** `category`-annotated catalogs (`looptool_23k`) and `category`-free / `outputSchema`-free catalogs (`graphsyn`) without requiring any trace-mined `OutputKey`s (`4.64 ms` P50 / `5.07 ms` P95 at `21,468` tools):
+Works on **both** `category`-annotated catalogs (`looptool_23k`) and `category`-free / `outputSchema`-free catalogs (`graphsyn`) without requiring any trace-mined `OutputKey`s (omitting the `OutputKey -> FEEDS_PARAM` branch when catalogs declare `0%` `outputSchema`):
 
 ```cypher
-UNWIND $seed_ids AS sid
-MATCH (seed:Tool {id: sid})
+UNWIND $seeds AS s
+MATCH (seed:Tool {id: s.id})
 CALL (seed) {
   -- 1. Domain/prefix peers (high coverage on looptool_23k)
   MATCH (seed)-[:IN_DOMAIN]->(d:Domain)<-[:IN_DOMAIN]-(peer:Tool)
@@ -297,18 +309,24 @@ CALL (seed) {
   MATCH (seed)-[:ACCEPTS]->(:Param)-[:HAS_KEY]->(pk:ParamKey)<-[:HAS_KEY]-(:Param)<-[:ACCEPTS]-(peer:Tool)
   WHERE peer.id <> seed.id AND NOT pk.is_generic AND pk.df <= $max_param_df
   RETURN peer, 0.6 / log(1.0 + pk.df) AS struct_w, 'shared_param:' + pk.id AS reason
-  UNION ALL
-  -- 4. Declared outputSchema match (when servers declare outputSchema)
-  MATCH (peer:Tool)-[:EMITS]->(:OutputKey)-[fp:FEEDS_PARAM {match_kind: 'schema_match'}]->(:Param)<-[:ACCEPTS]-(seed)
-  WHERE peer.id <> seed.id
-  RETURN peer, fp.confidence AS struct_w, 'output_schema' AS reason
 }
-WITH peer, max(struct_w) AS best_w, collect(DISTINCT reason)[0..3] AS reasons
-WITH peer, best_w * vector.similarity.cosine(peer.embedding, $query_vec) AS cold_start_score, reasons
+WITH s, peer, max(struct_w) AS per_seed_w, head(collect(DISTINCT reason)) AS top_reason
+WITH peer,
+     max(s.weight * per_seed_w) AS max_sw,
+     sum(s.weight * per_seed_w) AS raw_struct_score,
+     count(DISTINCT s.id) AS seed_support,
+     collect(DISTINCT top_reason)[0..3] AS reasons,
+     vector.similarity.cosine(peer.embedding, $query_vec) AS query_sim
+WITH peer, max_sw, raw_struct_score, seed_support, reasons, query_sim,
+     (0.5 * max_sw + 0.5 * (raw_struct_score / (1.0 + raw_struct_score)))
+     * (CASE WHEN query_sim > 0.5 THEN (query_sim - 0.5) ELSE 0.05 END) AS cold_start_score
 ORDER BY cold_start_score DESC
 LIMIT $k_cold
-RETURN peer.id AS peer_id, peer.name AS name, cold_start_score, reasons;
+RETURN peer.id AS peer_id, peer.name AS name, cold_start_score,
+       raw_struct_score, max_sw, seed_support, query_sim, reasons;
 ```
+
+*(Note: When servers declare explicit `outputSchema`, a 4th `UNION ALL` branch matching `(peer)-[:EMITS]->(:OutputKey)-[fp:FEEDS_PARAM {match_kind: 'schema_match'}]->(:Param)<-[:ACCEPTS]-(seed)` can be included; both `graphsyn` and `looptool_23k` have `0%` declared `outputSchema`, so `Q5_SCHEMA_ONLY` in `scripts/eval_tag.py` omits it to prevent trace-inferred `OutputKey` leakage.)*
 
 ### Q6 — Graph Health & Author Analytics
 
