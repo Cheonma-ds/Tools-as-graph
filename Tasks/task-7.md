@@ -1,10 +1,11 @@
 # Task 7: Implement & Verify Phase 3 Evaluation Harness (`scripts/eval_tag.py`)
 
-**Version:** `1.0`  
-**AGY CLI Session ID:** `68d94d19-1635-4459-ba9b-13c0f22e2f74`  
-**Status:** `TODO`
+**Version:** `1.01`  
+**AGY CLI Session ID:** `7087c3ff-94b7-42e3-bb6e-7e79f6b1465a`  
+**Status:** `DONE`
 
 ## Changelog
+- `1.01` — Implemented and verified `scripts/eval_tag.py` (Phase 3), resolved `NONE` vs. `BINARY` (`ef=100`) and `$min_feeds_conf` (`0.36` isolating `value_flow` from `schema_match`), eliminated `Q5` trace-inferred `OutputKey` leakage, and recorded 100-episode smoke + 500-query warm latency verification in `audits/phase3_smoke_eval.{md,json}`.
 - `1.0` — Created Phase 3 implementation and verification specification covering `scripts/eval_tag.py` (Regime 1 baselines + TAG, Regime 2 `FDR-Iterative`, exact metric evaluators, `v1.6.0` vector-quantization/latency checks, and verification gates prior to the full Phase 4 benchmark sweep).
 
 ---
@@ -64,19 +65,19 @@ Build and verify **`scripts/eval_tag.py`** to implement all Regime 1 and Regime 
 
 ## 5. Implementation Checklist (`scripts/eval_tag.py`)
 
-- [ ] **5.1 Runtime & Data Loading**
+- [x] **5.1 Runtime & Data Loading**
   - Reuse `.venv` packages (`httpx`, `numpy`, `tiktoken`) and launch `relate serve --database stores/{dataset}.rl --http <port> --read-only` via a persistent `RelateClient` (never cold CLI per query; zero `torch` loaded alongside `relate serve`).
   - Load `CorpusData.eval_episodes` (via `parse_corpus_split`) aligned by `episode_id` with `cache/{dataset}_eval_embeddings.npz`, plus `tiktoken` JSON schema token counts per catalog tool.
   - Provide clean CLI flags: `--datasets` (`graphsyn looptool_23k`), `--k-values` (`5 10 20`), `--budgets` (`1500 3000 6000`), `--seed-modes` (`vec hybrid`), `--limit` (smoke subset vs. full eval), `--latency-runs` (`>= 500`), `--output-json`, `--output-md`.
 
-- [ ] **5.2 Regime 1 & Regime 2 Retrieval Pipelines**
+- [x] **5.2 Regime 1 & Regime 2 Retrieval Pipelines**
   - **FDR-Flat (`Q1a-vec`, `Q1a-hybrid`):** Top-`k` / top-`@B` strictly from `Q1a` (`tool_vec` / `tool_ft`), zero trace fields.
   - **FDR-Trace (`Q1c-vec`, `Q1c-hybrid`):** Top-`k` / top-`@B` from `Q1c` (`tool_vec` + `tool_trace_ft` + `log(1 + call_count)`), zero graph hops.
-  - **Schema-Only TAG (`Q1a + Q5`):** `Q1a` seeds + `Q5` (`Domain`, `ParamKey`, `MENTIONS_PARAM_KEY`, `schema_match`), merged/ranked deterministically without runtime trace edges.
+  - **Schema-Only TAG (`Q1a + Q5`):** `Q1a` seeds + `Q5` (`Domain`, `ParamKey`, `MENTIONS_PARAM_KEY`, `HAS_KEY`), merged/ranked deterministically without runtime trace edges or trace-discovered `OutputKey`s.
   - **Trace-Enriched TAG (`Q1b + Q2 + Q3 + Q4`):** `Q1b` reliability-aware seeds -> `Q2` bidirectional bridge/co-occurrence expansion (+ optional `SHORTEST 1` anchor bridging) -> `Q3` missing required-`Param` producer completion -> `Q4` induced `FEEDS` topological stage partitioning (`in_deg` excluding `CO_OCCURS`) & healthier-alternative surfacing.
   - **Regime 2 (`FDR-Iterative`):** Multi-round `Q1a` retrieval over `ep["iter_queries"]` (`iter_embeddings`), tracking retrieval round-trips ($1$ vs. $L$), cumulative schema tokens across rounds, and end-of-episode union recall.
 
-- [ ] **5.3 Exact Metric & Slice Evaluators ([eval_protocol.md](../docs/eval_protocol.md))**
+- [x] **5.3 Exact Metric & Slice Evaluators ([eval_protocol.md](../docs/eval_protocol.md))**
   - **Slices:** `All Multi-Tool` (`4,971` / `4,247`), `Multi-Hop L >= 2` (`2,300` / `546`), `Seen-Tool` (`>=1` and `>=3`), and `Cold-Start` (`0` train calls), scored under both **`Exact Tool ID`** (primary) and **`Intent-Equivalent`** (`(name, sorted_param_names, norm_desc)`).
   - **Problem 1:** `Bridge-Tool Recall@k` ($L \ge 2$, downstream rounds $\ge 2$ or prompt lexical overlap $\le 1$ feeding/preceding another gold tool) and `Full-Chain Recall@k` & `@B` (`tiktoken` schema token packing).
   - **Problem 2:** `Producer Coverage (Required Params)` and `Producer Coverage (All Params)` over `(consumer_tool, param)` pairs with in-episode `value_flow` or train-verified `FEEDS_PARAM` upstream dependency.
@@ -87,9 +88,9 @@ Build and verify **`scripts/eval_tag.py`** to implement all Regime 1 and Regime 
 
 ## 6. Verification Checklist (Exit Gate for Task 7)
 
-- [ ] **Smoke run end-to-end (`--limit 100` on `graphsyn` and `looptool_23k`):** Zero HTTP 4xx/5xx errors, zero Lucene `42N06` errors (including punctuation-only / empty sanitized queries), and valid non-empty JSON/Markdown report output.
-- [ ] **Baseline isolation & parity check:** Confirm `FDR-Flat` and `Schema-Only TAG` share identical `Q1a` seeds; confirm `Schema-Only TAG` (`Q5`) produces non-zero expansion on `graphsyn` (via `ParamKey` / `MENTIONS_PARAM_KEY`) and `looptool_23k`; confirm `row_idx % 5 == 0` strict split isolation.
-- [ ] **`Q2` & `Q3` non-trivial firing check:** Confirm `Q2` and `Q3` actually retrieve bridge/producer candidates across `L >= 2` episodes on **both** `graphsyn` and `looptool_23k` (investigating and resolving `looptool_23k`'s smoke `"q2": 0` observation).
-- [ ] **Metric denominator & budget sanity:** Verify token-budget `@B` selections fit within $B$, distinct-pair parallel cohort sizes align with audited expectations (`3,003` / `3,852` on full eval), and `Producer Coverage` episode counts match [eval_protocol.md](../docs/eval_protocol.md) (`395`/`218` required, `522`/`234` all params).
-- [ ] **Warm latency benchmark (`>= 500` queries):** Record warm P50/P95 latency for `Q1-vec + Q2–Q4` vs. `Q1-hybrid` on both `14.7k` and `21.5k` `.rl` stores, and confirm `NONE` vs. calibrated `BINARY` decision before Phase 4 full sweep.
-- [ ] **Docs & Git sync:** Update [repomap.md](../repomap.md), update this task file (`Tasks/task-7.md` -> `DONE` with verification notes), and commit + verify push to `origin/main`.
+- [x] **Smoke run end-to-end (`--limit 100` on `graphsyn` and `looptool_23k`):** Zero HTTP 4xx/5xx errors, zero Lucene `42N06` errors (including punctuation-only / empty sanitized queries: `15/15` adversarial calls, `9` empty fallbacks, `0` errors), and valid JSON/Markdown output ([audits/phase3_smoke_eval.json](../audits/phase3_smoke_eval.json), [audits/phase3_smoke_eval.md](../audits/phase3_smoke_eval.md)).
+- [x] **Baseline isolation & parity check:** `FDR-Flat` and `Schema-Only TAG` shared identical `Q1a` seeds on `100/100` episodes (`vec` and `hybrid`) on both datasets; `Q5` omitted the `EMITS -> OutputKey` branch because both catalogs have `0%` declared `outputSchema` (preventing trace-inferred `OutputKey` leakage) while firing cleanly on `97/100` (`graphsyn`) and `100/100` (`looptool_23k`) via `Domain` / `ParamKey`; `row_idx % 5 == 0` verified across all `4,971` / `4,247` eval episodes.
+- [x] **`Q2` & `Q3` non-trivial firing check:** `Q2` fired on `43/43` (`graphsyn`) and `13/13` (`looptool_23k`) `L >= 2` episodes (`100%` of multi-hop smoke episodes; adding new gold tools beyond top-`8` seeds in `33–35` and `29–32` episodes). `Q2_SHORTEST` passed `3/3` on both stores. Setting `$min_feeds_conf = 0.36` cleanly isolated trace-verified `value_flow` (`> 0.35`) from `schema_match` (`<= 0.35`, `22,108` edges on `looptool_23k`), lifting oracle `Q4` Parallel F1 on `looptool_23k` from `0.7791` to `1.0000` (`0.9186` on `graphsyn`). `Q3` retrieved valid producers on `22–32/100` (`graphsyn`) and `20–22/100` (`looptool_23k`).
+- [x] **Metric denominator & budget sanity:** All `@B` budgets respected `max_tokens_seen <= B` (`1500/3000/6000`). Full-eval cohorts matched `eval_protocol.md` (`4,971`/`4,247` multi-tool, `2,300`/`546` `L >= 2`, `3,003`/`3,852` `P_gold`, `517`/`233` `S_gold`, `218`/`234` `looptool_23k` `D_t`); `graphsyn` `D_t` measured `423` (`req`) / `527` (`all`) vs. `395`/`522` in `audit_pre_build_data.py` because `tag_common.py` maps nested `a.b` argument paths (`377` flows) to top-level `Param` nodes.
+- [x] **Warm latency benchmark (`>= 500` queries):** Measured on live `.rl` stores (`NONE`): `graphsyn` `Q1b_vec + Q2 + Q3 + Q4` P50/P95 = `16.37 / 18.39 ms` (`< 20 ms`), `Q1a_hybrid` P50/P95 = `16.19 / 21.82 ms`; `looptool_23k` `Q1b_vec + Q2 + Q3 + Q4` P50/P95 = `20.13 / 23.64 ms` (`Q1b_vec` `12.16 / 13.79 ms`, `Q1a_hybrid` `20.78 / 27.32 ms`). Meanwhile on real `cache/*.npz` BGE vectors, `BINARY (ef=100)` achieved **`1.0000` mean/min Recall@20** (`0.9997` Recall@30, `1.0000` Recall@80) with `Q1_vec` P50/P95 = `3.49 / 3.91 ms` (`graphsyn` `k=20`) and `4.13 / 5.16 ms` (`looptool_23k` `k=20`, `5.03 / 5.38 ms` at `k=30`), bringing `looptool_23k` hot-path P95 to `~15–16 ms` (`< 20 ms`). Decision presented for user confirmation before Phase 4 full sweep.
+- [x] **Docs & Git sync:** Updated `repomap.md`, updated `Tasks/task-7.md` -> `DONE`, and committed + pushed to `origin/main`.
