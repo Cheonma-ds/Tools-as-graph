@@ -1,0 +1,57 @@
+{
+  "relate_version": "Relate v1.6.0\nLicense: Apache 2.0 (binary)",
+  "tools_loaded": 500,
+  "embedding_dim": 384,
+  "ingest_ms": 294.1,
+  "clone_ms": 59.16,
+  "rl_bundle_kb": 1184.0,
+  "ontology_roundtrip_ok": true,
+  "warm_http_latency_100_runs_ms": {
+    "Q1_hybrid_seed": {
+      "p50_ms": 1.75,
+      "p95_ms": 1.91,
+      "mean_ms": 1.75,
+      "max_ms": 2.0
+    },
+    "Q2_bridge_expand": {
+      "p50_ms": 6.41,
+      "p95_ms": 6.68,
+      "mean_ms": 6.42,
+      "max_ms": 7.68
+    },
+    "Q3_param_gap": {
+      "p50_ms": 2.33,
+      "p95_ms": 2.62,
+      "mean_ms": 2.37,
+      "max_ms": 2.94
+    },
+    "Q4_batch_plan": {
+      "p50_ms": 1.67,
+      "p95_ms": 1.96,
+      "mean_ms": 1.69,
+      "max_ms": 3.33
+    },
+    "Q5_cold_start": {
+      "p50_ms": 1.37,
+      "p95_ms": 1.53,
+      "mean_ms": 1.39,
+      "max_ms": 1.59
+    }
+  },
+  "mcp_http": {
+    "status": 200,
+    "ok": true,
+    "preview": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"relate-mcp\",\"version\":\"1.6.0\"}}}"
+  },
+  "mcp_stdio": {
+    "returncode": 0,
+    "tools": [
+      "write_cypher",
+      "read_cypher",
+      "get_schema"
+    ]
+  },
+  "read_only_live_dir_ok": true,
+  "read_only_live_rl_rejected": true,
+  "read_only_live_rl_stderr": "Error: Failed to open Relate: semantic error: live freshness (WAL follow) is only supported for native directory databases"
+}

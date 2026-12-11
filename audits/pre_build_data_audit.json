@@ -1,0 +1,549 @@
+{
+  "graphsyn.jsonl": {
+    "file": "graphsyn.jsonl",
+    "elapsed_sec": 27.07,
+    "item2_schema_signals": {
+      "catalog_size": 14730,
+      "tools_with_output_schema": 0,
+      "tools_with_category": 0,
+      "tools_with_category_peer": 0,
+      "distinct_categories": 0,
+      "tools_with_prefix": 1721,
+      "tools_with_prefix_peer": 816,
+      "distinct_prefixes": 1182,
+      "tools_with_api_hdr": 27,
+      "tools_with_api_hdr_peer": 27,
+      "distinct_api_hdrs": 2,
+      "top_10_nongen_param_leaves": [
+        [
+          "location",
+          533
+        ],
+        [
+          "symbol",
+          429
+        ],
+        [
+          "category",
+          270
+        ],
+        [
+          "string",
+          257
+        ],
+        [
+          "year",
+          247
+        ],
+        [
+          "region",
+          191
+        ],
+        [
+          "start_string",
+          188
+        ],
+        [
+          "end_string",
+          183
+        ],
+        [
+          "username",
+          170
+        ],
+        [
+          "storage",
+          163
+        ]
+      ],
+      "eval_multi_tool_schema_pair_coverage": {
+        "shared_nongen_param_leaf": 1304,
+        "nongen_param_in_peer_text": 1046,
+        "any_schema_signal": 1769,
+        "same_prefix": 24
+      },
+      "sample_tools": [
+        {
+          "name": "getZIP",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Retrieve town information from a given ZIP-code (Postleitzahl)"
+        },
+        {
+          "name": "estimatePaperDurability",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 3,
+          "n_req": 1,
+          "desc": "Estimate the durability of a paper based on its composition and processing parameters"
+        },
+        {
+          "name": "Get Song Related Content",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Retrieves related content for a given song, equivalent to the content shown in the 'Related' tab of the watch panel."
+        },
+        {
+          "name": "Get Player Last Year Summary",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Retrieves a summary of a specific player's performance in the last year."
+        },
+        {
+          "name": "getSpeciesCount",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Retrieve the count of species in a given ecological area"
+        },
+        {
+          "name": "getWarehouseInformation",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 2,
+          "n_req": 1,
+          "desc": "Retrieve information about a warehouse"
+        },
+        {
+          "name": "ScrumMasterTools.sprintPlanningAssistant",
+          "category": "",
+          "prefix": "ScrumMasterTools",
+          "api_hdr": "",
+          "n_params": 2,
+          "n_req": 2,
+          "desc": "Assists in planning sprints by estimating task durations and allocating resources effectively."
+        },
+        {
+          "name": "Get Live Giveaways and Worth Estimation",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 2,
+          "n_req": 2,
+          "desc": "Retrieve the total live giveaways and their worth estimation in dollars for a specific platform and type of giveaways."
+        },
+        {
+          "name": "camping.get_water_sources",
+          "category": "",
+          "prefix": "camping",
+          "api_hdr": "",
+          "n_params": 2,
+          "n_req": 1,
+          "desc": "Provides information on nearby natural water sources based on the current camping location and filters based on water qu"
+        },
+        {
+          "name": "Get Available Locations",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Retrieve available locations that can be used in the /leads/leads/ endpoint."
+        },
+        {
+          "name": "Body Mass Index (BMI) Calculator (Imperial)",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 2,
+          "n_req": 2,
+          "desc": "Calculates the Body Mass Index (BMI) of an individual using the imperial measurement system (pounds and inches)."
+        },
+        {
+          "name": "Get Hashtag by Name",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Retrieves information about a specific hashtag on Instagram"
+        }
+      ]
+    },
+    "item3_episode_counts": {
+      "ge_1_call": 23275,
+      "ge_2_calls": 6863,
+      "ge_2_distinct_tools": 4971,
+      "parallel_round_any_calls_ge2": 4309,
+      "parallel_round_AND_distinct_ge2": 3218,
+      "parallel_round_distinct_tools_ge2": 3021,
+      "episodes_with_P_gold_ge1": 3003,
+      "multi_hop_L2_distinct_ge2": 2300,
+      "multi_hop_L2_any_calls": 3164,
+      "episodes_with_S_gold_ge1": 517,
+      "parallel_round_same_tool_only": 1091
+    },
+    "item7_required_params": {
+      "catalog_tools": 14730,
+      "tools_with_properties": 12374,
+      "tools_with_required_key": 14730,
+      "tools_with_nonempty_required": 11933,
+      "total_params": 29512,
+      "total_required_params": 18875,
+      "pct_required_params": 63.96,
+      "train_feeds_param_on_required": 1301,
+      "train_feeds_param_on_optional": 668,
+      "eval_multi_episodes_total": 4971,
+      "eval_episodes_with_Dt_required": 395,
+      "eval_episodes_with_Dt_all_params": 522,
+      "eval_Dt_required_pairs": 482,
+      "eval_Dt_all_param_pairs": 693
+    },
+    "item8_graph_coverage": {
+      "seen_breakdown": {
+        "total_multi": 4971,
+        "seen_ge1": 4845,
+        "seen_ge3": 4377,
+        "cold_start": 126
+      },
+      "train_unique_feeds_pairs": 1476,
+      "train_unique_feeds_ge_035": 1122,
+      "train_unique_follow_ep_pairs": 6435,
+      "train_unique_follow_ep_ge_010": 6173,
+      "train_unique_follow_conv_pairs": 20875,
+      "train_unique_follow_conv_ge_010": 18329,
+      "eval_multi_tool": {
+        "total": 4971,
+        "follow_ep_any": 2255,
+        "follow_ep_ge_010": 2221,
+        "follow_conv_any": 3314,
+        "follow_conv_ge_010": 3155,
+        "union_ep_any": 2302,
+        "union_ep_thresh": 2264,
+        "union_conv_thresh": 3166,
+        "feeds_any": 573,
+        "feeds_ge_035": 496,
+        "feeds_1_or_2hop": 579
+      },
+      "eval_multi_tool_seen1": {
+        "total": 4845,
+        "follow_ep_any": 2249,
+        "follow_ep_ge_010": 2215,
+        "follow_conv_any": 3306,
+        "follow_conv_ge_010": 3147,
+        "union_ep_any": 2296,
+        "union_ep_thresh": 2258,
+        "union_conv_thresh": 3158,
+        "feeds_any": 573,
+        "feeds_ge_035": 496,
+        "feeds_1_or_2hop": 579
+      },
+      "eval_multi_hop_L2": {
+        "total": 2300,
+        "seed_bias_later_gt_first": 1160,
+        "follow_ep_any": 1744,
+        "follow_ep_ge_010": 1715,
+        "follow_conv_any": 1874,
+        "follow_conv_ge_010": 1798,
+        "union_ep_any": 1762,
+        "union_ep_thresh": 1734,
+        "union_conv_thresh": 1806,
+        "feeds_any": 482,
+        "feeds_ge_035": 415,
+        "feeds_1_or_2hop": 488,
+        "seed_bias_first_gt_later": 665,
+        "seed_bias_tie": 373
+      },
+      "eval_multi_hop_L2_seen1": {
+        "total": 2257,
+        "follow_ep_any": 1740,
+        "follow_ep_ge_010": 1711,
+        "follow_conv_any": 1870,
+        "follow_conv_ge_010": 1794,
+        "union_ep_any": 1758,
+        "union_ep_thresh": 1730,
+        "union_conv_thresh": 1802,
+        "feeds_any": 482,
+        "feeds_ge_035": 415,
+        "feeds_1_or_2hop": 488
+      }
+    }
+  },
+  "looptool_23k_messages.jsonl": {
+    "file": "looptool_23k_messages.jsonl",
+    "elapsed_sec": 18.74,
+    "item2_schema_signals": {
+      "catalog_size": 21468,
+      "tools_with_output_schema": 0,
+      "tools_with_category": 12575,
+      "tools_with_category_peer": 11196,
+      "distinct_categories": 3006,
+      "tools_with_prefix": 12997,
+      "tools_with_prefix_peer": 11272,
+      "distinct_prefixes": 3430,
+      "tools_with_api_hdr": 0,
+      "tools_with_api_hdr_peer": 0,
+      "distinct_api_hdrs": 0,
+      "top_10_nongen_param_leaves": [
+        [
+          "symbol",
+          697
+        ],
+        [
+          "location",
+          408
+        ],
+        [
+          "category",
+          342
+        ],
+        [
+          "q",
+          340
+        ],
+        [
+          "username",
+          329
+        ],
+        [
+          "offset",
+          322
+        ],
+        [
+          "year",
+          290
+        ],
+        [
+          "interval",
+          277
+        ],
+        [
+          "tournamentid",
+          261
+        ],
+        [
+          "region",
+          248
+        ]
+      ],
+      "eval_multi_tool_schema_pair_coverage": {
+        "same_category": 2563,
+        "same_prefix": 2506,
+        "shared_nongen_param_leaf": 1292,
+        "any_schema_signal": 2714,
+        "nongen_param_in_peer_text": 447
+      },
+      "sample_tools": [
+        {
+          "name": "Genre",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Retrieve information about a music genre from Deezer."
+        },
+        {
+          "name": "view_status_code_and_message_for_pe_demo",
+          "category": "pe_demo",
+          "prefix": "pe_demo",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "view_status_code_and_message_for_pe_demo for the specified value."
+        },
+        {
+          "name": "get_anime_news_list_for_anime_news_net",
+          "category": "anime_news_net",
+          "prefix": "anime_news_net",
+          "api_hdr": "",
+          "n_params": 0,
+          "n_req": 0,
+          "desc": "Get the most up-to-date anime list up to date and in real time"
+        },
+        {
+          "name": "get_a_product_reviews_for_amazon_scrapper_v4",
+          "category": "amazon_scrapper_v4",
+          "prefix": "amazon_scrapper_v4",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "get_a_product_reviews_for_amazon_scrapper_v4"
+        },
+        {
+          "name": "news_beitr_ge_von_einem_spezifischen_medium_for_klimawandel_live",
+          "category": "klimawandel_live",
+          "prefix": "klimawandel_live",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Dieser Endpunkt bringt alle News-Beitra\u0308ge u\u0308ber Klimawandel von einem spezifischen Medium."
+        },
+        {
+          "name": "property_details_for_realtor",
+          "category": "realtor",
+          "prefix": "realtor",
+          "api_hdr": "",
+          "n_params": 0,
+          "n_req": 0,
+          "desc": "Get property details by  property ID  or by Address"
+        },
+        {
+          "name": "define_a_word_search_for_urban_dictionary",
+          "category": "urban_dictionary",
+          "prefix": "urban_dictionary",
+          "api_hdr": "",
+          "n_params": 1,
+          "n_req": 1,
+          "desc": "Can be used to define a specific word, or search for word defintions"
+        },
+        {
+          "name": "alerts_active_for_national_weather_service",
+          "category": "national_weather_service",
+          "prefix": "national_weather_service",
+          "api_hdr": "",
+          "n_params": 0,
+          "n_req": 0,
+          "desc": "A list of active alerts that can be filtered by parameters. Uses same parameters as the /alerts endpoint, but sets \"acti"
+        },
+        {
+          "name": "create_reminder",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 3,
+          "n_req": 3,
+          "desc": "Create a reminder for a specific date and time"
+        },
+        {
+          "name": "get_draw_result_for_lotto_draw_results_global",
+          "category": "lotto_draw_results_global",
+          "prefix": "lotto_draw_results_global",
+          "api_hdr": "",
+          "n_params": 3,
+          "n_req": 3,
+          "desc": "Get draw result by given region, game and draw date."
+        },
+        {
+          "name": "Get Rugby Team Last Matches",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 2,
+          "n_req": 2,
+          "desc": "Retrieve the last matches for a specific Rugby team."
+        },
+        {
+          "name": "Send SMS",
+          "category": "",
+          "prefix": "",
+          "api_hdr": "",
+          "n_params": 3,
+          "n_req": 3,
+          "desc": "This API sends a short message service (SMS) to a specified destination number."
+        }
+      ]
+    },
+    "item3_episode_counts": {
+      "ge_1_call": 15431,
+      "ge_2_calls": 4853,
+      "multi_hop_L2_any_calls": 702,
+      "ge_2_distinct_tools": 4247,
+      "parallel_round_any_calls_ge2": 4385,
+      "parallel_round_AND_distinct_ge2": 3918,
+      "parallel_round_distinct_tools_ge2": 3859,
+      "episodes_with_P_gold_ge1": 3852,
+      "parallel_round_same_tool_only": 467,
+      "multi_hop_L2_distinct_ge2": 546,
+      "episodes_with_S_gold_ge1": 233
+    },
+    "item7_required_params": {
+      "catalog_tools": 21468,
+      "tools_with_properties": 16766,
+      "tools_with_required_key": 21040,
+      "tools_with_nonempty_required": 16044,
+      "total_params": 42083,
+      "total_required_params": 24357,
+      "pct_required_params": 57.88,
+      "train_feeds_param_on_required": 843,
+      "train_feeds_param_on_optional": 109,
+      "eval_multi_episodes_total": 4247,
+      "eval_episodes_with_Dt_required": 218,
+      "eval_episodes_with_Dt_all_params": 234,
+      "eval_Dt_required_pairs": 268,
+      "eval_Dt_all_param_pairs": 300
+    },
+    "item8_graph_coverage": {
+      "seen_breakdown": {
+        "total_multi": 4247,
+        "seen_ge1": 3933,
+        "seen_ge3": 3457,
+        "cold_start": 314
+      },
+      "train_unique_feeds_pairs": 800,
+      "train_unique_feeds_ge_035": 657,
+      "train_unique_follow_ep_pairs": 1319,
+      "train_unique_follow_ep_ge_010": 1279,
+      "train_unique_follow_conv_pairs": 31309,
+      "train_unique_follow_conv_ge_010": 24818,
+      "eval_multi_tool": {
+        "total": 4247,
+        "follow_conv_any": 1054,
+        "follow_conv_ge_010": 876,
+        "union_conv_thresh": 896,
+        "follow_ep_any": 495,
+        "follow_ep_ge_010": 480,
+        "union_ep_any": 500,
+        "union_ep_thresh": 491,
+        "feeds_any": 216,
+        "feeds_ge_035": 194,
+        "feeds_1_or_2hop": 220
+      },
+      "eval_multi_tool_seen1": {
+        "total": 3933,
+        "follow_conv_any": 1051,
+        "follow_conv_ge_010": 873,
+        "union_conv_thresh": 893,
+        "follow_ep_any": 494,
+        "follow_ep_ge_010": 479,
+        "union_ep_any": 499,
+        "union_ep_thresh": 490,
+        "feeds_any": 215,
+        "feeds_ge_035": 193,
+        "feeds_1_or_2hop": 219
+      },
+      "eval_multi_hop_L2": {
+        "total": 546,
+        "seed_bias_first_gt_later": 170,
+        "follow_ep_any": 456,
+        "follow_ep_ge_010": 443,
+        "follow_conv_any": 466,
+        "follow_conv_ge_010": 395,
+        "union_ep_any": 456,
+        "union_ep_thresh": 450,
+        "union_conv_thresh": 411,
+        "seed_bias_tie": 107,
+        "feeds_any": 201,
+        "feeds_ge_035": 182,
+        "feeds_1_or_2hop": 202,
+        "seed_bias_later_gt_first": 190
+      },
+      "eval_multi_hop_L2_seen1": {
+        "total": 523,
+        "follow_ep_any": 455,
+        "follow_ep_ge_010": 442,
+        "follow_conv_any": 463,
+        "follow_conv_ge_010": 392,
+        "union_ep_any": 455,
+        "union_ep_thresh": 449,
+        "union_conv_thresh": 408,
+        "feeds_any": 200,
+        "feeds_ge_035": 181,
+        "feeds_1_or_2hop": 201
+      }
+    }
+  }
+}

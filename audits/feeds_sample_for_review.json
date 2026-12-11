@@ -1,0 +1,1588 @@
+{
+  "graphsyn.jsonl": {
+    "file": "graphsyn.jsonl",
+    "train_samples": 62755,
+    "mixed_user_resp_msgs": 0,
+    "total_train_resps": 62805,
+    "error_train_resps": 7814,
+    "naive_train_edges": 19823,
+    "clean_train_edges": 8008,
+    "clean_from_error_resp": 1,
+    "drop_reason_counts": {
+      "prompt_token": 1776,
+      "prior_arg": 4231,
+      "prior_arg+prompt_token": 3481,
+      "prompt_substring_only": 973,
+      "prior_arg+prompt_substring_only": 1354
+    },
+    "top_25_value_df": [
+      [
+        "AAPL",
+        2057
+      ],
+      [
+        "2023",
+        1938
+      ],
+      [
+        "12345",
+        1721
+      ],
+      [
+        "2023-10-05",
+        1377
+      ],
+      [
+        "2023-10-15",
+        1261
+      ],
+      [
+        "2023-10-01",
+        1084
+      ],
+      [
+        "2023-01-01",
+        949
+      ],
+      [
+        "2023-12-31",
+        924
+      ],
+      [
+        "John Doe",
+        923
+      ],
+      [
+        "Germany",
+        885
+      ],
+      [
+        "United States",
+        877
+      ],
+      [
+        "TSLA",
+        842
+      ],
+      [
+        "2023-10-05T14:30:00Z",
+        817
+      ],
+      [
+        "2022",
+        806
+      ],
+      [
+        "English",
+        724
+      ],
+      [
+        "New York",
+        703
+      ],
+      [
+        "2020",
+        700
+      ],
+      [
+        "2023-09-15",
+        691
+      ],
+      [
+        "1500",
+        679
+      ],
+      [
+        "2023-09-30",
+        661
+      ],
+      [
+        "MSFT",
+        608
+      ],
+      [
+        "15000",
+        575
+      ],
+      [
+        "High",
+        537
+      ],
+      [
+        "medium",
+        521
+      ],
+      [
+        "Paris",
+        518
+      ]
+    ],
+    "clean_sample": [
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 47898,
+        "producer_tool": "market_undervalued_large_caps",
+        "from_key": "[].ticker",
+        "consumer_tool": "symbols/get-sector-metrics",
+        "to_param": "symbol",
+        "matched_value": "INTC",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm looking to build a list of potentially undervalued large-cap stocks for long-term growth—could you suggest a few candidates with strong fundamentals like high ROE and solid cash flow margins, and then we can dive dee"
+        ],
+        "producer_resp_snippet": "[{\"ticker\": \"INTC\", \"company_name\": \"Intel Corporation\", \"market_cap\": \"$150B\", \"price_to_earnings_ratio\": 9.8, \"price_to_book_ratio\": 2.1, \"return_on_equity\": \"12.3%\"}, {\"ticker\": \"CSCO\", \"company_name\": \"Cisco Systems, Inc.\", \"market_cap\"...",
+        "consumer_args_snippet": "{\"symbol\": \"INTC\", \"fields\": \"gross_margin,ebit_margin,ebitda_margin,net_margin,levered_fcf_margin,rtn_on_common_equity,return_on_total_capital,return_on_avg_tot_assets,capex_to_sales,assets_turnover,...",
+        "drop_reason": null,
+        "val_train_df": 83
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 75144,
+        "producer_tool": "Top Losers",
+        "from_key": "[].symbol",
+        "consumer_tool": "Query Index Price Kline",
+        "to_param": "symbol",
+        "matched_value": "ETHUSD",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you fetch the top 10 cryptocurrencies by market cap that lost the most value in USD over the last 24 hours, including their price change percentages?",
+          "Could you retrieve the 1-hour interval price kline data for Ethereum (ETH) from the last 6 hours? I want to visualize its volatility pattern after the 12.5% drop."
+        ],
+        "producer_resp_snippet": "[{\"symbol\": \"ETHUSD\", \"loss_percentage\": \"12.5%\"}, {\"symbol\": \"XRPUSD\", \"loss_percentage\": \"15.2%\"}, {\"symbol\": \"LTCUSD\", \"loss_percentage\": \"9.8%\"}, {\"symbol\": \"BCHUSD\", \"loss_percentage\": \"14.3%\"}, {\"symbol\": \"EOSUSD\", \"loss_percentage\": ...",
+        "consumer_args_snippet": "{\"symbol\": \"ETHUSD\", \"interval\": \"1\", \"from\": 1675365600, \"limit\": 6}",
+        "drop_reason": null,
+        "val_train_df": 25
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 44396,
+        "producer_tool": "audioTranscoder.convertFormat",
+        "from_key": "convertedAudio",
+        "consumer_tool": "transcribeAudio",
+        "to_param": "audio_file",
+        "matched_value": "https://example.com/interview_converted.mp3",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "To start analyzing 'example.com's tech stack, I'll use tools like Wappalyzer or BuiltWith to identify their frontend/backend frameworks, CMS, and third-party services. Should I begin by inspecting their HTTP headers or d",
+          "For the historical context on scripting languages, would you like to focus on the evolution of JavaScript (given React’s presence) or also include server-side languages like PHP (common in WordPress ecosystems)?",
+          "To process the audio interview, first convert the file to MP3 using tools like **Audacity** (free) or **CloudConvert** (online). For transcription, use **Otter.ai** or **Google Docs Voice Typing** for automated text conv"
+        ],
+        "producer_resp_snippet": "{\"convertedAudio\": \"https://example.com/interview_converted.mp3\", \"format\": \"mp3\", \"bitRate\": 192, \"sampleRate\": 44100}",
+        "consumer_args_snippet": "{\"audio_file\": \"https://example.com/interview_converted.mp3\", \"language\": \"English\", \"model\": \"enhanced\"}",
+        "drop_reason": null,
+        "val_train_df": 2
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 1643,
+        "producer_tool": "GetDocumentCaretAnnotations",
+        "from_key": "[].annotationId",
+        "consumer_tool": "GetCaretAnnotation",
+        "to_param": "annotationId",
+        "matched_value": "CA123",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you help me check if the data collection methods described in this study align with current ethical guidelines?",
+          "Here’s the PDF report and its attachments. Could you extract the annotations and check the data collection methods for ethical compliance?"
+        ],
+        "producer_resp_snippet": "[{\"annotationId\": \"CA123\", \"position\": \"Page 5, Line 3\", \"color\": \"yellow\", \"subject\": \"Key Finding\", \"metadata\": {\"author\": \"Dr. Smith\", \"date\": \"2023-10-15\"}}, {\"annotationId\": \"CA456\", \"position\": \"Page 8, Line 12\", \"color\": \"green\", \"su...",
+        "consumer_args_snippet": "{\"annotationId\": \"CA123\", \"name\": \"study_report.pdf\"}",
+        "drop_reason": null,
+        "val_train_df": 4
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 28383,
+        "producer_tool": "Get Stock Symbols",
+        "from_key": "stock_symbols[]",
+        "consumer_tool": "financialmarkets.portfolio_optimization",
+        "to_param": "stocks[]",
+        "matched_value": "MSFT",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm trying to build a diversified portfolio with NASDAQ stocks as a risk-averse investor—could you help me start by identifying all the available stock symbols in the NASDAQ market?",
+          "I'd like to use all the symbols you listed for optimization and analyze historical data from 2010 to 2023. My risk tolerance is 0.3, so I'll need the portfolio weights calculated accordingly."
+        ],
+        "producer_resp_snippet": "{\"stock_symbols\": [\"AAPL\", \"MSFT\", \"GOOGL\", \"AMZN\", \"TSLA\", \"FB\", \"NVDA\", \"PYPL\", \"ADOB\", \"CSCO\"]}",
+        "consumer_args_snippet": "{\"stocks\": [\"AAPL\", \"MSFT\", \"GOOGL\", \"AMZN\", \"TSLA\", \"FB\", \"NVDA\", \"PYPL\", \"ADOB\", \"CSCO\"], \"startDate\": \"2010-01-01\", \"endDate\": \"2023-12-31\", \"riskTolerance\": 0.3}",
+        "drop_reason": null,
+        "val_train_df": 608
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 67352,
+        "producer_tool": "game.test_performance",
+        "from_key": "[].time",
+        "consumer_tool": "game.run_qa",
+        "to_param": "test_cases[].test_time",
+        "matched_value": "Morning",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm working on an educational game about climate change and need to test how it performs on different hardware and network setups. Any suggestions on tools or methods for simulating those conditions?",
+          "I’d like to focus on the QA testing aspect next—specifically, how to schedule automated tests to run during peak and off-peak network hours (like 8 AM vs. 10 PM) to simulate real-world user conditions. Do you have recomm"
+        ],
+        "producer_resp_snippet": "[{\"hardware\": \"Low-end PC (Intel i3, 8GB RAM)\", \"network\": \"4G\", \"time\": \"Morning\", \"performance\": {\"frame_rate\": \"20-25 FPS\", \"load_time\": \"15 seconds\", \"stability\": \"Laggy\", \"issues\": [\"Texture pop-in\", \"Occasional stutters\"]}}, {\"hardwar...",
+        "consumer_args_snippet": "{\"game_id\": \"climate_education_game_v1\", \"test_cases\": [{\"case_id\": \"peak_hour_performance\", \"expected_result\": \"<90% server response success rate, <2s latency\", \"test_time\": \"Morning\"}, {\"case_id\": \"...",
+        "drop_reason": null,
+        "val_train_df": 375
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 75394,
+        "producer_tool": "getSalesReport",
+        "from_key": "sales_breakdown.Electronics",
+        "consumer_tool": "MarketAnalysis.performTrendAnalysis",
+        "to_param": "salesData[].sales",
+        "matched_value": "25000000",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need help analyzing how a major supermarket chain in North America performed sales-wise in 2023—could you start by summarizing the key metrics or reports available for that year?",
+          "I’d like to focus on the electronics category first—could you analyze which subcategories within it drove the highest growth in 2023 and whether there are any emerging trends in consumer preferences, such as shifts towar"
+        ],
+        "producer_resp_snippet": "{\"total_sales\": 50000000, \"sales_breakdown\": {\"Electronics\": 25000000, \"Apparel\": 12000000, \"Home Goods\": 8000000, \"Other\": 5000000}, \"key_metrics\": {\"average_sale_value\": 150.75, \"top_selling_product\": \"Smartphones\", \"region_performance\": ...",
+        "consumer_args_snippet": "{\"salesData\": [{\"date\": \"2023-01-01 00:00:00\", \"sales\": 25000000, \"category\": \"Electronics\"}, {\"date\": \"2023-03-01 00:00:00\", \"sales\": 8000000, \"category\": \"Smart Home Devices\"}, {\"date\": \"2023-06-01 ...",
+        "drop_reason": null,
+        "val_train_df": 54
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 77469,
+        "producer_tool": "List News by Portfolio",
+        "from_key": "[].title",
+        "consumer_tool": "financial_sentiment_analysis",
+        "to_param": "articles[].title",
+        "matched_value": "Market Volatility Affects Tech Giants",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you start by fetching the latest news articles for AAPL, MSFT, and TSLA? I’d like to review the headlines before diving into sentiment analysis.",
+          "Yes, let's analyze the sentiment of those articles. Then, could you fetch my tennis team's last three tournament results for me?"
+        ],
+        "producer_resp_snippet": "[{\"articleId\": 101.0, \"title\": \"Apple and Microsoft Collaborate on AI Initiatives\", \"summary\": \"Apple (AAPL) and Microsoft (MSFT) announce a strategic partnership to integrate AI technologies across their ecosystems.\", \"publicationDate\": \"2...",
+        "consumer_args_snippet": "{\"articles\": [{\"title\": \"Apple and Microsoft Collaborate on AI Initiatives\", \"content\": \"Apple (AAPL) and Microsoft (MSFT) announce a strategic partnership to integrate AI technologies across their ec...",
+        "drop_reason": null,
+        "val_train_df": 5
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 466,
+        "producer_tool": "Get Stock Symbols",
+        "from_key": "stock_symbols[]",
+        "consumer_tool": "financialmarkets.portfolio_optimization",
+        "to_param": "stocks[]",
+        "matched_value": "NVDA",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm trying to build a diversified portfolio with NASDAQ stocks as a risk-averse investor—could you help me start by identifying all the available stock symbols in the NASDAQ market?"
+        ],
+        "producer_resp_snippet": "{\"stock_symbols\": [\"AAPL\", \"MSFT\", \"GOOGL\", \"AMZN\", \"TSLA\", \"FB\", \"NVDA\", \"PYPL\", \"ADOB\", \"CSCO\"]}",
+        "consumer_args_snippet": "{\"stocks\": [\"AAPL\", \"MSFT\", \"GOOGL\", \"AMZN\", \"TSLA\", \"FB\", \"NVDA\", \"PYPL\", \"ADOB\", \"CSCO\"], \"startDate\": \"2022-01-01\", \"endDate\": \"2023-01-01\", \"riskTolerance\": 0.2}",
+        "drop_reason": null,
+        "val_train_df": 284
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 43718,
+        "producer_tool": "Get Stock Symbols",
+        "from_key": "stock_symbols[]",
+        "consumer_tool": "stockDataFetcher.getHistoricalPrices",
+        "to_param": "companySymbols[]",
+        "matched_value": "BRK.A",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I was planning to use Yahoo Finance's API for the NASDAQ symbols. Let's start with that.",
+          "Let's get the historical price data for these symbols first. I'll need the data from 2010 to 2023 to ensure we have enough time for analysis."
+        ],
+        "producer_resp_snippet": "{\"stock_symbols\": [\"AAPL\", \"MSFT\", \"GOOGL\", \"AMZN\", \"FB\", \"TSLA\", \"NVDA\", \"BRK.A\", \"JNJ\", \"V\"]}",
+        "consumer_args_snippet": "{\"companySymbols\": [\"AAPL\", \"MSFT\", \"GOOGL\", \"AMZN\", \"FB\", \"TSLA\", \"NVDA\", \"BRK.A\", \"JNJ\", \"V\"], \"dateRange\": {\"startDate\": \"2010-01-01\", \"endDate\": \"2023-12-31\"}}",
+        "drop_reason": null,
+        "val_train_df": 24
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 33082,
+        "producer_tool": "Amazon Product Reviews API",
+        "from_key": "reviews[].text",
+        "consumer_tool": "Emotion AI Text Analyzer",
+        "to_param": "text",
+        "matched_value": "This product exceeded my expectations. Highly recommend it to everyone.",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need help analyzing customer reviews for a smartwatch (ASIN: B08N5QZR6T) to gauge user satisfaction and examine the language and metaphors used to describe its features. Can you assist with that?",
+          "Let's start with a detailed sentiment analysis on all reviews to establish a comprehensive understanding of overall user satisfaction before diving deeper into linguistic patterns."
+        ],
+        "producer_resp_snippet": "{\"reviews\": [{\"reviewerName\": \"Alice Johnson\", \"rating\": 5, \"title\": \"Excellent Quality!\", \"text\": \"This product exceeded my expectations. Highly recommend it to everyone.\", \"date\": \"2023-10-05\", \"verifiedPurchase\": true, \"helpfulVotes\": 22...",
+        "consumer_args_snippet": "{\"text\": \"This product exceeded my expectations. Highly recommend it to everyone.\"}",
+        "drop_reason": null,
+        "val_train_df": 4
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 206,
+        "producer_tool": "Symbols Charts metrics",
+        "from_key": "data[].timestamp",
+        "consumer_tool": "visualization.create_chart",
+        "to_param": "data[].label",
+        "matched_value": "2023-12",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you help me retrieve NVIDIA's annual total revenue chart for the past year?"
+        ],
+        "producer_resp_snippet": "{\"data\": [{\"timestamp\": \"2023-01\", \"value\": 5.2}, {\"timestamp\": \"2023-02\", \"value\": 5.5}, {\"timestamp\": \"2023-03\", \"value\": 5.8}, {\"timestamp\": \"2023-04\", \"value\": 6.1}, {\"timestamp\": \"2023-05\", \"value\": 6.4}, {\"timestamp\": \"2023-06\", \"valu...",
+        "consumer_args_snippet": "{\"chartType\": \"line\", \"data\": [{\"label\": \"2023-01\", \"value\": 5.2, \"timestamp\": \"2023-01\"}, {\"label\": \"2023-02\", \"value\": 5.5, \"timestamp\": \"2023-02\"}, {\"label\": \"2023-03\", \"value\": 5.8, \"timestamp\": \"...",
+        "drop_reason": null,
+        "val_train_df": 19
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 72927,
+        "producer_tool": "finance-analytics",
+        "from_key": "financial_data.current_stock_price",
+        "consumer_tool": "calculate_cagr",
+        "to_param": "final_value",
+        "matched_value": "193.5",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to analyze a company's financial health and market position over the past five years. Could you help me start by retrieving its balance sheets for the last five fiscal years?",
+          "AAPL"
+        ],
+        "producer_resp_snippet": "{\"symbol\": \"AAPL\", \"financial_data\": {\"current_stock_price\": 193.5, \"market_cap\": 2850000000000.0, \"pe_ratio\": 29.3, \"eps\": 6.61, \"dividend_yield\": 0.55, \"52_week_high\": 198.23, \"52_week_low\": 117.13}, \"analysis\": {\"ai_insights\": [\"Strong e...",
+        "consumer_args_snippet": "{\"initial_value\": 150.25, \"final_value\": 193.5, \"years\": 5}",
+        "drop_reason": null,
+        "val_train_df": 24
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 206,
+        "producer_tool": "Symbols Charts metrics",
+        "from_key": "data[].timestamp",
+        "consumer_tool": "visualization.create_chart",
+        "to_param": "data[].timestamp",
+        "matched_value": "2023-11",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you help me retrieve NVIDIA's annual total revenue chart for the past year?"
+        ],
+        "producer_resp_snippet": "{\"data\": [{\"timestamp\": \"2023-01\", \"value\": 5.2}, {\"timestamp\": \"2023-02\", \"value\": 5.5}, {\"timestamp\": \"2023-03\", \"value\": 5.8}, {\"timestamp\": \"2023-04\", \"value\": 6.1}, {\"timestamp\": \"2023-05\", \"value\": 6.4}, {\"timestamp\": \"2023-06\", \"valu...",
+        "consumer_args_snippet": "{\"chartType\": \"line\", \"data\": [{\"label\": \"2023-01\", \"value\": 5.2, \"timestamp\": \"2023-01\"}, {\"label\": \"2023-02\", \"value\": 5.5, \"timestamp\": \"2023-02\"}, {\"label\": \"2023-03\", \"value\": 5.8, \"timestamp\": \"...",
+        "drop_reason": null,
+        "val_train_df": 23
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 32878,
+        "producer_tool": "Stock Company Overview",
+        "from_key": "website",
+        "consumer_tool": "getTrafficSources",
+        "to_param": "website",
+        "matched_value": "https://www.tesla.com",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to validate my email address before subscribing to the financial newsletter—can you help me confirm it’s correctly formatted?",
+          "I’ll use my actual email **me@domain.com** for the subscription—can you guide me on how to finalize it?",
+          "I’d like to research **Tesla (TSLA)** next—can you help me retrieve its company overview and recent financial performance first? 🚀"
+        ],
+        "producer_resp_snippet": "{\"company_name\": \"Tesla, Inc.\", \"description\": \"Tesla designs and sells electric vehicles (EVs), battery energy storage systems, and solar products. It is a leader in accelerating the world's transition to sustainable energy.\", \"website\": \"...",
+        "consumer_args_snippet": "{\"website\": \"https://www.tesla.com\"}",
+        "drop_reason": null,
+        "val_train_df": 52
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 12631,
+        "producer_tool": "GetFileVersions",
+        "from_key": "versions[].versionId",
+        "consumer_tool": "CheckPassword",
+        "to_param": "versionId",
+        "matched_value": "v1.3.1",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to verify if the password stored in the file at '/passwords/user_credentials.txt' is valid and also check all its previous versions to ensure they meet the security criteria. Please help analyze the current and hi"
+        ],
+        "producer_resp_snippet": "{\"versions\": [{\"versionId\": \"v1.2.5\", \"lastModified\": \"2024-03-15T08:45:30Z\", \"sizeInBytes\": 2048}, {\"versionId\": \"v1.3.1\", \"lastModified\": \"2024-03-20T14:22:15Z\", \"sizeInBytes\": 2048}], \"storagePath\": \"/passwords/user_credentials.txt\", \"st...",
+        "consumer_args_snippet": "{\"stringPath\": \"/passwords/user_credentials.txt\", \"versionId\": \"v1.3.1\"}",
+        "drop_reason": null,
+        "val_train_df": 3
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 10051,
+        "producer_tool": "Songkick Concert API",
+        "from_key": "artists[].name",
+        "consumer_tool": "event.create_virtual_concert",
+        "to_param": "concert_details.artists[].name",
+        "matched_value": "DJ Star",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to check Moshtix for any local performance art events happening around the same time to avoid scheduling conflicts.",
+          "I'll set the concert date for April 18, 2024, as it doesn't conflict with the listed events. Let's start creating the virtual concert with poets and musicians.",
+          "Let’s go with **July 4, 2024**—it’s the closest available date and avoids the other events. Now, let’s set up the virtual concert details: poets, musicians, ticket pricing, and invitee email validation. Where do you want"
+        ],
+        "producer_resp_snippet": "{\"concert_name\": \"Summer Virtual Concert 2024\", \"date\": \"2024-07-04\", \"location\": \"Online Virtual Platform\", \"artists\": [{\"name\": \"DJ Star\", \"set_time\": \"20:00\"}, {\"name\": \"The Electronic Crew\", \"set_time\": \"21:30\"}, {\"name\": \"Synthwave Kin...",
+        "consumer_args_snippet": "{\"concert_details\": {\"title\": \"Poets & Musicians Virtual Concert\", \"date\": \"2024-07-04\", \"artists\": [{\"name\": \"Lyricist Lina (Poet)\", \"set_time\": \"19:30\"}, {\"name\": \"Melodic Mike (Musician)\", \"set_tim...",
+        "drop_reason": null,
+        "val_train_df": 4
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 37976,
+        "producer_tool": "Search for Channels",
+        "from_key": "channels[].id",
+        "consumer_tool": "Channel Playlists",
+        "to_param": "id",
+        "matched_value": "UCBJycsmduvYEL83R_U4JriQ",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I found a popular tech review channel called \"MKBHD\" – he's known for in-depth gadget reviews and analysis. Would you like me to check his latest uploads and list his organized playlists next?"
+        ],
+        "producer_resp_snippet": "{\"channels\": [{\"name\": \"MKBHD\", \"id\": \"UCBJycsmduvYEL83R_U4JriQ\", \"description\": \"Tech reviews, phone unboxings, and product comparisons by Marques Brownlee.\", \"subscriberCount\": \"12.5M\", \"thumbnail\": \"https://yt3.ggpht.com/...jpg\", \"videos...",
+        "consumer_args_snippet": "{\"id\": \"UCBJycsmduvYEL83R_U4JriQ\", \"sort_by\": \"last_video_added\"}",
+        "drop_reason": null,
+        "val_train_df": 11
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 26163,
+        "producer_tool": "planet_list",
+        "from_key": "planets[].name",
+        "consumer_tool": "getAstrobiologyInfo",
+        "to_param": "planet",
+        "matched_value": "Ice-4d",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you help me find information about planets orbiting the star with ID '4'?",
+          "For each of these planets, what astrobiology factors (e.g., temperature, atmospheric composition, potential for liquid water) make them candidates for habitability, and are there any current or planned missions studying "
+        ],
+        "producer_resp_snippet": "{\"planets\": [{\"name\": \"Terra-4b\", \"size\": \"1.2 Earth radii\", \"orbital_period\": \"320 Earth days\", \"distance_from_star\": \"1.1 AU\", \"features\": [\"Earth-like atmosphere\", \"liquid water detected\"]}, {\"name\": \"Gasianta-4c\", \"size\": \"5.8 Jupiter r...",
+        "consumer_args_snippet": "{\"planet\": \"Ice-4d\"}",
+        "drop_reason": null,
+        "val_train_df": 4
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 9791,
+        "producer_tool": "Seller Products",
+        "from_key": "products[].asin",
+        "consumer_tool": "Get Product Prices",
+        "to_param": "asin",
+        "matched_value": "B09Q5J7T4C",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I’ve gathered current pricing data for several products from an Amazon seller. I’d like to see how these compare to their past price trends to find out which ones are at their cheapest right now. Can you help with that?"
+        ],
+        "producer_resp_snippet": "{\"products\": [{\"asin\": \"B08QB93S6R\", \"title\": \"Wireless Bluetooth Earbuds\", \"price\": \"$29.99\", \"availability\": \"In Stock\", \"seller_id\": \"A02211013Q5HP3OMSZC7W\", \"rating\": \"4.5\"}, {\"asin\": \"B07XJ5J6V3\", \"title\": \"Smart Fitness Tracker Watch\"...",
+        "consumer_args_snippet": "{\"asin\": \"B09Q5J7T4C\", \"locale\": \"us\"}",
+        "drop_reason": null,
+        "val_train_df": 2
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 5947,
+        "producer_tool": "TikTok Video Full Info",
+        "from_key": "author.user_id",
+        "consumer_tool": "Get User Followers IDs",
+        "to_param": "id",
+        "matched_value": "1234567890",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to analyze the TikTok user \"tiktok\" for a content strategy report—can you confirm the username is correct and help me gather their latest 10 videos, engagement metrics, and follower list?",
+          "Please fetch the remaining 9 videos, provide unwatermarked download links, engagement stats, and captions for each. Also, retrieve the next batch of followers using the cursor provided."
+        ],
+        "producer_resp_snippet": "{\"video_url\": \"https://www.tiktok.com/@tiktok/video/123456789\", \"author\": {\"username\": \"@tiktok\", \"user_id\": \"1234567890\", \"profile_image\": \"https://p16-sign.tiktokcdn.com/obj/xxx/xxx.jpg\"}, \"metadata\": {\"caption\": \"Check out this amazing v...",
+        "consumer_args_snippet": "{\"id\": \"1234567890\", \"username\": \"tiktok\", \"count\": 10, \"cursor\": \"next_page_token_12345\"}",
+        "drop_reason": null,
+        "val_train_df": 373
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 23791,
+        "producer_tool": "FindCategory",
+        "from_key": "[].id",
+        "consumer_tool": "Get Single Category",
+        "to_param": "id",
+        "matched_value": "cat_002",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you query the food categories database for any new entries added in the last month that include the term \"healthy\" in their description?",
+          "Could you provide more details for the \"Organic Foods\" category, including any associated livestreams?"
+        ],
+        "producer_resp_snippet": "[{\"id\": \"cat_001\", \"name\": \"Healthy Recipes\", \"description\": \"A collection of healthy and nutritious recipes for everyday cooking.\", \"creation_date\": \"2023-09-15\", \"date_added\": \"2023-09-20\"}, {\"id\": \"cat_002\", \"name\": \"Organic Foods\", \"des...",
+        "consumer_args_snippet": "{\"id\": \"cat_002\"}",
+        "drop_reason": null,
+        "val_train_df": 7
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 36483,
+        "producer_tool": "Search Express Results",
+        "from_key": "results[].hotel_id",
+        "consumer_tool": "checkReviews",
+        "to_param": "hotel_id",
+        "matched_value": "H44556",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to authenticate to access the hotel APIs—can you guide me through the process?",
+          "I’ve authenticated successfully—should I proceed with searching for discounted hotel rates in Bangkok for October 2024 using the `/Search Express Results` endpoint?",
+          "Here are the parameters for the search:  \n- **Check-in**: 2024-10-01, **Check-out**: 2024-10-05  \n- **Adults**: 2, **Children**: 0  \n- **Sort by**: Price (`lp`), **Limit**: 5 results  \n- **Currency**: THB (Thai Baht)  \n\n"
+        ],
+        "producer_resp_snippet": "{\"results\": [{\"hotel_id\": \"H12345\", \"name\": \"Bangkok Grand Hotel\", \"price\": 3500.0, \"currency\": \"THB\", \"guest_score\": 8.9, \"star_rating\": 4.5, \"distance\": \"2.5 km\", \"deal_type\": \"Express\"}, {\"hotel_id\": \"H67890\", \"name\": \"Siam Riverside Res...",
+        "consumer_args_snippet": "{\"hotel_id\": \"H44556\"}",
+        "drop_reason": null,
+        "val_train_df": 9
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 711,
+        "producer_tool": "Get Peers for a Symbol",
+        "from_key": "peers[].symbol",
+        "consumer_tool": "Symbols Fundamentals",
+        "to_param": "ticker_slug",
+        "matched_value": "RIVN",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I've been looking into Tesla's stock lately and wanted to start by understanding their recent financial performance—how have their revenue and profit margins been trending over the past few quarters?",
+          "I see—Tesla’s annual figures look strong, but I’d like to dig deeper into how their profitability has evolved quarter-over-quarter in 2023. Since the tools here don’t provide that detail, could you help me identify key m",
+          "I appreciate the breakdown—Tesla’s 3% net margin in 2023 does seem lower than 2022’s 5.4%, which raises questions about cost pressures. Before diving into external reports, could we compare Tesla’s P/E ratio (60.5) and n"
+        ],
+        "producer_resp_snippet": "{\"peers_category\": \"stocks\", \"peers\": [{\"name\": \"Ford Motor Company\", \"symbol\": \"F\", \"industry\": \"Automotive\"}, {\"name\": \"General Motors Company\", \"symbol\": \"GM\", \"industry\": \"Automotive\"}, {\"name\": \"Rivian Automotive, Inc.\", \"symbol\": \"RIV...",
+        "consumer_args_snippet": "{\"ticker_slug\": \"RIVN\"}",
+        "drop_reason": null,
+        "val_train_df": 35
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 4228,
+        "producer_tool": "determineCoordinates",
+        "from_key": "latitude",
+        "consumer_tool": "Historical Weather Data",
+        "to_param": "lat",
+        "matched_value": "49.2769",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I’m thinking of hiking near Vancouver—do you know any moderate trails between 5-10 miles that aren’t too crowded?",
+          "Could you check the historical weather for the past week at Lynn Canyon Park and the North Shore Mountains Trail? I want to ensure there’s no rain or extreme conditions planned."
+        ],
+        "producer_resp_snippet": "{\"latitude\": 49.2769, \"longitude\": -123.1177}",
+        "consumer_args_snippet": "{\"dt\": 1697548800, \"lon\": -123.1177, \"lat\": 49.2769, \"units\": \"metric\", \"lang\": \"en\"}",
+        "drop_reason": null,
+        "val_train_df": 4
+      }
+    ],
+    "dropped_sample": [
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 11767,
+        "producer_tool": "Trending Searches",
+        "from_key": "[].keyword",
+        "consumer_tool": "Latest Crypto News Articles",
+        "to_param": "subject",
+        "matched_value": "Bitcoin mining",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need the latest Bitcoin news articles with sentiment analysis and keywords—could you start by gathering those?",
+          "Could you check current Google Trends data for Bitcoin in the US and see if there are any notable regional spikes or patterns?",
+          "Here are the latest Bitcoin-related tweets from San Francisco (last 24 hours), filtered by location and relevance:  \n\n**1. Tech Meetup Announcement**  \n- **Source**: @SFBlockchainHub  \n- **Tweet**: \"Join us Thu 10/6: 'Bi"
+        ],
+        "producer_resp_snippet": "[{\"keyword\": \"Bitcoin price\", \"popularity\": 95, \"trend\": \"up\"}, {\"keyword\": \"Bitcoin mining\", \"popularity\": 82, \"trend\": \"stable\"}, {\"keyword\": \"Bitcoin ETF\", \"popularity\": 78, \"trend\": \"up\"}, {\"keyword\": \"Bitcoin halving\", \"popularity\": 67...",
+        "consumer_args_snippet": "{\"subject\": \"Bitcoin mining\", \"last_n_hours\": 168, \"max_articles\": 10}",
+        "drop_reason": "prompt_substring_only",
+        "val_train_df": 14
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 7289,
+        "producer_tool": "createCommunity",
+        "from_key": "location",
+        "consumer_tool": "healthcare.get_distance",
+        "to_param": "location",
+        "matched_value": "01102",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm starting a new art and wellness community called Creative Springfield in zipcode 01102. Can you help me get it set up?",
+          "Could you find the distance to the nearest hospital from Creative Springfield?"
+        ],
+        "producer_resp_snippet": "{\"name\": \"Creative Springfield\", \"location\": \"01102\", \"confirmation\": \"Community created successfully\"}",
+        "consumer_args_snippet": "{\"location\": \"01102\", \"community_name\": \"Creative Springfield\", \"service_type\": \"Hospital\"}",
+        "drop_reason": "prior_arg+prompt_substring_only",
+        "val_train_df": 9
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 74377,
+        "producer_tool": "createCommunity",
+        "from_key": "community_name",
+        "consumer_tool": "HealingInitiative.start",
+        "to_param": "community",
+        "matched_value": "Berlin Integration Circle",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I’ve heard Berlin has some exciting cultural events coming up this fall—do you know if there are any recent updates on housing policies or social integration programs for newcomers?",
+          "I’d love to explore creating a community group for new residents—what platforms or organizations in Berlin are best suited for fostering connections among newcomers?",
+          "I’d like to proceed with creating the community group—could you help finalize the name and focus areas (e.g., language exchange, cultural orientation, or professional networking) to ensure it aligns with Berlin’s existin"
+        ],
+        "producer_resp_snippet": "{\"community_name\": \"Berlin Integration Circle\", \"location\": \"Berlin\", \"status\": \"Community created successfully\", \"community_id\": \"COMM123456\"}",
+        "consumer_args_snippet": "{\"community\": \"Berlin Integration Circle\", \"initiativeDetails\": {\"startDate\": \"2023-11-01\", \"endDate\": \"2024-10-31\", \"activities\": [\"Monthly language workshops\", \"Bilingual networking events\", \"Cultur...",
+        "drop_reason": "prior_arg",
+        "val_train_df": 2
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 19023,
+        "producer_tool": "Basketball Player Playoffs Statistics",
+        "from_key": "seasonId",
+        "consumer_tool": "Basketball League Total Standings",
+        "to_param": "seasonId",
+        "matched_value": "2023.0",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you start by identifying the top-performing player in the 2023 NBA season and break down their regular season stats, including points, rebounds, and assists per game? I’d also like to know how their team fared in the",
+          "Could you dive into Luka Dončić’s playoff performance specifically? I’m curious about his scoring efficiency (like true shooting percentage or free-throw rate) and whether there were any standout games that defined his i"
+        ],
+        "producer_resp_snippet": "{\"playerId\": 2544.0, \"tournamentId\": 1.0, \"seasonId\": 2023.0, \"playoffsStats\": {\"gamesPlayed\": 15, \"pointsPerGame\": 20.5, \"assistsPerGame\": 5.1, \"reboundsPerGame\": 6.3, \"fieldGoalPercentage\": 0.45, \"threePointPercentage\": 0.38, \"freeThrowPe...",
+        "consumer_args_snippet": "{\"tournamentId\": 1.0, \"seasonId\": 2023.0}",
+        "drop_reason": "prior_arg",
+        "val_train_df": 340
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 69482,
+        "producer_tool": "Get Available Countries for Investing",
+        "from_key": "[].name",
+        "consumer_tool": "getAdoptionRate",
+        "to_param": "country",
+        "matched_value": "Germany",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm looking to invest in renewable energy projects. Could you help me identify the countries that are currently eligible for such investments?",
+          "I’m particularly interested in comparing electric vehicle adoption trends between Germany and the United States. Could you analyze the growth rates and key factors influencing EV adoption in both countries over the past "
+        ],
+        "producer_resp_snippet": "[{\"name\": \"United States\", \"code\": \"US\"}, {\"name\": \"United Kingdom\", \"code\": \"UK\"}, {\"name\": \"Germany\", \"code\": \"DE\"}, {\"name\": \"Japan\", \"code\": \"JP\"}, {\"name\": \"Australia\", \"code\": \"AU\"}]",
+        "consumer_args_snippet": "{\"technology\": \"electric vehicles\", \"country\": \"Germany\", \"time_period\": \"last 5 years\"}",
+        "drop_reason": "prompt_token",
+        "val_train_df": 885
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 12623,
+        "producer_tool": "get_coin_markets",
+        "from_key": "[].exchange",
+        "consumer_tool": "Get Cryptocurrency OHLCV Data",
+        "to_param": "market_venue",
+        "matched_value": "Binance",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you help me identify the current active markets for Bitcoin (BTC) trading against USD, specifically highlighting the exchanges with the highest 24-hour trading volumes?",
+          "Could you retrieve the historical price and volume data for Bitcoin (BTC/USDT) on Binance over the past 7 days? This will help analyze volatility trends using the True Range indicator."
+        ],
+        "producer_resp_snippet": "[{\"exchange\": \"Binance\", \"symbol\": \"BTC/USDT\", \"price\": \"61,837.3\", \"24hVolume\": \"24,500,000,000\", \"baseCurrency\": \"BTC\", \"quoteCurrency\": \"USDT\"}, {\"exchange\": \"Coinbase\", \"symbol\": \"BTC/USD\", \"price\": \"61,842.1\", \"24hVolume\": \"18,300,000,...",
+        "consumer_args_snippet": "{\"start\": \"2023-10-03T00:00:00Z\", \"market_venue\": \"Binance\", \"base\": \"USDT\", \"symbol\": \"BTC\"}",
+        "drop_reason": "prompt_token",
+        "val_train_df": 175
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 11333,
+        "producer_tool": "Investor Grades API",
+        "from_key": "query_params.endDate",
+        "consumer_tool": "Trader Grades Token Metrics",
+        "to_param": "endDate",
+        "matched_value": "2023-01-10",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need the investor grades and token metrics for tokens 3375 and 3306 from January 1–10, 2023, to start evaluating their performance.",
+          "I’d like to see the Reddit sentiment analysis for these tokens—specifically, any recurring themes in user discussions or posts that correlate with the token metrics you shared."
+        ],
+        "producer_resp_snippet": "{\"data\": [{\"token_id\": \"3375\", \"investor_grade\": \"A+\", \"date\": \"2023-01-05\", \"metadata\": {\"analyst_notes\": \"Strong institutional interest observed.\", \"sentiment_score\": 8.7}}, {\"token_id\": \"3306\", \"investor_grade\": \"B\", \"date\": \"2023-01-08\"...",
+        "consumer_args_snippet": "{\"startDate\": \"2023-01-01\", \"endDate\": \"2023-01-10\", \"tokens\": \"3375,3306\", \"limit\": \"100\"}",
+        "drop_reason": "prior_arg",
+        "val_train_df": 42
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 76913,
+        "producer_tool": "analyzeEnvironmentalData",
+        "from_key": "visualization.x_axis.label",
+        "consumer_tool": "visualization.create_chart",
+        "to_param": "options.xAxis.title",
+        "matched_value": "Month",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to analyze Beijing's 2023 PM2.5 trends—could you help source reliable historical air quality data first?",
+          "I'd like to proceed with creating the visual chart for the monthly PM2.5 averages—could you generate that line chart with clear seasonal patterns highlighted?"
+        ],
+        "producer_resp_snippet": "{\"statistical_result\": {\"mean_pm25\": 35.7, \"unit\": \"µg/m³\", \"time_period\": \"2023-01-01 to 2023-12-31\"}, \"visualization\": {\"type\": \"line chart\", \"data_points\": [{\"month\": \"2023-01\", \"pm25\": 42.3}, {\"month\": \"2023-02\", \"pm25\": 38.1}, {\"month\"...",
+        "consumer_args_snippet": "{\"chartType\": \"line\", \"data\": [{\"label\": \"2023-01\", \"value\": 42.3, \"timestamp\": \"2023-01\"}, {\"label\": \"2023-02\", \"value\": 38.1, \"timestamp\": \"2023-02\"}, {\"label\": \"2023-03\", \"value\": 45.6, \"timestamp\"...",
+        "drop_reason": "prompt_substring_only",
+        "val_train_df": 24
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 2802,
+        "producer_tool": "Symbols Charts period",
+        "from_key": "meta.ticker",
+        "consumer_tool": "Get Asset Information",
+        "to_param": "symbol",
+        "matched_value": "NVDA",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm looking into NVIDIA (NVDA) for potential investment. Can you share some insights on related tech stocks and key financial metrics to consider?",
+          "I'd like to see NVIDIA's 6-month price chart and how it compares to the related stocks you listed. Could you also explain what 'beta' and 'Sharpe ratio' mean in this context?",
+          "Could you provide NVIDIA's current price statistics and asset details, like P/E ratio, revenue, and debt-to-equity ratio? Also, calculating the Sharpe Ratios for these stocks would help compare their risk-adjusted return"
+        ],
+        "producer_resp_snippet": "{\"timestamps\": [\"2023-09-01\", \"2023-10-01\", \"2023-11-01\", \"2023-12-01\", \"2024-01-01\", \"2024-02-01\", \"2024-03-01\"], \"price_data\": [{\"open\": 450.23, \"high\": 475.89, \"low\": 445.1, \"close\": 470.34}, {\"open\": 470.45, \"high\": 498.5, \"low\": 465.2,...",
+        "consumer_args_snippet": "{\"symbol\": \"NVDA\"}",
+        "drop_reason": "prior_arg+prompt_token",
+        "val_train_df": 284
+      },
+      {
+        "file": "graphsyn.jsonl",
+        "row_idx": 47651,
+        "producer_tool": "Get Financial Statements",
+        "from_key": "symbol",
+        "consumer_tool": "stock/combine/data",
+        "to_param": "symbol",
+        "matched_value": "AAPL",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you help me find Apple's latest quarterly income statement?",
+          "Could you also retrieve Apple's latest quarterly balance sheet?",
+          "Could you also retrieve Apple's latest quarterly cash flow statement?"
+        ],
+        "producer_resp_snippet": "{\"symbol\": \"AAPL\", \"frequency\": \"quarterly\", \"statement_type\": \"balance\", \"region\": \"US\", \"data\": [{\"fiscalDateEnding\": \"2023-12-31\", \"reportedCurrency\": \"USD\", \"totalAssets\": 379836, \"totalLiabilities\": 287679, \"shareholdersEquity\": 92157}...",
+        "consumer_args_snippet": "{\"symbol\": \"AAPL\", \"module\": \"default-key-statistics,sec-filings\"}",
+        "drop_reason": "prior_arg",
+        "val_train_df": 2057
+      }
+    ]
+  },
+  "looptool_23k_messages.jsonl": {
+    "file": "looptool_23k_messages.jsonl",
+    "train_samples": 18432,
+    "mixed_user_resp_msgs": 0,
+    "total_train_resps": 66006,
+    "error_train_resps": 9019,
+    "naive_train_edges": 11729,
+    "clean_train_edges": 3179,
+    "clean_from_error_resp": 13,
+    "drop_reason_counts": {
+      "prompt_token": 2868,
+      "prior_arg+prompt_token": 3089,
+      "prior_arg": 1266,
+      "prior_arg+prompt_substring_only": 564,
+      "prompt_substring_only": 763
+    },
+    "top_25_value_df": [
+      [
+        "AAPL",
+        1958
+      ],
+      [
+        "2023-10-05T14:30:00Z",
+        1502
+      ],
+      [
+        "2023-10-05",
+        1140
+      ],
+      [
+        "TSLA",
+        1090
+      ],
+      [
+        "12345",
+        1067
+      ],
+      [
+        "United States",
+        840
+      ],
+      [
+        "John Doe",
+        824
+      ],
+      [
+        "123456789",
+        792
+      ],
+      [
+        "2023",
+        768
+      ],
+      [
+        "MSFT",
+        734
+      ],
+      [
+        "2023-09-15",
+        732
+      ],
+      [
+        "2023-10-15",
+        719
+      ],
+      [
+        "2023-10-01",
+        718
+      ],
+      [
+        "1500",
+        664
+      ],
+      [
+        "2022",
+        640
+      ],
+      [
+        "1200",
+        639
+      ],
+      [
+        "15000",
+        634
+      ],
+      [
+        "67890",
+        602
+      ],
+      [
+        "123456",
+        578
+      ],
+      [
+        "Bitcoin",
+        574
+      ],
+      [
+        "Manchester United",
+        558
+      ],
+      [
+        "2023-10-04",
+        558
+      ],
+      [
+        "Germany",
+        551
+      ],
+      [
+        "987654321",
+        548
+      ],
+      [
+        "Jane Smith",
+        542
+      ]
+    ],
+    "clean_sample": [
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 4003,
+        "producer_tool": "search_for_genius_song_lyrics",
+        "from_key": "hits[].result.album.id",
+        "consumer_tool": "album_details_for_genius_song_lyrics",
+        "to_param": "is_id",
+        "matched_value": "670828",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you help me find the lyrics for the song \"Blinding Lights\" by The Weeknd on Genius?",
+          "Can you also provide details about the album \"After Hours\" by The Weeknd?"
+        ],
+        "producer_resp_snippet": "{\"hits\": [{\"result\": {\"title\": \"Blinding Lights\", \"artist\": \"The Weeknd\", \"url\": \"https://genius.com/the_weeknd_blinding_lights_lyrics\", \"id\": \"2396871\", \"album\": {\"name\": \"After Hours\", \"id\": \"670828\"}}}], \"page\": 1, \"per_page\": 1, \"total_...",
+        "consumer_args_snippet": "{\"is_id\": \"670828\", \"text_format\": \"plain\"}",
+        "drop_reason": null,
+        "val_train_df": 10
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 3834,
+        "producer_tool": "title_find_for_online_movie_database",
+        "from_key": "[].tconst",
+        "consumer_tool": "title_get_releases_for_online_movie_database",
+        "to_param": "tconst",
+        "matched_value": "tt0944947",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm trying to find a TV show but can't remember its full title. I think it starts with 'Game of Thrones' or something similar. Can you help me locate it?",
+          "Yes, I'd like more details about \"Game of Thrones,\" including its release dates and where I can watch it online."
+        ],
+        "producer_resp_snippet": "[{\"tconst\": \"tt0944947\", \"title\": \"Game of Thrones\", \"start_year\": 2011, \"end_year\": 2019, \"type\": \"tvSeries\", \"genres\": [\"Drama\", \"Fantasy\", \"Romance\"]}, {\"tconst\": \"tt2356776\", \"title\": \"Game of Thrones: The Last Watch\", \"start_year\": 201...",
+        "consumer_args_snippet": "{\"tconst\": \"tt0944947\"}",
+        "drop_reason": null,
+        "val_train_df": 112
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 7772,
+        "producer_tool": "geocode_for_ghana_api",
+        "from_key": "latitude",
+        "consumer_tool": "measure_distance_for_ghana_api",
+        "to_param": "lat1",
+        "matched_value": "6.6986",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Calculate the distance between Kumasi and Accra in both kilometers and miles."
+        ],
+        "producer_resp_snippet": "{\"latitude\": 6.6986, \"longitude\": -1.6233, \"city\": \"Kumasi\"}",
+        "consumer_args_snippet": "{\"lon1\": -1.6233, \"lat2\": 5.6037, \"lat1\": 6.6986, \"lon2\": -0.187, \"unit\": \"km\"}",
+        "drop_reason": null,
+        "val_train_df": 4
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 1742,
+        "producer_tool": "autocomplete_for_locationiq",
+        "from_key": "[].lat",
+        "consumer_tool": "get_48_hour_forecast_for_ouranos",
+        "to_param": "lat",
+        "matched_value": "35.6895",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "What is the current moon phase, and could you also provide the 48-hour weather forecast for stargazing? Please use my current location.",
+          "I'm currently in Tokyo, Japan. Could you use that location for the weather forecast?"
+        ],
+        "producer_resp_snippet": "[{\"name\": \"Tokyo\", \"boundingbox\": [139.682837, 139.700619, 35.682837, 35.700619], \"lat\": \"35.6895\", \"lon\": \"139.6917\", \"display_name\": \"Tokyo, Toshima, Tōkyō-to, 171-0031, Japan\", \"address\": {\"city\": \"Tokyo\", \"country\": \"Japan\", \"country_...",
+        "consumer_args_snippet": "{\"long\": \"139.6917\", \"lat\": \"35.6895\"}",
+        "drop_reason": null,
+        "val_train_df": 113
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 3041,
+        "producer_tool": "news_v2_list_trending_for_seeking_alpha",
+        "from_key": "news[].id",
+        "consumer_tool": "comments_list_deprecated_for_seeking_alpha",
+        "to_param": "is_id",
+        "matched_value": "789012",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you get the profile information for AAPL?",
+          "Could you check the latest trending news in financial updates?",
+          "Please show me the comments on the Apple record revenue news article."
+        ],
+        "producer_resp_snippet": "{\"news\": [{\"id\": \"789012\", \"title\": \"Apple Announces Record Revenue in Q4 2023\", \"summary\": \"Apple Inc. (AAPL) reported record-breaking revenue of $1.2 trillion for the fiscal year 2023, driven by strong demand for iPhones and services.\", \"...",
+        "consumer_args_snippet": "{\"is_id\": 789012, \"parent_count\": 20, \"sort\": \"-top_parent_id\"}",
+        "drop_reason": null,
+        "val_train_df": 309
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 9616,
+        "producer_tool": "teams_get_schedules_for_unofficial_cricbuzz",
+        "from_key": "[].matchid",
+        "consumer_tool": "matches_get_commentaries_for_unofficial_cricbuzz",
+        "to_param": "matchid",
+        "matched_value": "41882",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you help me retrieve my YouTube channel's recent activity feed? I'll need to provide my channel ID to proceed.",
+          "Here's my YouTube channel ID: UC_x5XG1OV2P6uZZ5FSM9Ttw. Also, could you check which content regions YouTube supports and what the current IMDB chart categories are? I want to compare regional engagement trends against gl",
+          "Sure, the team ID is 2. Can you check their scheduled matches? Also, once you have the match ID from that, could you pull live commentary updates for it?"
+        ],
+        "producer_resp_snippet": "[{\"matchid\": 41881, \"date\": \"2023-10-15T14:30:00Z\", \"teams\": {\"home\": \"Australia\", \"away\": \"England\"}, \"venue\": \"Melbourne Cricket Ground\", \"status\": \"Scheduled\"}, {\"matchid\": 41882, \"date\": \"2023-10-18T11:00:00Z\", \"teams\": {\"home\": \"India\"...",
+        "consumer_args_snippet": "{\"matchid\": 41882}",
+        "drop_reason": null,
+        "val_train_df": 6
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 15054,
+        "producer_tool": "market_most_actives_for_mboum_finance",
+        "from_key": "[].symbol",
+        "consumer_tool": "market_news_stock_for_mboum_finance",
+        "to_param": "symbol",
+        "matched_value": "MSFT",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you provide the latest stock market news covering all sectors?",
+          "Can you get me the balance sheet data for Apple Inc. (AAPL)?",
+          "Can you show me the most actively traded stocks and their recent news updates?"
+        ],
+        "producer_resp_snippet": "[{\"symbol\": \"AAPL\", \"volume\": 112345678, \"price\": 192.34, \"change_percent\": 1.23}, {\"symbol\": \"TSLA\", \"volume\": 98765432, \"price\": 275.43, \"change_percent\": -0.56}, {\"symbol\": \"NVDA\", \"volume\": 87654321, \"price\": 301.11, \"change_percent\": 2...",
+        "consumer_args_snippet": "{\"symbol\": \"MSFT\"}",
+        "drop_reason": null,
+        "val_train_df": 734
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 2051,
+        "producer_tool": "stocks_list_for_twelve_data",
+        "from_key": "data[]",
+        "consumer_tool": "trima_for_twelve_data",
+        "to_param": "symbol",
+        "matched_value": "AAPL",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you first provide the list of available stock symbols? Once I have that, I'd like to analyze Apple's stock using the Triangular Moving Average and Beta value indicators."
+        ],
+        "producer_resp_snippet": "{\"data\": [\"AAPL\", \"GOOGL\", \"MSFT\", \"AMZN\", \"TSLA\", \"^GSPC\", \"^DJI\", \"EUR/USD\", \"GBP/USD\", \"BTC/USD\"]}",
+        "consumer_args_snippet": "{\"symbol\": \"AAPL\", \"interval\": \"1min\", \"format\": \"json\", \"outputsize\": 30, \"series_type\": \"close\", \"time_period\": 9}",
+        "drop_reason": null,
+        "val_train_df": 1958
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 898,
+        "producer_tool": "products_search_deprecated_for_sephora",
+        "from_key": "products[].skuId",
+        "consumer_tool": "products_check_availability_deprecated_for_sephora",
+        "to_param": "skuid",
+        "matched_value": "2210609",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Check availability for product SKUID 2210607 near coordinates 33.9733 latitude and -118.2487 longitude.",
+          "Search for \"hydrating facial serum\" with price filters under $150, sorted by highest ratings, and check availability near my coordinates for the top 3 results."
+        ],
+        "producer_resp_snippet": "{\"products\": [{\"name\": \"Hydrating Facial Serum\", \"price\": 89, \"rating\": 4.7, \"reviews\": 1200, \"skuId\": \"2210607\", \"brand\": \"GlowLab\", \"availability\": \"In Stock\"}, {\"name\": \"Ultra Moisture Serum\", \"price\": 120, \"rating\": 4.6, \"reviews\": 950,...",
+        "consumer_args_snippet": "{\"latitude\": 33, \"skuid\": \"2210609\", \"longitude\": -118}",
+        "drop_reason": null,
+        "val_train_df": 2
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 747,
+        "producer_tool": "get_movie_id_by_title_for_cinema_api",
+        "from_key": "id",
+        "consumer_tool": "get_movie_reviews_by_id_for_cinema_api",
+        "to_param": "is_id",
+        "matched_value": "tt0120338",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to find reviews for the movie \"Titanic\". First, could you help me get the movie ID for it?"
+        ],
+        "producer_resp_snippet": "{\"id\": \"tt0120338\", \"title\": \"Titanic\", \"year\": 1997, \"category\": \"movies\", \"message\": \"Successfully retrieved movie ID\"}",
+        "consumer_args_snippet": "{\"is_id\": \"tt0120338\"}",
+        "drop_reason": null,
+        "val_train_df": 22
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 14872,
+        "producer_tool": "search_autocomplete_api_for_weatherapi_com",
+        "from_key": "matches[].lon",
+        "consumer_tool": "speed_limit_for_mymappi",
+        "to_param": "lon",
+        "matched_value": "2.1681",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to plan a road trip visiting Madrid, Barcelona, Seville, and Valencia in Spain. Can you calculate the most efficient route for me?",
+          "Can you check the speed limits for the roads in Madrid, Valencia, Barcelona, and Seville? I want to ensure I drive safely on the highways."
+        ],
+        "producer_resp_snippet": "{\"matches\": [{\"id\": 123456, \"name\": \"Barcelona\", \"region\": \"Catalonia\", \"country\": \"Spain\", \"lat\": 41.3888, \"lon\": 2.1681, \"population\": 1620343}, {\"id\": 654321, \"name\": \"Barcelona\", \"region\": \"Costa Blanca\", \"country\": \"Spain\", \"lat\": 38.3...",
+        "consumer_args_snippet": "{\"lat\": 41.3888, \"apikey\": \"YOUR_API_KEY\", \"lon\": 2.1681}",
+        "drop_reason": null,
+        "val_train_df": 3
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 478,
+        "producer_tool": "daily_match_list_scheduled_for_basketball_data",
+        "from_key": "data.matches[].match_id",
+        "consumer_tool": "match_boxscore_for_basketball_data",
+        "to_param": "matchid",
+        "matched_value": "350285",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you please provide the schedule of basketball matches taking place on January 20, 2024?",
+          "I'd like detailed statistics for the Los Angeles Lakers vs. Golden State Warriors game on January 20th, including the under/over analysis and the live boxscore data. Could you retrieve both for me?"
+        ],
+        "producer_resp_snippet": "{\"status\": \"success\", \"data\": {\"date\": \"20/01/2024\", \"matches\": [{\"match_id\": 350285, \"home_team\": \"Los Angeles Lakers\", \"away_team\": \"Golden State Warriors\", \"tournament_id\": 89, \"scheduled_time\": \"19:00\", \"venue\": \"Crypto.com Arena\"}, {\"m...",
+        "consumer_args_snippet": "{\"matchid\": 350285}",
+        "drop_reason": null,
+        "val_train_df": 2
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 19948,
+        "producer_tool": "united_states_job_postings_for_covid_19_economic_impact",
+        "from_key": "[].date",
+        "consumer_tool": "kline_for_qvantana",
+        "to_param": "to",
+        "matched_value": "2023-01-15",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Check Bitcoin's price data on Binance spot market with 1m interval and Ethereum's price data with the same parameters.",
+          "Analyze Bitcoin's price trends using MACD and VWAP indicators based on the latest data.",
+          "Can you compare Bitcoin's volatility with U.S. job postings and retail mobility data to assess economic recovery correlations?"
+        ],
+        "producer_resp_snippet": "[{\"date\": \"2023-01-01\", \"percent_change\": \"5.2\"}, {\"date\": \"2023-01-08\", \"percent_change\": \"3.1\"}, {\"date\": \"2023-01-15\", \"percent_change\": \"-2.8\"}]",
+        "consumer_args_snippet": "{\"exchange\": \"binance\", \"market\": \"spot\", \"interval\": \"1d\", \"symbol\": \"btcusdt\", \"is_from\": \"2023-01-01\", \"to\": \"2023-01-15\"}",
+        "drop_reason": null,
+        "val_train_df": 124
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 478,
+        "producer_tool": "daily_match_list_scheduled_for_basketball_data",
+        "from_key": "data.matches[].match_id",
+        "consumer_tool": "under_over_analysis_for_basketball_data",
+        "to_param": "matchid",
+        "matched_value": "350285",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you please provide the schedule of basketball matches taking place on January 20, 2024?",
+          "I'd like detailed statistics for the Los Angeles Lakers vs. Golden State Warriors game on January 20th, including the under/over analysis and the live boxscore data. Could you retrieve both for me?"
+        ],
+        "producer_resp_snippet": "{\"status\": \"success\", \"data\": {\"date\": \"20/01/2024\", \"matches\": [{\"match_id\": 350285, \"home_team\": \"Los Angeles Lakers\", \"away_team\": \"Golden State Warriors\", \"tournament_id\": 89, \"scheduled_time\": \"19:00\", \"venue\": \"Crypto.com Arena\"}, {\"m...",
+        "consumer_args_snippet": "{\"matchid\": 350285}",
+        "drop_reason": null,
+        "val_train_df": 2
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 20284,
+        "producer_tool": "hitting_leaders_for_mlb_data",
+        "from_key": "leaders[].player_id",
+        "consumer_tool": "player_teams_for_mlb_data",
+        "to_param": "player_id",
+        "matched_value": "449885",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Please check if my email, sarah.jones@example.com, is valid for registration.",
+          "Can you get me the top 5 MLB hitters by batting average from the 2017 season and show which teams they played for in their careers?"
+        ],
+        "producer_resp_snippet": "{\"leaders\": [{\"name\": \"Mike Trout\", \"player_id\": \"449885\"}, {\"name\": \"Christian Yelich\", \"player_id\": \"584298\"}, {\"name\": \"Mookie Betts\", \"player_id\": \"605655\"}, {\"name\": \"Jose Altuve\", \"player_id\": \"542243\"}, {\"name\": \"Andrew McCutchen\", \"...",
+        "consumer_args_snippet": "{\"player_id\": \"449885\"}",
+        "drop_reason": null,
+        "val_train_df": 2
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 11488,
+        "producer_tool": "search_for_spotify_web",
+        "from_key": "artists.items[].id",
+        "consumer_tool": "artist_overview_for_spotify_web",
+        "to_param": "is_id",
+        "matched_value": "2w9zwq3AktTeYYMuhMjju8",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'd like to check the 48-hour weather forecast for my current location. Could you provide details like temperature and precipitation?",
+          "Latitude: 40.7128, Longitude: -74.0060",
+          "I want to search for 'Bluetooth wireless earphones' on Taobao, page 1."
+        ],
+        "producer_resp_snippet": "{\"artists\": {\"items\": [{\"id\": \"2w9zwq3AktTeYYMuhMjju8\", \"name\": \"Taylor Swift\", \"genres\": [\"pop\", \"country pop\"], \"popularity\": 100, \"uri\": \"spotify:artist:2w9zwq3AktTeYYMuhMjju8\"}, {\"id\": \"5K4W6rqBFWDnAN6FQUkS6x\", \"name\": \"Taylor Lautner\",...",
+        "consumer_args_snippet": "{\"is_id\": \"2w9zwq3AktTeYYMuhMjju8\"}",
+        "drop_reason": null,
+        "val_train_df": 171
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 8983,
+        "producer_tool": "title_v2_find_for_imdb",
+        "from_key": "results[].id",
+        "consumer_tool": "title_get_trivia_for_imdb",
+        "to_param": "tconst",
+        "matched_value": "tt1160419",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Find me a sci-fi movie released after 2020 with a user rating above 7.0.",
+          "Can you provide trivia and box office details for \"Dune: Part One\"? I'm particularly interested in its financial performance and behind-the-scenes facts."
+        ],
+        "producer_resp_snippet": "{\"results\": [{\"id\": \"tt1160419\", \"title\": \"Dune: Part One\", \"year\": 2021, \"type\": \"movie\", \"genres\": [\"sci-fi\", \"action\"], \"rating\": 8.0, \"overview\": \"A mythic and emotionally charged hero's journey, Dune tells the story of Paul Atreides, a...",
+        "consumer_args_snippet": "{\"tconst\": \"tt1160419\"}",
+        "drop_reason": null,
+        "val_train_df": 11
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 6261,
+        "producer_tool": "1_autocomplete_for_stockyapiexchange",
+        "from_key": "[].symbol",
+        "consumer_tool": "stock_key_statistics_for_yahoo_finance_v2",
+        "to_param": "symbol",
+        "matched_value": "AAPL",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you show me the latest top pop songs and artists from Billboard?",
+          "Can you show me the top songs on the Croatia Billboard chart for November 20th, 2026?",
+          "Yes, please check the most recent Croatia chart data available. Also, while you're at it, could you show me the greatest all-time top country artists and top dance club artists from Billboard?"
+        ],
+        "producer_resp_snippet": "[{\"symbol\": \"AAPL\", \"name\": \"Apple Inc.\"}, {\"symbol\": \"TSLA\", \"name\": \"Tesla Inc.\"}, {\"symbol\": \"AMZN\", \"name\": \"Amazon.com Inc.\"}, {\"symbol\": \"GOOGL\", \"name\": \"Alphabet Inc.\"}, {\"symbol\": \"MSFT\", \"name\": \"Microsoft Corporation\"}]",
+        "consumer_args_snippet": "{\"symbol\": \"AAPL\"}",
+        "drop_reason": null,
+        "val_train_df": 1958
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 3159,
+        "producer_tool": "get_user_reels_by_user_id_for_instagram_api_2023",
+        "from_key": "reels[].media_id",
+        "consumer_tool": "get_comments_by_media_id_for_instagram_api_2023",
+        "to_param": "media_id",
+        "matched_value": "17850987654321098",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need brief information about an Instagram user with ID 28247116907.",
+          "Can you retrieve their Instagram reels and check the latest comments on their posts?"
+        ],
+        "producer_resp_snippet": "{\"reels\": [{\"media_id\": \"17841405724058247\", \"caption\": \"Exploring the city 🏙️\", \"likes\": 1200, \"comments\": 89, \"thumbnail\": \"https://example.com/reel1_thumb.jpg\"}, {\"media_id\": \"17850987654321098\", \"caption\": \"Coffee time ☕️\", \"likes\": 950...",
+        "consumer_args_snippet": "{\"media_id\": \"17850987654321098\"}",
+        "drop_reason": null,
+        "val_train_df": 10
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 8747,
+        "producer_tool": "auto_complete_for_priceline_com_provider",
+        "from_key": "cities[].id",
+        "consumer_tool": "search_hotels_for_priceline_com_provider",
+        "to_param": "location_id",
+        "matched_value": "3000035821",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to find hotels in New York City for a check-in on June 20th and check-out on June 22nd, 2024. I prefer 4-star hotels with free amenities like breakfast and Wi-Fi."
+        ],
+        "producer_resp_snippet": "{\"cities\": [{\"name\": \"New York City\", \"id\": \"3000035821\", \"country\": \"US\", \"airports\": [\"JFK\", \"LGA\", \"EWR\"]}, {\"name\": \"Newark\", \"id\": \"3000035822\", \"country\": \"US\", \"airports\": [\"EWR\"]}], \"airports\": [{\"code\": \"JFK\", \"name\": \"John F. Kenn...",
+        "consumer_args_snippet": "{\"location_id\": \"3000035821\", \"date_checkin\": \"2024-06-20\", \"date_checkout\": \"2024-06-22\", \"sort_order\": \"HDR\", \"amenities_ids\": \"FINTRNT,FBRKFST\", \"star_rating_ids\": \"4.0\", \"rooms_number\": 1}",
+        "drop_reason": null,
+        "val_train_df": 22
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 5092,
+        "producer_tool": "stores_list_for_target",
+        "from_key": "[].location_id",
+        "consumer_tool": "products_v2_get_details_deprecated_for_target",
+        "to_param": "store_id",
+        "matched_value": "1643",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I want to find nearby Target stores and check if they have a product I'm looking for in stock.",
+          "My zipcode is 90210. Also, the product I'm looking for has the ID 54191097."
+        ],
+        "producer_resp_snippet": "[{\"location_id\": 2178, \"address\": \"9595 Sunset Blvd\", \"city\": \"Beverly Hills\", \"state\": \"CA\", \"zip\": \"90210\", \"distance\": \"1.2 miles\", \"store_hours\": \"8:00 AM - 10:00 PM\", \"phone\": \"(310) 278-8000\"}, {\"location_id\": 1643, \"address\": \"12301 ...",
+        "consumer_args_snippet": "{\"store_id\": 1643, \"tcin\": 54191097}",
+        "drop_reason": null,
+        "val_train_df": 1
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 22249,
+        "producer_tool": "locations_v2_auto_complete_for_the_fork_the_spoon",
+        "from_key": "[].latitude",
+        "consumer_tool": "restaurants_list_deprecated_for_the_fork_the_spoon",
+        "to_param": "queryplacevaluecoordinateslatitude",
+        "matched_value": "48.8588897",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you retrieve the investment flow data for the ETF with security ID F00000O2CG?",
+          "Could you retrieve the real-time data for the same ETF with security ID F00000O2CG?",
+          "Could you fetch the price-to-earnings ratio for this ETF (F00000O2CG) from September 1, 2023, to October 1, 2023?"
+        ],
+        "producer_resp_snippet": "[{\"name\": \"Paris\", \"city\": \"Paris\", \"country\": \"France\", \"administrative_area\": \"Île-de-France\", \"latitude\": 48.8588897, \"longitude\": 2.320041}, {\"name\": \"Paris Las Vegas Hotel & Casino\", \"city\": \"Las Vegas\", \"country\": \"United States\", \"a...",
+        "consumer_args_snippet": "{\"queryplacevaluecoordinateslatitude\": 48.8588897, \"queryplacevaluecoordinateslongitude\": 2.320041, \"filterratestart\": 45, \"filterpricestart\": \"40\", \"filterpriceend\": 60, \"sort\": \"avg_rate\", \"pagesize...",
+        "drop_reason": null,
+        "val_train_df": 66
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 2898,
+        "producer_tool": "locations_auto_complete_for_booking",
+        "from_key": "suggestions[].dest_id",
+        "consumer_tool": "filters_list_for_booking",
+        "to_param": "dest_ids",
+        "matched_value": "1234567",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need a hotel in Hanoi, but I'm picky about locations-surprise me with options! Let's see what treasures you've got.",
+          "I'm checking in on March 28th and out on April 2nd. Two of us, one room. Let's see what's available around $100 per night-any hidden gems in the city center?"
+        ],
+        "producer_resp_snippet": "{\"suggestions\": [{\"city\": \"Hanoi\", \"country\": \"Vietnam\", \"latitude\": 21.0291, \"longitude\": 105.8531, \"dest_id\": -3712125, \"search_type\": \"city\"}, {\"city\": \"Hanoi City Center\", \"district\": \"Ba Dinh\", \"country\": \"Vietnam\", \"latitude\": 21.0291...",
+        "consumer_args_snippet": "{\"dest_ids\": 1234567, \"arrival_date\": \"2024-03-28\", \"departure_date\": \"2024-04-02\", \"guest_qty\": \"2\", \"room_qty\": 1, \"search_type\": \"district\", \"categories_filter\": \"price::90-110\", \"price_filter_curr...",
+        "drop_reason": null,
+        "val_train_df": 120
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 1023,
+        "producer_tool": "search_cars_locations_for_booking_com",
+        "from_key": "[].dest_type",
+        "consumer_tool": "filters_for_search_for_booking_com",
+        "to_param": "dest_type",
+        "matched_value": "city",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I want to search for hotels in Berlin from October 26th to 28th, 2020, for 2 adults with a budget of EUR90-EUR130 per night. Can you show me options with free cancellation and a gym?"
+        ],
+        "producer_resp_snippet": "[{\"dest_id\": -553173, \"name\": \"Berlin City Center\", \"latitude\": 52.52, \"longitude\": 13.405, \"dest_type\": \"city\"}, {\"dest_id\": -553174, \"name\": \"Berlin Tegel Airport (TXL)\", \"latitude\": 52.5597, \"longitude\": 13.2877, \"dest_type\": \"airport\"},...",
+        "consumer_args_snippet": "{\"checkin_date\": \"2020-10-26\", \"locale\": \"en-gb\", \"room_number\": 1, \"dest_id\": -553173, \"checkout_date\": \"2020-10-28\", \"adults_number\": 2, \"filter_by_currency\": \"EUR\", \"dest_type\": \"city\", \"order_by\":...",
+        "drop_reason": null,
+        "val_train_df": 250
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 3594,
+        "producer_tool": "search_for_maptoolkit",
+        "from_key": "[].latitude",
+        "consumer_tool": "birth_details_for_yawin_indian_astrology",
+        "to_param": "latitude",
+        "matched_value": "13.0825",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you please provide your date of birth, exact time of birth, and your birthplace location so I can generate your astrological chart?",
+          "My date of birth is 1995-08-22, and I was born at 14:30:45 in Chennai, India."
+        ],
+        "producer_resp_snippet": "[{\"display_name\": \"Chennai, Tamil Nadu, India\", \"latitude\": \"13.0825\", \"longitude\": \"80.2750\", \"address\": {\"city\": \"Chennai\", \"state\": \"Tamil Nadu\", \"country\": \"India\", \"postcode\": \"600001\"}, \"boundingbox\": [\"12.9167\", \"13.2333\", \"80.1167\",...",
+        "consumer_args_snippet": "{\"longitude\": 80.275, \"latitude\": 13.0825, \"timezone\": \"Asia/Calcutta\", \"date\": \"1995-08-22\", \"time\": \"14:30:45\"}",
+        "drop_reason": null,
+        "val_train_df": 2
+      }
+    ],
+    "dropped_sample": [
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 5822,
+        "producer_tool": "points_for_live_golf_data",
+        "from_key": "year",
+        "consumer_tool": "fedexcup_ranking_for_live_golf_data",
+        "to_param": "year",
+        "matched_value": "2022",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Can you provide the official FedExCup points distribution for PGA Tour players in tournament ID 475 during 2022?",
+          "Could you share the current FedExCup ranking leaderboard projection for 2022 with stat ID 02671? I'm curious how Scottie Scheffler's points from the St. Jude Championship factor in!"
+        ],
+        "producer_resp_snippet": "{\"tournament\": \"FedEx St. Jude Championship\", \"year\": \"2022\", \"players\": [{\"player_id\": \"1001\", \"name\": \"Scottie Scheffler\", \"points\": \"1800\"}, {\"player_id\": \"1002\", \"name\": \"Jon Rahm\", \"points\": \"1200\"}, {\"player_id\": \"1003\", \"name\": \"Just...",
+        "consumer_args_snippet": "{\"year\": \"2022\", \"statid\": \"02671\"}",
+        "drop_reason": "prior_arg+prompt_token",
+        "val_train_df": 640
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 3628,
+        "producer_tool": "user_likes_for_twitter_v4",
+        "from_key": "data[].user.user_id",
+        "consumer_tool": "user_followers_for_twitter_v4",
+        "to_param": "is_id",
+        "matched_value": "123456789",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I want to check my recent Twitter likes. Could you retrieve the latest 10 tweets I've liked?",
+          "My Twitter username is @johndoe. Could you retrieve my user ID first?",
+          "My Twitter user ID is 44196397. Now please fetch my latest 10 liked tweets."
+        ],
+        "producer_resp_snippet": "{\"data\": [{\"tweet_id\": \"1715068423565824000\", \"text\": \"Just had a great coffee! ☕ #MorningRitual\", \"created_at\": \"2023-10-05T08:45:32Z\", \"user\": {\"user_id\": \"123456789\", \"screen_name\": \"CoffeeLover99\"}, \"favorite_count\": 245}, {\"tweet_id\": ...",
+        "consumer_args_snippet": "{\"is_id\": \"123456789\", \"count\": 20}",
+        "drop_reason": "prompt_token",
+        "val_train_df": 792
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 11813,
+        "producer_tool": "v2_auto_complete_for_seeking_alpha",
+        "from_key": "query",
+        "consumer_tool": "symbols_get_option_expirations_for_seeking_alpha",
+        "to_param": "symbol",
+        "matched_value": "AAPL",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Please mark Zipwhip messages with IDs \"msg_789\" and \"msg_321\" as read using my active session key \"sess_abc123\", and simultaneously fetch the latest trending financial news from Seeking Alpha for analysis.",
+          "I need Wall Street analyst recommendations for AAPL. Can you retrieve that information?"
+        ],
+        "producer_resp_snippet": "{\"query\": \"AAPL\", \"type\": \"symbols\", \"results\": [{\"symbol\": \"AAPL\", \"name\": \"Apple Inc.\", \"exchange\": \"NMS\", \"type\": \"Equity\"}]}",
+        "consumer_args_snippet": "{\"symbol\": \"AAPL\"}",
+        "drop_reason": "prior_arg+prompt_substring_only",
+        "val_train_df": 1958
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 9666,
+        "producer_tool": "events_live_list_for_livescore_sports",
+        "from_key": "[].event_id",
+        "consumer_tool": "events_statistics_for_livescore_sports",
+        "to_param": "event_id",
+        "matched_value": "702080",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I want to see live soccer events and their statistics. Can you show me the current matches and their details?",
+          "I'm in New York, so my timezone is -4, and I'd prefer everything in English. Thanks for asking, I know you're just trying to avoid confusion and chaos!",
+          "Can you provide the live statistics for the Manchester City vs Liverpool match (Event ID 702080)?"
+        ],
+        "producer_resp_snippet": "[{\"event_id\": 702080, \"home_team\": \"Manchester City\", \"away_team\": \"Liverpool\", \"score\": \"2-1\", \"live_time\": \"30'\"}, {\"event_id\": 702081, \"home_team\": \"Real Madrid\", \"away_team\": \"Barcelona\", \"score\": \"1-1\", \"live_time\": \"45'\"}, {\"event_id\"...",
+        "consumer_args_snippet": "{\"event_id\": 702080, \"sport\": \"soccer\", \"locale\": \"EN\"}",
+        "drop_reason": "prompt_token",
+        "val_train_df": 43
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 12167,
+        "producer_tool": "t_all_restaurants_locations_by_state_for_restaurants_near_me_usa",
+        "from_key": "restaurants[].city",
+        "consumer_tool": "staurant_locations_by_state_and_city_for_restaurants_near_me_usa",
+        "to_param": "city",
+        "matched_value": "San Francisco",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I'm planning a trip to California and need a list of restaurant locations. Could you find all restaurants in the state for me?",
+          "Could you show me restaurants in San Francisco specifically? I'd like to explore options there."
+        ],
+        "producer_resp_snippet": "{\"restaurants\": [{\"name\": \"The California Bistro\", \"address\": \"123 Main St\", \"city\": \"Los Angeles\", \"state\": \"CA\", \"zipcode\": \"90012\", \"phone\": \"(213) 456-7890\", \"rating\": 4.5}, {\"name\": \"Golden Gate Grill\", \"address\": \"456 Market St\", \"cit...",
+        "consumer_args_snippet": "{\"page\": 0, \"city\": \"San Francisco\", \"state\": \"CA\"}",
+        "drop_reason": "prompt_substring_only",
+        "val_train_df": 179
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 6331,
+        "producer_tool": "search_hotels_for_booking_com",
+        "from_key": "hotels[].hotel_id",
+        "consumer_tool": "photos_of_the_hotel_for_booking_com",
+        "to_param": "hotel_id",
+        "matched_value": "1377073",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to book a hotel in Rome, Italy from October 20th to 25th, 2022, for two adults and one child. I want something under EUR100 per night with free cancellation and breakfast included. Can you find options in the city",
+          "Check facilities for hotel ID 1377073.",
+          "Show me the photos for Hotel Euro Comfort (ID: 1377073)."
+        ],
+        "producer_resp_snippet": "{\"hotels\": [{\"hotel_id\": 1377073, \"name\": \"Hotel Euro Comfort\", \"price_per_night\": 85.5, \"total_price\": 427.5, \"currency\": \"EUR\", \"rating\": 4.2, \"facilities\": [\"free_cancellation\", \"breakfast_included\", \"wifi\"], \"availability\": true}, {\"hot...",
+        "consumer_args_snippet": "{\"hotel_id\": 1377073, \"locale\": \"en-gb\"}",
+        "drop_reason": "prior_arg+prompt_token",
+        "val_train_df": 32
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 5604,
+        "producer_tool": "market_v2_get_returns_for_morning_star",
+        "from_key": "performanceId",
+        "consumer_tool": "stock_v2_key_stats_get_overview_for_morning_star",
+        "to_param": "performanceid",
+        "matched_value": "0P0000OQN8",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Check the Verge balance for address DQkwDpRYUyNNnoEZDf5Cb3QVazh4FuPRs9 and the Zilliqa balance for address zil15lr86jwg937urdeayvtypvhy6pnp6d7p8n5z09.",
+          "Check the BNB balance for address bnb1cg7utfmkm2d3ejez7zq6l8jma56expeusxr69h on the BNB network.",
+          "Get the returns data for the ETF with performance ID 0P0000OQN8 so I can analyze its valuation stats next."
+        ],
+        "producer_resp_snippet": "{\"returns\": {\"2021\": \"12.5%\", \"2022\": \"-5.3%\", \"2023\": \"8.2%\"}, \"performanceId\": \"0P0000OQN8\", \"asOfDate\": \"2023-09-30\"}",
+        "consumer_args_snippet": "{\"performanceid\": \"0P0000OQN8\"}",
+        "drop_reason": "prior_arg+prompt_token",
+        "val_train_df": 227
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 18734,
+        "producer_tool": "trending_feed_video_posts_v2_for_social_media_data_tt",
+        "from_key": "[].user.username",
+        "consumer_tool": "user_metadata_information_for_social_media_data_tt",
+        "to_param": "username",
+        "matched_value": "skateboard_pro",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Show me the latest trending TikTok videos to check what's currently popular.",
+          "Can you show me more details about the creator @skateboard_pro from the first video?"
+        ],
+        "producer_resp_snippet": "[{\"id\": \"7231512345678901234\", \"desc\": \"Epic skateboard trick in slow motion! 🛹 #StreetSkating\", \"video\": {\"url\": \"https://example.com/video1.mp4\", \"watermark_url\": \"https://example.com/video1_watermark.mp4\", \"duration\": 15}, \"stats\": {\"lik...",
+        "consumer_args_snippet": "{\"username\": \"skateboard_pro\", \"fresh\": \"1\"}",
+        "drop_reason": "prompt_substring_only",
+        "val_train_df": 3
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 1172,
+        "producer_tool": "getbycordsadv_for_electric_vehicle_charging_stations",
+        "from_key": "[].longitude",
+        "consumer_tool": "get_1_hour_minutely_forecast_nowcast_for_weather",
+        "to_param": "lon",
+        "matched_value": "-73.99571",
+        "val_type": "num",
+        "is_error_resp": false,
+        "user_prompts": [
+          "I need to locate electric vehicle charging stations near my current location.",
+          "My current coordinates are 40.733 latitude and -73.996 longitude, and I want a 10-mile radius.",
+          "What's the current weather at NYC Charging Hub located at 40.73315 latitude and -73.99571 longitude?"
+        ],
+        "producer_resp_snippet": "[{\"station_name\": \"NYC Charging Hub\", \"address\": \"123 Green St, Manhattan, NY 10001\", \"latitude\": 40.73315, \"longitude\": -73.99571, \"connectors\": [{\"type\": \"J1772\", \"available\": 4}, {\"type\": \"CCS\", \"available\": 2}], \"network\": \"ChargePoint\"...",
+        "consumer_args_snippet": "{\"lat\": 40.73315, \"lon\": -73.99571}",
+        "drop_reason": "prior_arg+prompt_token",
+        "val_train_df": 3
+      },
+      {
+        "file": "looptool_23k_messages.jsonl",
+        "row_idx": 10539,
+        "producer_tool": "fanspro_overview_for_theclique",
+        "from_key": "team_id",
+        "consumer_tool": "item_for_inventory_and_ecommerce_hosted_and_self_hosted_solution",
+        "to_param": "is_id",
+        "matched_value": "4264",
+        "val_type": "str",
+        "is_error_resp": false,
+        "user_prompts": [
+          "Could you retrieve the last five matches managed by rugby manager ID 797463?",
+          "Please retrieve the logo for the rugby league with tournament ID 294.",
+          "Please retrieve the near-matches for team ID 4264 and search for high-resolution images of the same team."
+        ],
+        "producer_resp_snippet": "{\"team_id\": \"4264\", \"season\": \"2022\", \"team_name\": \"Rugby Warriors\", \"matches_played\": 10, \"wins\": 7, \"losses\": 3, \"points_for\": 210, \"points_against\": 150, \"standings_position\": 2, \"top_players\": [{\"name\": \"John Smith\", \"tries\": 12, \"assis...",
+        "consumer_args_snippet": "{\"is_id\": \"4264\"}",
+        "drop_reason": "prior_arg+prompt_token",
+        "val_train_df": 12
+      }
+    ]
+  }
+}

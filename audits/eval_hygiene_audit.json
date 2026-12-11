@@ -1,0 +1,2285 @@
+{
+  "graphsyn.jsonl": {
+    "file": "graphsyn.jsonl",
+    "elapsed_sec": 14.61,
+    "catalog_size": 14730,
+    "unique_names": 14718,
+    "pool_size_per_sample": {
+      "min": 1,
+      "p50": 4,
+      "p95": 15,
+      "max": 39
+    },
+    "duplicates": {
+      "names_with_multiple_schemas": 9,
+      "extra_schemas_sharing_name": 12,
+      "extra_tools_sharing_exact_name_and_param_names": 2,
+      "descs_with_multiple_tools": 79,
+      "extra_tools_sharing_exact_norm_desc": 97,
+      "extra_tools_sharing_exact_desc_and_param_names": 58,
+      "same_name_examples": [
+        {
+          "name": "get_current_time",
+          "variants": [
+            {
+              "schema_hash": "16911a9712f7",
+              "params": [
+                "timezone"
+              ],
+              "desc_head": "Get the current time"
+            },
+            {
+              "schema_hash": "82bf4eb386a5",
+              "params": [
+                "timezone"
+              ],
+              "desc_head": "Get the current time in a specific timezone"
+            },
+            {
+              "schema_hash": "7d4a5aa4df53",
+              "params": [
+                "timezone"
+              ],
+              "desc_head": "Get the current time in a specified timezone"
+            }
+          ]
+        },
+        {
+          "name": "calculate_distance",
+          "variants": [
+            {
+              "schema_hash": "9a8b9b2fe3c6",
+              "params": [
+                "location1",
+                "location2"
+              ],
+              "desc_head": "Calculate the distance between two locations"
+            },
+            {
+              "schema_hash": "ea6e7582e3fd",
+              "params": [
+                "destination",
+                "source"
+              ],
+              "desc_head": "Calculate the distance between two locations"
+            }
+          ]
+        },
+        {
+          "name": "add_contact",
+          "variants": [
+            {
+              "schema_hash": "bf95fd2e7a8c",
+              "params": [
+                "email",
+                "name",
+                "phone"
+              ],
+              "desc_head": "Add a new contact to the address book"
+            },
+            {
+              "schema_hash": "3748f3585455",
+              "params": [
+                "user_name"
+              ],
+              "desc_head": "This tool belongs to the Message API, which is used to manage user interactions in a workspace. Tool description: Add a contact to the works"
+            }
+          ]
+        },
+        {
+          "name": "multiply",
+          "variants": [
+            {
+              "schema_hash": "fda49bc55cb3",
+              "params": [
+                "num1",
+                "num2"
+              ],
+              "desc_head": "Multiply two numbers"
+            },
+            {
+              "schema_hash": "8a7d9b0251e4",
+              "params": [
+                "a",
+                "b"
+              ],
+              "desc_head": "This tool belongs to the Math API, which provides various mathematical operations. Tool description: Multiply two numbers."
+            }
+          ]
+        },
+        {
+          "name": "create_ticket",
+          "variants": [
+            {
+              "schema_hash": "f463c2217987",
+              "params": [
+                "description",
+                "priority",
+                "subject"
+              ],
+              "desc_head": "Create a support ticket in a helpdesk system"
+            },
+            {
+              "schema_hash": "8eddf15ffa4c",
+              "params": [
+                "description",
+                "priority",
+                "title"
+              ],
+              "desc_head": "This tool belongs to the ticketing system that is part of a company, which allows users to create, view, and manage support business tickets"
+            }
+          ]
+        }
+      ]
+    },
+    "bm25_spot_check": {
+      "eval_multi_tool_pool_size": 6485,
+      "sampled_queries": 20,
+      "total_gold_tools": 47,
+      "tool_recall_at_10": 0.4255,
+      "tool_recall_at_20": 0.4468,
+      "full_chain_recall_at_10": 0.15,
+      "miss_categories": {
+        "low_lexical_or_bridge": 22,
+        "semantic_or_ranking_miss": 5
+      },
+      "samples": [
+        {
+          "row_idx": 70655,
+          "prompt_head": "I'm working on a feature about John Smith's management philosophy and I'd love to start by understanding his career trajectory\u2014could you outline his key roles a",
+          "gold_count": 3,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "getKinshipInfo#1bfe9ca1eb21",
+            "Check Real Love Calculator API#ffc6b9f11c40",
+            "getPhilosophyOfReligion#ba91276ebc71",
+            "philosophy.analyze_concepts#a7e1385089a1",
+            "get_1_3_add_working_days#cb246b0534b5"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "findMentor#a28cce314bd4",
+              "gold_desc_head": "Find a research mentor for guidance and support",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "Search Managers#7e4305ea4fdb",
+              "gold_desc_head": "Search for managers by name and retrieve their information",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.125,
+              "best_top10_cand": "getPhilosophyOfReligion#ba91276ebc71",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "Football Manager Career History#3009f476e3ef",
+              "gold_desc_head": "Retrieve the career history of a football manager in Football Manager.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.125,
+              "best_top10_cand": "getPhilosophyOfReligion#ba91276ebc71",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 10885,
+          "prompt_head": "Could you start by providing the 50-day and 200-day Simple Moving Averages (SMA) for Apple (AAPL) over the past year, along with its Relative Strength Index (RS",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "rsi_overbought#cb246b0534b5",
+            "Relative Strength Index (RSI)#78266e4334bd",
+            "cinematography.get_genre_trends#61e7a5e38d03",
+            "Get Major Global Indices by Technical#3bac91411eaa",
+            "KST#aec38986c8ae"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "aggregateStockData#932a0cd022a3",
+              "gold_desc_head": "Aggregates various financial metrics for a list of stocks within a specified time frame.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "rsi_overbought#cb246b0534b5",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 2385,
+          "prompt_head": "I need help designing a database schema for a student admissions portal. Could you suggest a Java class structure for a StudentApplication entity with fields li",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "DatabaseMapper.generateMapping#5f0ca7f1f36a",
+            "JavaDBDocManager.createDatabaseSchema#30164590f404",
+            "DataConverter.convertToJava#639028c467e9",
+            "E1#1516169c6f05",
+            "DataValidator.validateRecord#30e025aba877"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "getAdmissionRequirements#2e79bc065446",
+              "gold_desc_head": "Retrieve admission requirements for a university",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.125,
+              "best_top10_cand": "E1#1516169c6f05",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 75820,
+          "prompt_head": "I'm a mobile app developer testing a geolocation-based service. Can you first list all simulated mobile apps currently being tested, specifically filtering for ",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "Simulate Geolocation for Mobile Apps by Application ID#a7dcbda061c4",
+            "List Simulated Mobile Applications#5c0713157faf",
+            "List All Groups#ba91276ebc71",
+            "testMobileApp#9e191c15dfb5",
+            "Get Device Geolocation#c664969e6894"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Search Countries By Idd#2623d33c215d",
+              "gold_desc_head": "Search for countries by their International Direct Dialing (IDD) number.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 27005,
+          "prompt_head": "I need to update our company's ethics policy to include stricter data privacy rules and adjust data retention periods for different departments to align with ne",
+          "gold_count": 2,
+          "hits_at_10": 2,
+          "hits_at_20": 2,
+          "top5_retrieved": [
+            "EthicsPolicy.update#a72765c826eb",
+            "data_retention_policy_manager#c4897fa3c648",
+            "updateEmployeeDepartment#97763fe21e18",
+            "advocateForPolicyChange#371b627b8b9a",
+            "getPrivacyEthics#144f5f7222c2"
+          ],
+          "missed_in_top10": []
+        },
+        {
+          "row_idx": 23875,
+          "prompt_head": "I need to check if the email address 'john.doe@greenenergyinc.com' is valid and get some details about the person who owns it. Can you help with that?",
+          "gold_count": 2,
+          "hits_at_10": 2,
+          "hits_at_20": 2,
+          "top5_retrieved": [
+            "check_email_domain#621372b48714",
+            "EmailFinder#27d182d8f163",
+            "Disposable Email Checker#b070e71a4d22",
+            "Bouncer Email Checker#6e2374c93dee",
+            "Email Enrichment#49ca615179d0"
+          ],
+          "missed_in_top10": []
+        },
+        {
+          "row_idx": 21675,
+          "prompt_head": "Hey, I'm working on a social media campaign for an upcoming cricket event and want to include some trending TikTok challenges. Could you share the top 10 challe",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "trending_challenges#cb246b0534b5",
+            "Get Trending TikTok Challenges#dd5e7b5201cf",
+            "Get Trending Challenges#17788750d860",
+            "getSocialMediaAds#9457e46f8b81",
+            "Get Social Trending Likes#a827835baed0"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Get Match Details by Series ID#7fc7aa0e31a2",
+              "gold_desc_head": "Retrieve match details for a specified series ID, including match name, participating teams, start string, end",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.059,
+              "best_top10_cand": "Get Trending Challenges#17788750d860",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 13840,
+          "prompt_head": "\"Hey, I'm working on an article linking animal speed evolution to modern sports. Could you share the top five most read English sports news articles and some da",
+          "gold_count": 2,
+          "hits_at_10": 2,
+          "hits_at_20": 2,
+          "top5_retrieved": [
+            "Get Most Read News#7f2a0802fbfc",
+            "Top News Fetcher#e93c0c800df4",
+            "Get All Greek News in English#55813d572e1e",
+            "Get Top News#5b78c093dac1",
+            "Search WikiHow API#e4cd99240ff7"
+          ],
+          "missed_in_top10": []
+        },
+        {
+          "row_idx": 75580,
+          "prompt_head": "Hey, I'm finalizing our new smartphone launch next month and need to ensure there are no red flags in our online reputation. Could you start by summarizing rece",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "BrandReputationMonitor.trackSentiment#96c38d9caf93",
+            "reputation.get_overview#ce9d4bd7a72a",
+            "reputation_monitor#6022fad95659",
+            "reputation.get_influencers#ce9d4bd7a72a",
+            "launch_window_predictor#9d4d97a4bb7a"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "analyzeDigitalPRCoverage#49e5851a64b7",
+              "gold_desc_head": "Analyze digital PR coverage for a company or brand",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "updateBrand#5220544af8d6",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 9945,
+          "prompt_head": "\"I'm planning to start a home workout routine to build muscle and improve endurance. I have dumbbells and a treadmill\u2014could you help me create a 4-week plan wit",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "exercise_routine_builder#b015bb286c9e",
+            "workout_routine.fetch#a271f12ada4b",
+            "Get Customized Workout Plan#13daff44bb9b",
+            "generate_workout_plan#0dbc5c2a6aa0",
+            "Get Workout Plan#46c1c579d7db"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Reddit Username Checker#07b92a92d4c0",
+              "gold_desc_head": "Check the existence and availability of a username on Reddit",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.077,
+              "best_top10_cand": "workout_routine.fetch#a271f12ada4b",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 72590,
+          "prompt_head": "I need to schedule a monthly cleanup for project reports that haven\u2019t been accessed since January 1, 2023\u2014can you help set that up first?",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "ContentManager.scheduleDocumentCleanup#028b6c27975d",
+            "archive_data_cleanup#650abfaebcfa",
+            "project_schedule.create#3abb06026295",
+            "getProjectSchedule#0333c3f68b90",
+            "project.schedule_planning#1de4e0341fe2"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "calculate_power#219a2084872d",
+              "gold_desc_head": "Calculate the power of a number",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 75780,
+          "prompt_head": "Can you help me identify the top 10 country music artists between 2000 and 2020, and then provide details about their home countries\u2019 sub-regions, populations, ",
+          "gold_count": 2,
+          "hits_at_10": 0,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "track_music_trends#a3a814819f47",
+            "Year End Top Artists - Duo/Group#7728212b02cc",
+            "Career Leaderboard WZ2#c8bd5b631852",
+            "Wins Leaderboard WZ2#56eb4cd03bd6",
+            "Get Sub Regions#0b305e7cb3a1"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Top Country Artists#2a88d8f26040",
+              "gold_desc_head": "Retrieve the Greatest of All Time Top Country Artists chart information from Billboard",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 3,
+              "best_top10_jaccard": 0.235,
+              "best_top10_cand": "Year End Top Artists - Duo/Group#7728212b02cc",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "Get Country By AlphaCode#311006de70ba",
+              "gold_desc_head": "Retrieves brief details of countries based on their ISO 3166 standard alpha code.",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 3,
+              "best_top10_jaccard": 0.071,
+              "best_top10_cand": "Search Top Music#3e3d2d68790e",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 62295,
+          "prompt_head": "I need the fastest laps from the 2023 Formula 1 season, the Abu Dhabi GP results, and the final driver standings to include in my report. Could you start by sha",
+          "gold_count": 3,
+          "hits_at_10": 2,
+          "hits_at_20": 2,
+          "top5_retrieved": [
+            "Seasonenddriverstandings#0f29635b933b",
+            "Get Driver Standings#9f61e0c6a104",
+            "Get Formula 1 Driver Standings#fcd8e7256a43",
+            "fastest_laps_result#cb246b0534b5",
+            "Fastest Laps#342c7bcca3cf"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "RaceResult#6904b5f57dbd",
+              "gold_desc_head": "This endpoint returns the result of a specific race (round) in a season (year).",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.25,
+              "best_top10_cand": "fastest_laps_result#cb246b0534b5",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 8250,
+          "prompt_head": "\"Can you fetch the top players from the NHL 2023-2024 regular season? I need the data for tournament ID 123 and season ID 2023.\"",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "LeagueTopPlayersRegularSeason#c71e793ddf45",
+            "Get Top Players of Regular Season#99a221d75998",
+            "TeamRegularSeasonTopPlayers#acb82efdd9ee",
+            "LeagueRegularSeasonTopPlayers#75fc2d9b6f20",
+            "American Football Team Regular Season Top Players#fb93638716b0"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Ice Hockey Team Playoffs Top Players#6e4c2c098a51",
+              "gold_desc_head": "Retrieve the top players for a specific ice hockey team in a playoff tournament.",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 3,
+              "best_top10_jaccard": 0.5,
+              "best_top10_cand": "TeamRegularSeasonTopPlayers#acb82efdd9ee",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 68250,
+          "prompt_head": "Could you start by sharing a common Hungarian phrase and its translation, along with any cultural taboos to avoid when using it, and how to express it in Intern",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "learnHungarianWord#ba91276ebc71",
+            "translateInternationalSign#a0547bc2ebe0",
+            "translatePhrase#0a2108ce6eb0",
+            "analyzeIS#89fd1dcad316",
+            "detectIS#64cef16754e5"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Top Comments By Username#0448a327d1ae",
+              "gold_desc_head": "Retrieve the top comments made by a specific Reddit user, filtered by a specified time period.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.062,
+              "best_top10_cand": "Get Daily Horoscope Phrase#a1e5e8f652d7",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 41370,
+          "prompt_head": "Could you help me find the Twitter profile of a prominent football player known for participating in e-sports tournaments?",
+          "gold_count": 2,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "Get Tournament List#886fb5cab987",
+            "E-Sports Category Tournaments#c4dd6ce2c12e",
+            "getPlayerStats#ba287aca642c",
+            "Get Football Tournaments by Category#4936bc1fdb4b",
+            "Football Match Player Statistics#6cf211ac63e6"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Search Transfers#076398bc8da7",
+              "gold_desc_head": "Searches for transfers by various parameters and returns a list of matching transfers.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "E-Sports Category Tournaments#c4dd6ce2c12e",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "Get User Information#4f4af811c7cb",
+              "gold_desc_head": "Retrieves information about a single user in the Entertainment domain.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.1,
+              "best_top10_cand": "E-Sports Category Tournaments#c4dd6ce2c12e",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 3140,
+          "prompt_head": "I've been tracking insider trades for Apple (AAPL) over the past month and noticed some interesting patterns\u2014could you help me cross-reference these with curren",
+          "gold_count": 3,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "corporate_expansion.evaluate_market_entry#3fd0a1c89298",
+            "marketAnalysis.getTrendIndicators#7de83b949251",
+            "disaster_recovery.impact_assessment#2d9dec2d396e",
+            "Get Interesting Facts for a Specific Number#387613b969e1",
+            "Equity Signal API#69ee40d3fde6"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Insider Trades API#5a7a47dea117",
+              "gold_desc_head": "Retrieve the latest insider trading activities from CEO, Directors, Chief Executive Officer, 10% Owner, etc.",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.045,
+              "best_top10_cand": "Most Active Stocks by Technical with Respect to Country#f90d3253ac0a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "MEDPRICE#1b10bf9a9323",
+              "gold_desc_head": "Retrieves the median price of a financial instrument for a given time interval.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.176,
+              "best_top10_cand": "marketAnalysis.getTrendIndicators#7de83b949251",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "technicals_list#83ac00aa0e8d",
+              "gold_desc_head": "Retrieve a list of stocks with their technical indicators",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.455,
+              "best_top10_cand": "Most Active Stocks by Technical with Respect to Country#f90d3253ac0a",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 2950,
+          "prompt_head": "Can you tell me the timezone for the coordinates 34.0522, -118.2437?",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "vehicleCharging.findStations#3fc0f0ba62bd",
+            "Get Timezone from Coordinates#08714aca770e",
+            "Timezone API#dc615ae9db50",
+            "Get 23andMe Risks#d637cf82c77a",
+            "astro#42c610a7f7e5"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "InitSession#e34f94157f49",
+              "gold_desc_head": "Initializes API Session",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 8950,
+          "prompt_head": "I'm working on a regional report and need to identify all available regions for coverage. Can you help?",
+          "gold_count": 6,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "telecom.signal_coverage_analyzer#1889b59a8516",
+            "JavaCodeCoverage.calculateCoverage#8178b82c4749",
+            "Get Help#434321edf45f",
+            "getRegionalRelations#4031f4731233",
+            "Get Available Regions#ba91276ebc71"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Get Region Information#732d66183f37",
+              "gold_desc_head": "This API returns region information based on the provided URL.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "trafficAnalysis.trafficFlowPredictor#1a32fa4a28b1",
+              "gold_desc_head": "Predicts traffic flow and congestion levels for specified areas and times using historical and real-time data.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "Get 52 Week Low by Fundamental with Respect to Country#9b566dbf6c6a",
+              "gold_desc_head": "Retrieve the 52-week low stock prices for a specific country, filtered by fundamental data.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.083,
+              "best_top10_cand": "getVaccinationCoverage#f867895c6142",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "festival_schedule_finder#909c4f328b5b",
+              "gold_desc_head": "Fetches the schedule for various ethnic festivals based on the selected date and location.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "water_access.evaluate_sources#ad01b7f3a067",
+              "gold_desc_head": "Evaluates and reports on the quality and availability of water sources in a specified region.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 21160,
+          "prompt_head": "I'm working on segmenting our Q3 2023 customer data by age groups and purchase frequency to spot high-value demographics. Can you help me structure this analysi",
+          "gold_count": 2,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "MarketAnalysisTool.performSegmentation#d1e6150f8795",
+            "CustomerSegmentationEngine#adafabeb10f7",
+            "customerAnalytics.segmentationAnalysis#01ab058267d8",
+            "analyze_customer_demographics#646b7f860aa9",
+            "veteranPopulationAnalysis.getDemographics#f87c821d020b"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Stock Summary#6141c7ad9e73",
+              "gold_desc_head": "Retrieve a summary of a stock's performance, including its current price, percentage change, trading volume, a",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.043,
+              "best_top10_cand": "consumerInsights.fetchDemographics#a453201e5216",
+              "same_name_in_top10": false
+            }
+          ]
+        }
+      ]
+    },
+    "error_rate_audit": {
+      "tools_ge_5_train_calls": 3363,
+      "pooled_error_rate": 0.1621,
+      "mean_tool_error_rate": 0.1442,
+      "observed_std": 0.2642,
+      "expected_binomial_std_under_uniform_p": 0.1281,
+      "variance_ratio_obs_over_expected": 4.25,
+      "rate_buckets": {
+        "0%": 2301,
+        "(20%, 50%]": 371,
+        ">50%": 415,
+        "(0%, 20%]": 276
+      },
+      "post_error_action_in_train": {
+        "retry_same": 5165,
+        "stop_or_text": 568,
+        "switch_other": 2081
+      },
+      "competing_similar_pairs_ge5_calls": 80,
+      "contrasting_pairs_diff_ge_20pp": 29,
+      "contrasting_examples": [
+        {
+          "tool_a": "Italy Scheduled Flights Level#2e31e3e55bc6",
+          "calls_a": 6,
+          "err_a": 0.667,
+          "tool_b": "HongKongScheduledFlightsLevel#e7e52068b07a",
+          "calls_b": 36,
+          "err_b": 0.167
+        },
+        {
+          "tool_a": "Italy Scheduled Flights Level#2e31e3e55bc6",
+          "calls_a": 6,
+          "err_a": 0.667,
+          "tool_b": "Singapore Scheduled Flights Level API#5dea95e57ef9",
+          "calls_b": 18,
+          "err_b": 0.0
+        },
+        {
+          "tool_a": "Japan Scheduled Flights Growth API#eb17c8b8f580",
+          "calls_a": 22,
+          "err_a": 0.0,
+          "tool_b": "Singapore Scheduled Flights Growth API#2b131e3fc096",
+          "calls_b": 16,
+          "err_b": 0.25
+        },
+        {
+          "tool_a": "Japan Scheduled Flights Growth API#eb17c8b8f580",
+          "calls_a": 22,
+          "err_a": 0.0,
+          "tool_b": "India Scheduled Flights Growth API#54bcb0207dcc",
+          "calls_b": 18,
+          "err_b": 0.833
+        },
+        {
+          "tool_a": "Italy Scheduled Flights Growth API#34817c129a96",
+          "calls_a": 12,
+          "err_a": 0.0,
+          "tool_b": "Singapore Scheduled Flights Growth API#2b131e3fc096",
+          "calls_b": 16,
+          "err_b": 0.25
+        }
+      ]
+    }
+  },
+  "looptool_23k_messages.jsonl": {
+    "file": "looptool_23k_messages.jsonl",
+    "elapsed_sec": 16.37,
+    "catalog_size": 21468,
+    "unique_names": 20813,
+    "pool_size_per_sample": {
+      "min": 0,
+      "p50": 24,
+      "p95": 30,
+      "max": 30
+    },
+    "duplicates": {
+      "names_with_multiple_schemas": 419,
+      "extra_schemas_sharing_name": 655,
+      "extra_tools_sharing_exact_name_and_param_names": 252,
+      "descs_with_multiple_tools": 975,
+      "extra_tools_sharing_exact_norm_desc": 1849,
+      "extra_tools_sharing_exact_desc_and_param_names": 1193,
+      "same_name_examples": [
+        {
+          "name": "Get Supported Languages",
+          "variants": [
+            {
+              "schema_hash": "ba91276ebc71",
+              "params": [],
+              "desc_head": "Retrieves a list of supported languages for the Business Mate tool."
+            },
+            {
+              "schema_hash": "b4fd42cea44c",
+              "params": [
+                "hl",
+                "part"
+              ],
+              "desc_head": "Returns a list of application languages that the YouTube website supports."
+            },
+            {
+              "schema_hash": "55cef7a014a4",
+              "params": [
+                "api-version",
+                "scope"
+              ],
+              "desc_head": "Gets the set of languages currently supported by the Translator Text API."
+            }
+          ]
+        },
+        {
+          "name": "categories/list",
+          "variants": [
+            {
+              "schema_hash": "9689a4c443d8",
+              "params": [
+                "limit",
+                "offset"
+              ],
+              "desc_head": "Retrieve a list of categories related to recipes in the Food domain from Yummly."
+            },
+            {
+              "schema_hash": "8c8188fa1d3f",
+              "params": [
+                "country",
+                "lang"
+              ],
+              "desc_head": "Retrieve a list of categories from H&M's e-commerce platform, filtered by country and language."
+            }
+          ]
+        },
+        {
+          "name": "Measure Distance",
+          "variants": [
+            {
+              "schema_hash": "c9b35b66dcfd",
+              "params": [
+                "lat1",
+                "lat2",
+                "lon1",
+                "lon2",
+                "unit"
+              ],
+              "desc_head": "Calculates the distance between two geographic locations based on their latitude and longitude coordinates, allowing the user to specify the"
+            },
+            {
+              "schema_hash": "bce4b948d499",
+              "params": [
+                "lat1",
+                "lat2",
+                "lon1",
+                "lon2",
+                "unit"
+              ],
+              "desc_head": "This API calculates the distance between two locations based on their latitude and longitude coordinates, allowing the user to specify the u"
+            },
+            {
+              "schema_hash": "b623a1bc9563",
+              "params": [
+                "lat1",
+                "lat2",
+                "lon1",
+                "lon2",
+                "unit"
+              ],
+              "desc_head": "This API calculates the distance between two locations based on their latitude and longitude coordinates, allowing the user to specify the u"
+            }
+          ]
+        },
+        {
+          "name": "Get Country Information",
+          "variants": [
+            {
+              "schema_hash": "1e68d25bc250",
+              "params": [
+                "country_code"
+              ],
+              "desc_head": "Retrieve country information by country code in ISO3 format."
+            },
+            {
+              "schema_hash": "237309f9537a",
+              "params": [
+                "country_code"
+              ],
+              "desc_head": "This API retrieves detailed information about a country, including its name, capital, population, and more."
+            }
+          ]
+        },
+        {
+          "name": "Search Tweets",
+          "variants": [
+            {
+              "schema_hash": "d2b3044b1dc6",
+              "params": [
+                "count",
+                "cursor",
+                "q",
+                "result_filter",
+                "tweet_search_mode"
+              ],
+              "desc_head": "Search for tweets on Twitter"
+            },
+            {
+              "schema_hash": "9cef07004d5e",
+              "params": [
+                "cursor",
+                "query"
+              ],
+              "desc_head": "Search for tweets on Twitter using a custom query and optional pagination."
+            },
+            {
+              "schema_hash": "00074d6cdf4a",
+              "params": [
+                "count",
+                "cursor",
+                "q",
+                "result_filter",
+                "tweet_search_mode"
+              ],
+              "desc_head": "Search for tweets on Twitter"
+            }
+          ]
+        }
+      ]
+    },
+    "bm25_spot_check": {
+      "eval_multi_tool_pool_size": 3626,
+      "sampled_queries": 20,
+      "total_gold_tools": 119,
+      "tool_recall_at_10": 0.1092,
+      "tool_recall_at_20": 0.1345,
+      "full_chain_recall_at_10": 0.05,
+      "miss_categories": {
+        "low_lexical_or_bridge": 96,
+        "semantic_or_ranking_miss": 8,
+        "near_duplicate_collision": 2
+      },
+      "samples": [
+        {
+          "row_idx": 16905,
+          "prompt_head": "I'm planning a road trip in Canada and need to know the price of gas in Ontario since I will be traveling in my car. Also, I would like to check if flights are ",
+          "gold_count": 3,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "canada_for_gas_price#20de57602b01",
+            "City Gas Prices#56a6581212e5",
+            "province_for_canadian_gas_prices#99ed053d1b34",
+            "Get Valid Cities for Gas Price Prediction#d63f7078bce8",
+            "Get Canadian Gas Prices by Province#ba46bc04c98f"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Airport Direct Routes#3dc7e4802130",
+              "gold_desc_head": "Returns a list of direct routes for a given airport",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.1,
+              "best_top10_cand": "Get Valid Cities for Gas Price Prediction#d63f7078bce8",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "VIN Decoder#83bcb44d18cc",
+              "gold_desc_head": "Decodes Vehicle Identification Numbers. The result will include a list of specifications in the specs property",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.103,
+              "best_top10_cand": "vin_decoder_for_vin_decoder_api_europe#334f18790bf0",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 2955,
+          "prompt_head": "I would like to report a fire in the Amazon forest at GPS coordinates (-3.4653, -62.2159). The fire is spreading fast and has engulfed a large area already. Als",
+          "gold_count": 3,
+          "hits_at_10": 3,
+          "hits_at_20": 3,
+          "top5_retrieved": [
+            "reportFire#2bf50c1e0409",
+            "getFirePreventionTips#ba91276ebc71",
+            "getFireRisk#388b2ca72915",
+            "getForestRunoff#3a8aebe3f4a3",
+            "Get Offers#595846fddb52"
+          ],
+          "missed_in_top10": []
+        },
+        {
+          "row_idx": 615,
+          "prompt_head": "I'm channeling my inner carnivore today-show me the non-vegetarian food items and their nutrition facts! Let's get those meaty, cheesy, and egg-cellent details!",
+          "gold_count": 6,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "view_food_items_by_type_for_ind_nutrient_api#20de57602b01",
+            "Food Nutrition API#20e4aa88f8d5",
+            "find_food_by_id_for_food_nutrition_information#f3739ca63d6a",
+            "getFoodNutrition#8647900e634d",
+            "Feeds List#f60fde948ce2"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "aliexpress_item_detail_3_for_aliexpress_datahub#d16e4d94bf3d",
+              "gold_desc_head": "All details of a single item.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.167,
+              "best_top10_cand": "find_food_by_id_for_food_nutrition_information#f3739ca63d6a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "hoscoscope_for_horostory#c2b268fc9f2c",
+              "gold_desc_head": "retrieve the horoscope for a specific sign and date",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.111,
+              "best_top10_cand": "Food Nutrition API#20e4aa88f8d5",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_home_page_overview_for_soundcloud_scraper#20de57602b01",
+              "gold_desc_head": "This endpoint fetches trending information displayed on the SoundCloud home page as an incognito visitor.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "group_get_for_zipwhip#c0e9d1960e47",
+              "gold_desc_head": "Retreive details about an existing group. This call can be used to review the members of the group.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.062,
+              "best_top10_cand": "feeds_list_for_tasty#8f67e5945630",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "group_addmember_for_zipwhip#c3768a9233fd",
+              "gold_desc_head": "Once a group is created via the group/save call, you then need to populate members.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 19510,
+          "prompt_head": "I'm looking to buy a house in California. Can you show me properties for sale in Los Angeles?",
+          "gold_count": 6,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "Search for Real Estate Properties#c60eb69e38eb",
+            "getCrimeRate#87aa02b83c0b",
+            "Get Search Token#1d5b3c29b896",
+            "findNearestGasStation#039381c88ecc",
+            "Locations Auto-Complete#a4c19ff3cc79"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "properties_v2_list_for_sale_deprecated_for_realty_in_us#ee792c76ec6e",
+              "gold_desc_head": "List properties for sale",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.222,
+              "best_top10_cand": "properties_sale_for_real_estate#6671e50de801",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "mortgage_check_equity_rates_for_realty_in_us#b7898223d7f0",
+              "gold_desc_head": "Check mortgage equity rates",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "schools_list_for_realty_in_us#ebbe9f4761aa",
+              "gold_desc_head": "List schools with options and filters",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.077,
+              "best_top10_cand": "Search for Real Estate Properties#c60eb69e38eb",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "historical_stock_price_for_holistic_finance_stock_data#c9ff55213b58",
+              "gold_desc_head": "Provides historical stock data.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "key_metrics_for_holistic_finance_stock_data#7ea880dfadee",
+              "gold_desc_head": "Provides either annual or quarterly key metrics of a single stock company.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "liquidation_report_for_liquidation_report#20de57602b01",
+              "gold_desc_head": "Get the latest liquidation data from Binance, Bybit and OKX exchange. Data is limited to 1000 rows.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 7390,
+          "prompt_head": "I need some inspiration for my dinner party. Can you show me some popular global recipes that are crowd-pleasers?",
+          "gold_count": 5,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "Get Keto Recipes#56fab3b335ac",
+            "get_categories_for_my_store#20de57602b01",
+            "logoutuser_for_my_api_12345#20de57602b01",
+            "endpoint_1_for_my_api1#20de57602b01",
+            "party_for_partydiva#006629c6a2d7"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "explore_for_worldwide_recipes#20de57602b01",
+              "gold_desc_head": "explore_for_worldwide_recipes Recipes",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "Get Keto Recipes#56fab3b335ac",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "review_for_worldwide_recipes#50346d6c0b07",
+              "gold_desc_head": "Get reviews",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.083,
+              "best_top10_cand": "Get Keto Recipes#56fab3b335ac",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "more_from_author_for_worldwide_recipes#cca9342c6178",
+              "gold_desc_head": "Get more recipe from author",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.167,
+              "best_top10_cand": "Get Keto Recipes#56fab3b335ac",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "real_time_user_search_for_social_media_data_tt#f90134fa1e8f",
+              "gold_desc_head": "Search for influencers by the keyword. \n\n- Very useful data will be returned in the response, if user is verif",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.03,
+              "best_top10_cand": "retrieve_data_for_instant_cameroon_news#20de57602b01",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "real_time_hashtag_search_for_social_media_data_tt#404a21e03c8a",
+              "gold_desc_head": "Search for hashtags by keyword",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.042,
+              "best_top10_cand": "retrieve_data_for_instant_cameroon_news#20de57602b01",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 6530,
+          "prompt_head": "Can you help me find the career stats and upcoming tournament events for a specific MMA team?",
+          "gold_count": 8,
+          "hits_at_10": 0,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "TournamentAllEvents#cb3a9091d35b",
+            "TournamentLastMainEvents#f6135b223257",
+            "tournamentallevents_for_mmaapi#9f882d268b7a",
+            "search_fighter_stats_for_mma_stats#545dc8c304e9",
+            "search_fighter_stats_by_age_for_mma_stats#24ab11b687a4"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "teamcareerstatistics_for_mmaapi#ed65eb510eef",
+              "gold_desc_head": "Get the career statistics for a specific team.",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.083,
+              "best_top10_cand": "tournamentallevents_for_mmaapi#9f882d268b7a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "tournamentlastmainevents_for_mmaapi#88055dafd097",
+              "gold_desc_head": "Get last main events for a unique tournamente",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.3,
+              "best_top10_cand": "TournamentLastMainEvents#f6135b223257",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "eventform_for_mmaapi#833f558c11bd",
+              "gold_desc_head": "This operation returns the pre game form for a specific MMA event, including team statistics and player data.",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.111,
+              "best_top10_cand": "tournamentallevents_for_mmaapi#9f882d268b7a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_post_data_download_video_photo_for_get_9gag_api_detailed#20de57602b01",
+              "gold_desc_head": "Returns post data. Includes download link for videos.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "vehicles_models_for_carbonsutra#30900609d857",
+              "gold_desc_head": "List of Vehicle Models for a Make. A list of every make and model used by this API is at https://www.carbonsut",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.029,
+              "best_top10_cand": "search_fighter_stats_for_mma_stats#545dc8c304e9",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "airports_by_keyword_for_carbonsutra#1943723c89da",
+              "gold_desc_head": "Returns the lists of airport names and IATA code which matches the keyword.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.053,
+              "best_top10_cand": "Get Home Team Events#e7710f52fd47",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "validate_email_for_email_validation_v3#03edec70d6c0",
+              "gold_desc_head": "This endpoint will return if the email address is disposable or not, also it validates the format of the email",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_schema_by_name_for_mongodb_wix#ddf355449ec0",
+              "gold_desc_head": "Get schema details by name. e.g. car",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 5955,
+          "prompt_head": "Role definition:\n Inquirer: A user who raises an inquiry.\n Response assistant: Communicates with the inquirer and provides answers and solutions.\n\n Historical d",
+          "gold_count": 3,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "all_solutions_for_wordle_answers_solutions#20de57602b01",
+            "today_for_wordle_answers_solutions#20de57602b01",
+            "list_artist_concerts_for_spotify_scraper#7772b49554cc",
+            "list_artist_concerts_for_theclique#8fb14011a91e",
+            "get_user_dialog_json_for_waifu#9120023c2c1f"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "Get Rent Zestimate and Comparable Properties#97c824073704",
+              "gold_desc_head": "Returns a property's rent zestimate and its comparable properties in the same area.",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 3,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "Get Available Locations#a2a8a91a865d",
+              "gold_desc_head": "Retrieve available locations that can be used in the /leads/leads/ endpoint.",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.1,
+              "best_top10_cand": "getSalaryBenchmark#4f43c8a0791a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "Get Artist Information#e3de368f5997",
+              "gold_desc_head": "Retrieve information about an artist from AllMusic.com",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.167,
+              "best_top10_cand": "list_artist_concerts_for_spotify_scraper#7772b49554cc",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 3740,
+          "prompt_head": "I'd like to check flights from JFK to LAX on July 5th, 2025. What are the available departure and arrival times?",
+          "gold_count": 8,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "United States Scheduled Flights Level API#1efbe2e34084",
+            "airportflights_for_flightera_flight_data#964eec55f90d",
+            "Search Flights#795cdc8deef8",
+            "flights/list-most-tracked#744b7bdab304",
+            "flightBooking#79970ea7af8f"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "flight_schedules_for_timetable_lookup#1a800cf8a635",
+              "gold_desc_head": "FlightLookup Web Services, powered by FlightLookup Routing Engine.  This API provides a powerful information s",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.053,
+              "best_top10_cand": "United States Scheduled Flights Level API#1efbe2e34084",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "airports_nonstop_routes_for_an_airport_for_timetable_lookup#fd195a31f134",
+              "gold_desc_head": "Returns a list of nonstop routes for an airport",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.1,
+              "best_top10_cand": "airportflights_for_flightera_flight_data#964eec55f90d",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "rts_direct_routes_for_an_airport_by_airline_for_timetable_lookup#663c6d491735",
+              "gold_desc_head": "Returns a list of direct routes for an airport restricted to an airline",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "airportflights_for_flightera_flight_data#964eec55f90d",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "categories_for_motorsportapi#20de57602b01",
+              "gold_desc_head": "Get a list of all Motorsport categories.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.053,
+              "best_top10_cand": "airportflights_for_flightera_flight_data#964eec55f90d",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "stays_auto_complete_for_booking_com_v2#a41130d29ff9",
+              "gold_desc_head": "Auto complete",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.111,
+              "best_top10_cand": "flightBooking#79970ea7af8f",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "stays_properties_detail_facilities_for_booking_com_v2#1828fd7981f4",
+              "gold_desc_head": "Get detail facilities",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.1,
+              "best_top10_cand": "flightBooking#79970ea7af8f",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "stock_calendar_events_for_yahoo_finance_v2#4c72c1252299",
+              "gold_desc_head": "Get stock calendar events.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_stream_language_for_gwyo_twitch#0fab6d7db239",
+              "gold_desc_head": "get_stream_language_for_gwyo_twitch (using username or id)\n( return an empty JSON object if not currently LIVE",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.037,
+              "best_top10_cand": "Live Train Running Status#d164b9971c7d",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 19390,
+          "prompt_head": "I'm planning a trip to New Zealand. Could you please get the timezone information for the region and also find some native plants commonly found there?",
+          "gold_count": 10,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "new_zealand_songs_for_billboard_api#efe0e90d5a93",
+            "Travelopro API#1c53fcea9b73",
+            "get_character_by_id_for_new_girl#f6aa19f5875f",
+            "relatedtopic_for_gtrend#ca9c11f5f8a2",
+            "geomap_for_gtrend#5c9d06541292"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "get_the_timezones_for_location#20de57602b01",
+              "gold_desc_head": "get_the_timezones_for_location.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "search_by_common_name_for_plants#bb759c160a05",
+              "gold_desc_head": "returns a list of plants by their common name",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.062,
+              "best_top10_cand": "trendings_for_google_trends#212e582db0da",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "fee_payment_for_finhost#81ada01bd4e2",
+              "gold_desc_head": "Calculates transfer payment according to the fee plan",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "posting_account_for_finhost#cb6fb1cb4bd9",
+              "gold_desc_head": "List assets transfers for the account",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "reviews_for_asin_data#22c524b6d67e",
+              "gold_desc_head": "The reviews_for_asin_data Parameters are applicable when making a request with `type=reviews` to retrieve cust",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.043,
+              "best_top10_cand": "Get Time Series Data#30c7d8c0c809",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "product_for_asin_data#47d97cc913a2",
+              "gold_desc_head": "The product_for_asin_data Parameters are applicable when making a request with `type=product` to retrieve deta",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.042,
+              "best_top10_cand": "Get Time Series Data#30c7d8c0c809",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_quotes_for_tradier#6b84dd42860c",
+              "gold_desc_head": "This is the subfunction for tool \"tradier\", you can use this tool.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.062,
+              "best_top10_cand": "get_character_by_id_for_new_girl#f6aa19f5875f",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_option_chains_for_tradier#27f3ed34609e",
+              "gold_desc_head": "This is the subfunction for tool \"tradier\", you can use this tool.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.059,
+              "best_top10_cand": "get_character_by_id_for_new_girl#f6aa19f5875f",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "search_a_place_for_busy_and_popular_times#d59586a12e07",
+              "gold_desc_head": "Search for a location exactly the way you Google it. The API will only work if the search returns the \"Popular",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.087,
+              "best_top10_cand": "trendings_for_google_trends#212e582db0da",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "dashboard_pro_access_for_email_scraper#6e85ddf0798e",
+              "gold_desc_head": "Call this endpoint (or click 'Test Endpoint') to get access to the dashboard with all features.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.048,
+              "best_top10_cand": "trendings_for_google_trends#212e582db0da",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 2720,
+          "prompt_head": "Hey, I'm debating between job offers in different cities. Could you check the salary estimates for \"machine learning engineer\" roles in New York, San Francisco,",
+          "gold_count": 7,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "getSalaryBenchmark#4f43c8a0791a",
+            "Get Job Offers#c69815dd0c24",
+            "Job Salary Estimation#d64909eb65d3",
+            "Get Offers#595846fddb52",
+            "Get San Francisco Chronicle News#f6aee49db495"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "profile_by_id_for_instagram_statistics_api#4e3614ced100",
+              "gold_desc_head": "Returns profile information from our database or searches for an account in a social network.\nReturns general ",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.038,
+              "best_top10_cand": "getTravelTime#f0ac01d009d5",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "list_domains_whitelist_for_clickmeter#20de57602b01",
+              "gold_desc_head": "list_domains_whitelist_for_clickmeter",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.083,
+              "best_top10_cand": "Get Job Offers#c69815dd0c24",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "list_conversions_for_clickmeter#20de57602b01",
+              "gold_desc_head": "list_conversions_for_clickmeter",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "Get Job Offers#c69815dd0c24",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "current_block_number_for_optimism#20de57602b01",
+              "gold_desc_head": "Get the current block number of the Optimism blockchain.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "market_day_losers_for_mboum_finance#20de57602b01",
+              "gold_desc_head": "Stocks ordered in ascending order by price percent change with respect to the previous close.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "market_growth_technology_stocks_for_mboum_finance#20de57602b01",
+              "gold_desc_head": "Technology stocks with revenue and earnings growth in excess of 25%.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 17855,
+          "prompt_head": "Can you retrieve statistics for the \"doodles-official\" NFT collection on OpenSea and also fetch its Blur collection activity data?",
+          "gold_count": 9,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "NFT Collection Information#877d711f794c",
+            "Retrieve Collection Stats#b1378605ae2c",
+            "Retrieve Orderbook Depth#877d711f794c",
+            "Retrieve Collection Details#76e6f096c1f6",
+            "Get NFT Data#1f2fbe40c1ec"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "retrieve_collection_stats_for_opensea_v2#2394d3c9fea4",
+              "gold_desc_head": "This endpoint can be used to fetch stats for a specific collection, including real-time floor price data.",
+              "miss_category": "near_duplicate_collision",
+              "prompt_overlap_tokens": 3,
+              "best_top10_jaccard": 0.667,
+              "best_top10_cand": "Retrieve Collection Stats#b1378605ae2c",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_cities_for_gis_engine#98663b18e962",
+              "gold_desc_head": "get_cities_for_gis_engine by providing the country code and region code\n\n- country_code can be fetch from Get ",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "Retrieve Collection Stats#b1378605ae2c",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_districts_for_gis_engine#70289bb426cb",
+              "gold_desc_head": "get_districts_for_gis_engine by providing the country code, region code and city number\n\n- country_code can be",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.077,
+              "best_top10_cand": "Retrieve Collection Stats#b1378605ae2c",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "properties_get_description_for_booking#53a61ef381a4",
+              "gold_desc_head": "Get description of property by id",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "getausersmessage1_for_ishan#4c0872be356b",
+              "gold_desc_head": "This is the subfunction for tool \"ishan\", you can use this tool.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.038,
+              "best_top10_cand": "retrieve_collection_activity_for_opensea_v2#20de57602b01",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "_templates_or_plain_paper_for_print_your_own_labels_and_stickers#0a1b2a3ba089",
+              "gold_desc_head": "Generates the PDF file which contains the printout of labels.\n\nLabel layout conforms the label template and th",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.02,
+              "best_top10_cand": "retrieve_collection_activity_for_opensea_v2#20de57602b01",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "label_template_brands_for_print_your_own_labels_and_stickers#c56f41dc9cdb",
+              "gold_desc_head": "Returns the list of blank label sheet brands that Ecardify supports to date. If your preferred brand is missin",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.037,
+              "best_top10_cand": "Retrieve Active Listings for a Collection#67c8c0273396",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "countybynameandstate_for_mapreflex#e689b244abe7",
+              "gold_desc_head": "Get boundaries of County by name and state (in GeoJSON format).  For a quick view, copy and paste results: htt",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 19485,
+          "prompt_head": "I need to decode a VIN to check car details. The VIN is WBAPE12060WJ88925.",
+          "gold_count": 7,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "decode_vin_for_car_utils#8b5d0469cb4a",
+            "vin_decode_for_vin_decoder_v4#af615ddfd3a3",
+            "au_decode_for_vin_decoder_v4#737f38fa1441",
+            "pl_decode_for_vin_decoder_v4#69202ca4ac43",
+            "nz_decode_for_vin_decoder_v4#817a04184946"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "post_count_for_hashtag#ca7a350e3a67",
+              "gold_desc_head": "Get the total post count for a given hashtag",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "getfileslist_for_groupdocs_annotation_cloud#b0015b44ae3f",
+              "gold_desc_head": "This is the subfunction for tool \"groupdocs_annotation_cloud\", you can use this tool.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.077,
+              "best_top10_cand": "decode_vin_for_car_utils#8b5d0469cb4a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "objectexists_for_groupdocs_annotation_cloud#b44b1d36290c",
+              "gold_desc_head": "This is the subfunction for tool \"groupdocs_annotation_cloud\", you can use this tool.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.077,
+              "best_top10_cand": "decode_vin_for_car_utils#8b5d0469cb4a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_exchange_for_coinranking#944141b18680",
+              "gold_desc_head": "Find information on a specific exchange listed on coinranking. An exchange is a place where cryptocurrencies a",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_coin_modifiers_for_coinranking#324f41f1eed3",
+              "gold_desc_head": "Get the modifiers of a coin's supply and their balance.\nThis endpoint requires the **ultra** plan or higher.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "query_horses_for_horse_racing#944818e4a50f",
+              "gold_desc_head": "Search horses by name. \nOnce you get \"*id_horse*\" from this query, you can get horses stats from \"**Horse stat",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.059,
+              "best_top10_cand": "decode_vin_for_car_utils#8b5d0469cb4a",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 14475,
+          "prompt_head": "Can you help me find motorcycle models for make ID 55 in the year 2020?",
+          "gold_count": 6,
+          "hits_at_10": 2,
+          "hits_at_20": 3,
+          "top5_retrieved": [
+            "Get Motorcycle Models by Make and Year#4d2f5b11a9b3",
+            "models_by_make_id_year_category_for_motorcycle_specs_database#9fa9e25763f0",
+            "Models by Make ID, Year, and Category#2dd54b38c18b",
+            "Get Motorcycle Models by Make and Category#d8cf11032923",
+            "Get Motorcycle Models by Make ID#0cb789f6598e"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "specifications_by_make_model_for_motorcycle_specs_database#bcf6345c1bf9",
+              "gold_desc_head": "Get specifications_by_make_model_for_motorcycle_specs_database\n[MakeModelGetCompleteSpecification]",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.4,
+              "best_top10_cand": "Motorcycle Specifications#62c7c95bfa37",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_top_coins_by_mentions_change_for_crowdsense#20de57602b01",
+              "gold_desc_head": "Retrieve real time top 10 coins by Mentions change in the last 24 hours\n\n**Output:**\nEach item contains:\n- Ran",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.033,
+              "best_top10_cand": "Get Motorcycle Models by Make#ba25f18f93a5",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_recent_news_by_coin_ticker_for_crowdsense#b65b32fb38b7",
+              "gold_desc_head": "get_recent_news_by_coin_ticker_for_crowdsense",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "sendsms_for_rivet_sms#08d5e9f309e8",
+              "gold_desc_head": "Send single messages",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 2295,
+          "prompt_head": "I'm interested in analyzing Tesla's stock volatility. Could you first calculate the %B indicator for TSLA with a 20-day period and SMA, then check its Stochasti",
+          "gold_count": 9,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "Stochastic Oscillator (STOCH)#e9848b61eef1",
+            "UltimateOscillator#9ff9585e6603",
+            "balance-sheet#851fe16c580d",
+            "Financial Trend Analysis#78a8fa1d26e8",
+            "analyze_stock_data#999f569597c2"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "percent_b_for_twelve_data#494f17f778c0",
+              "gold_desc_head": "%B Indicator(percent_b_for_twelve_data) measures the position of an asset price relative to upper and lower Bo",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.111,
+              "best_top10_cand": "stoch_for_twelve_data#8fc1fd219be3",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "risk_for_twelve_data#490af8b8987a",
+              "gold_desc_head": "This API request returns core metrics to measure the risk of investing in a mutual fund.\n\nAvailability: Mega p",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.042,
+              "best_top10_cand": "stoch_for_twelve_data#8fc1fd219be3",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "etadata_and_stats_play_counts_for_indie_songs_distrokid_unsigned#ed5c2fd7b119",
+              "gold_desc_head": "Get all tracks with full metadata including recent Spotify play counts.\n\nAlso Apple song URL, Spotify song URL",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.026,
+              "best_top10_cand": "Stock Detail#74f4005c719e",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "translate_convert_download_subtitle_for_youtube_media_downloader#681c20f55bce",
+              "gold_desc_head": "This endpoint lets you translate, convert and download a subtitle of a YouTube video. Before doing this, pleas",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_random_riddle_for_riddlie#20de57602b01",
+              "gold_desc_head": "This endpoint responds with a new random riddle with an answer and other details.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.053,
+              "best_top10_cand": "Stock Detail#74f4005c719e",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "etfs_list_for_twelve_data#20de57602b01",
+              "gold_desc_head": "This API call return array of ETFs available at Twelve Data API. This list is daily updated.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.062,
+              "best_top10_cand": "stoch_for_twelve_data#8fc1fd219be3",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "downloadvideo_for_heywatch_video_encoding#6b484630f333",
+              "gold_desc_head": "Download the source video",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "crypto_exchanges_for_twelve_data#20de57602b01",
+              "gold_desc_head": "This API call return array of cryptocurrency exchanges available at Twelve Data API. This list is daily update",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.062,
+              "best_top10_cand": "UltimateOscillator#9ff9585e6603",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 15650,
+          "prompt_head": "I want details about this Instagram post: https://www.instagram.com/p/CqIbCzYMi5C/",
+          "gold_count": 5,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "post_metadata_for_instagram_data#d30da70365d4",
+            "post_metadata_for_instagram_data_v2#d30da70365d4",
+            "a_story_post_reel_other_info_by_shortcode_for_instagram_api_2023#9a8b71096ac9",
+            "post_comments_for_instagram_data#2a24dffc028b",
+            "post_comments_for_instagram_data_v2#2a24dffc028b"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "get_media_info_by_url_for_instagram_looter#46e0fd8c1760",
+              "gold_desc_head": "Get **Instagram** media info by **/p/** - **/tv/** - **/reel/**",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.308,
+              "best_top10_cand": "a_story_post_reel_other_info_by_shortcode_for_instagram_api_2023#9a8b71096ac9",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_hashtag_media_by_query_for_instagram_looter#f2f086c47a41",
+              "gold_desc_head": "Get **Instagram** hashtag media by **query**",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.154,
+              "best_top10_cand": "a_story_post_reel_other_info_by_shortcode_for_instagram_api_2023#9a8b71096ac9",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "restaurants_auto_complete_deprecated_for_the_fork_the_spoon#09c83f3be594",
+              "gold_desc_head": "Get suggestion by term or phrase",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "sale_type_menu_list_deprecated_for_the_fork_the_spoon#5425dc4c3cf8",
+              "gold_desc_head": "Get menu of specific restaurant",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "geocode_for_dargan#061d3ea5e798",
+              "gold_desc_head": "Returns the latitude and longitude for a given postcode",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 11220,
+          "prompt_head": "Can you fetch the comments for the YouTube video with ID \"1gxf6flnvNA\"?",
+          "gold_count": 3,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "Comments#201fa1c3dfe4",
+            "Get YouTube Video Comments#6aa731f78389",
+            "Get Video Comments#b8c90c57df2c",
+            "video_comments_for_youtube_v3_v2#cfc7622f538a",
+            "Get YouTube Video Tags and ID#3f94dff8fa57"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "comments_for_youtube_v3_alternative#f0721b253230",
+              "gold_desc_head": "Get comments_for_youtube_v3_alternative of the particular video",
+              "miss_category": "semantic_or_ranking_miss",
+              "prompt_overlap_tokens": 2,
+              "best_top10_jaccard": 0.444,
+              "best_top10_cand": "video_comments_for_youtube_v3_v2#cfc7622f538a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "search_for_youtube_v3_alternative#910c254d5626",
+              "gold_desc_head": "search_for_youtube_v3_alternative videos, playlist, channel.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.167,
+              "best_top10_cand": "video_comments_for_youtube_v3_v2#cfc7622f538a",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "subtitles_for_yt_api#46ddbef78cf8",
+              "gold_desc_head": "Get the list of available subtitles for the video.\nQuota cost is 1 unit.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.133,
+              "best_top10_cand": "Get Video Comments#b8c90c57df2c",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 795,
+          "prompt_head": "Search for stocks related to \"renewable energy\" with page 1 and page size 15.",
+          "gold_count": 5,
+          "hits_at_10": 0,
+          "hits_at_20": 0,
+          "top5_retrieved": [
+            "getRenewableEnergyPercentage#642b4f53f3ec",
+            "calculateRenewableEnergyCapacity#c3bd73bdf602",
+            "monitorEnergyGeneration#2ef2ddb3cfe5",
+            "Stock Search#7e9d44891fd9",
+            "images_search#e7befa86a4e7"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "stock_search_for_webull#1d9ba7fa13dd",
+              "gold_desc_head": "Search for stock, index, fund, etc... by terms or phrase",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.333,
+              "best_top10_cand": "Stock Search#7e9d44891fd9",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "market_get_realtime_quotes_for_webull#80c8d1be69ed",
+              "gold_desc_head": "Get multiple stock quotes in real time.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.067,
+              "best_top10_cand": "Stock Search#7e9d44891fd9",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "market_get_charts_for_webull#c473c52d7d0b",
+              "gold_desc_head": "Get multiple history pricing  charts",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "stock_get_fund_profile_for_webull#4fc80d95b953",
+              "gold_desc_head": "Get stock fund profile",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "Stock Search#7e9d44891fd9",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "news_list_by_ticker_for_webull#15cf7281836e",
+              "gold_desc_head": "List news by ticker id",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.091,
+              "best_top10_cand": "technicals_list#83ac00aa0e8d",
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 750,
+          "prompt_head": "Could you please provide the latest EuroMillions lottery results? I'd like to see if there are any updates from today's draw.",
+          "gold_count": 5,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "Get Latest EuroMillions Results#2f04aa575eaf",
+            "Get EuroMillions Draw Results#48cd8a4a55e6",
+            "get_the_last_result_for_euro_millions#20de57602b01",
+            "Get All Euro Millions M1lhao Results#ba91276ebc71",
+            "Get All EuroMillions Draws#ba91276ebc71"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "ial_list_for_finance_social_sentiment_for_twitter_and_stocktwits#20de57602b01",
+              "gold_desc_head": "Get a list of tickers across social media platforms: Twitter, StockTwits, and Reddit. These are tickers that a",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.033,
+              "best_top10_cand": "Get All EuroMillions Draws#ba91276ebc71",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "amps_15m_for_finance_social_sentiment_for_twitter_and_stocktwits#b5739bf5725a",
+              "gold_desc_head": "Search for a ticker and capture the total posts, comments, likes, impressions over a specified timeframe. Each",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.03,
+              "best_top10_cand": "get_last_fresh_result_for_euro_millions#20de57602b01",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "property_detail_for_zoopla#775bf14cc4ee",
+              "gold_desc_head": "property_detail_for_zoopla",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_app_reviews_for_google_play_api#77854f19c58e",
+              "gold_desc_head": "Returns app reviews. Uses cursor.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 2470,
+          "prompt_head": "Retrieve all exercises from the exercise database.",
+          "gold_count": 6,
+          "hits_at_10": 1,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "Get Exercise by Name#47272da90293",
+            "list_by_equipment_for_exercisedb#c4a1d8097ac5",
+            "list_by_body_part_for_exercisedb#97dce69c83e7",
+            "list_by_target_muscle_for_exercisedb#f3c8ee4069c7",
+            "get_exercises_for_musclewiki#20de57602b01"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "stock_get_stock_price_for_yh_finance_v2#de4e1cd14b9c",
+              "gold_desc_head": "return current stock price",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "stock_get_daily_high_for_yh_finance_v2#7893e8a0ec16",
+              "gold_desc_head": "return daily h igh",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "get_coin_by_slug_for_is_this_coin_a_scam#c9728bd00d4c",
+              "gold_desc_head": "Get a specific coin by slug",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "membersofateam_for_ishan#5a1640f47e57",
+              "gold_desc_head": "This is the subfunction for tool \"ishan\", you can use this tool.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "getusersrelatedpeople_for_ishan#116b43cc7776",
+              "gold_desc_head": "This is the subfunction for tool \"ishan\", you can use this tool.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            }
+          ]
+        },
+        {
+          "row_idx": 5815,
+          "prompt_head": "I'm planning a trip to Paris from September 27th to 28th. Could you help me find hotels for two adults and also check rental car options with GPS and child seat",
+          "gold_count": 5,
+          "hits_at_10": 0,
+          "hits_at_20": 1,
+          "top5_retrieved": [
+            "carRental#092e07ca9a1c",
+            "Travelopro API#1c53fcea9b73",
+            "car_rental_details_for_booking_com#d88f6f526dc8",
+            "search_car_rental_for_booking_com#e46646b9b84f",
+            "restaurants_for_veggie_me#20de57602b01"
+          ],
+          "missed_in_top10": [
+            {
+              "gold": "hotels_search_for_booking_com#b53fa3a57d34",
+              "gold_desc_head": "Get available hotels by the filter. Indicate the `destination_id` and `dest_type` -> use **@Search locations**",
+              "miss_category": "near_duplicate_collision",
+              "prompt_overlap_tokens": 3,
+              "best_top10_jaccard": 1.0,
+              "best_top10_cand": "search_hotels_for_booking_com#15a64a5047b0",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "rental_extras_for_booking_com#c0c47d691b6f",
+              "gold_desc_head": "Get additional services when renting",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 1,
+              "best_top10_jaccard": 0.214,
+              "best_top10_cand": "car_rental_details_for_booking_com#d88f6f526dc8",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "tips_of_the_hotel_for_booking_com#bec2581d99eb",
+              "gold_desc_head": "Get guest tips of the hotel by hotel_id",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.25,
+              "best_top10_cand": "car_rental_details_for_booking_com#d88f6f526dc8",
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "adx_for_twelve_data#e07388fcaf49",
+              "gold_desc_head": "Average Directional Index(adx_for_twelve_data) is used to decide if the price trend is strong.",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.0,
+              "best_top10_cand": null,
+              "same_name_in_top10": false
+            },
+            {
+              "gold": "list_of_room_facility_types_for_booking_com#20de57602b01",
+              "gold_desc_head": "Returns room facility types names",
+              "miss_category": "low_lexical_or_bridge",
+              "prompt_overlap_tokens": 0,
+              "best_top10_jaccard": 0.143,
+              "best_top10_cand": "car_rental_details_for_booking_com#d88f6f526dc8",
+              "same_name_in_top10": false
+            }
+          ]
+        }
+      ]
+    },
+    "error_rate_audit": {
+      "tools_ge_5_train_calls": 5175,
+      "pooled_error_rate": 0.1367,
+      "mean_tool_error_rate": 0.1301,
+      "observed_std": 0.2124,
+      "expected_binomial_std_under_uniform_p": 0.1171,
+      "variance_ratio_obs_over_expected": 3.29,
+      "rate_buckets": {
+        "0%": 3149,
+        "(0%, 20%]": 735,
+        "(20%, 50%]": 951,
+        ">50%": 340
+      },
+      "post_error_action_in_train": {
+        "stop_or_text": 7112,
+        "retry_same": 984,
+        "switch_other": 273
+      },
+      "competing_similar_pairs_ge5_calls": 1479,
+      "contrasting_pairs_diff_ge_20pp": 586,
+      "contrasting_examples": [
+        {
+          "tool_a": "matchodds_for_handballapi#e818ca270507",
+          "calls_a": 13,
+          "err_a": 0.308,
+          "tool_b": "matchincidents_for_handballapi#56a3b42ba95c",
+          "calls_b": 21,
+          "err_b": 0.0
+        },
+        {
+          "tool_a": "matchodds_for_handballapi#e818ca270507",
+          "calls_a": 13,
+          "err_a": 0.308,
+          "tool_b": "matchdetails_for_handballapi#6bc2e6c50179",
+          "calls_b": 9,
+          "err_b": 0.0
+        },
+        {
+          "tool_a": "teamnextmatches_for_handballapi#9936da542d77",
+          "calls_a": 11,
+          "err_a": 0.0,
+          "tool_b": "teamlastmatches_for_handballapi#37e5fc395317",
+          "calls_b": 8,
+          "err_b": 0.25
+        },
+        {
+          "tool_a": "search_video_list_by_keywords_for_tiktok_download_video#0a1cfb9df25d",
+          "calls_a": 14,
+          "err_a": 0.0,
+          "tool_b": "search_user_for_tiktok_download_video#18aac5028fb2",
+          "calls_b": 10,
+          "err_b": 0.2
+        },
+        {
+          "tool_a": "properties_get_hotel_photos_deprecated_for_hotels#18d44e24fac3",
+          "calls_a": 15,
+          "err_a": 0.467,
+          "tool_b": "properties_get_details_deprecated_for_hotels#27aa3b54d990",
+          "calls_b": 9,
+          "err_b": 0.0
+        }
+      ]
+    }
+  }
+}

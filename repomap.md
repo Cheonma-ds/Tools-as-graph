@@ -1,0 +1,86 @@
+# Repository Map (`TAG`)
+
+**Version:** `1.02`  
+**AGY CLI Session ID:** `bc0631f9-e0d0-4f7a-8cf2-baab3de83891`
+
+## Changelog
+- `1.02` — Added Phase 2 scripts (`scripts/tag_common.py`, `scripts/precompute_embeddings.py`, `scripts/ingest_mcp_graph.py`), `audits/phase2_ingestion_summary.json`, and gitignored `cache/` / `stores/`; updated `Relate v1.6.0` entries (`docs/tag_queries.md`, `scripts/smoke_test_relate.py`, `audits/relate_surface_verification.md`, `.gitignore`).
+- `1.01` — Added `Tasks/task-6/task-6.md` covering the Relate `v1.5.0 -> v1.6.0` upgrade and implementation findings.
+- `1.0` — Initial `repomap.md` indexing all current root docs, task specs, schema/eval specifications, audit reports, scripts, and dataset artifacts.
+
+---
+
+## Directory Structure & Purposes
+
+```text
+TAG/
+├── AGENTS.md                        # Mandatory project rules, reading guide, setup, hackathon criteria, and git/code contracts
+├── .gitignore                       # Ignores 2.2 GB raw JSONLs, Python caches/venvs, cache/, stores/, and Relate lock files
+├── repomap.md                       # Living index of every tracked file's location, purpose, and one-line summary
+├── idea_proposal.md                 # Original product vision and thesis for Tools as Graphs on Relate
+├── plan.md                          # Master validation and 5-phase build plan with audited metrics and Go/Pivot/Stop gates
+├── relate-1.6.0-release-notes.md    # Official Relate v1.6.0 GitHub release notes pinned as the engine contract reference
+├── Tasks/                           # Phase-0/Phase-1 research & audit task specs and completion records
+├── docs/                            # Normative graph schema, Cypher query pack, and evaluation protocol specs
+├── audits/                          # Deterministic empirical audit reports (Markdown) and raw benchmark measurements (JSON)
+├── scripts/                         # Executable Python audit, ingestion, embedding, and Relate benchmark scripts
+├── cache/                           # Precomputed BAAI/bge-small-en-v1.5 .npz embedding caches (gitignored)
+├── stores/                          # Built per-dataset Relate directory stores and .rl bundles (gitignored)
+└── trace_datasets/                  # Locally downloaded HuggingFace tool-call datasets (raw JSONLs gitignored)
+```
+
+---
+
+## File-by-File Index
+
+### Root
+- `AGENTS.md` — Project-wide agent contract covering documentation versioning, required reading, `repomap.md` maintenance, Relate v1.6.0 rules, setup commands, hackathon criteria, code quality, and git workflow.
+- `.gitignore` — Excludes large raw JSONL trace files (`2.2 GB`), `.venv/`, `cache/`, `stores/`, Python bytecode caches, and Relate runtime lock markers from git history.
+- `repomap.md` — Canonical repository map listing where every file lives, why it sits there, and a one-line summary.
+- `idea_proposal.md` — Original proposal defining Tools as Graphs (TAG), its three consumers (agent, tool author, executor), and why RelateDB fits.
+- `plan.md` — Master validation and build plan reconciling proposal assumptions against corpus audits and specifying Phases 1–5 and Go/No-Go criteria.
+- `relate-1.6.0-release-notes.md` — Verbatim GitHub release notes for Relate `v1.6.0` documenting breaking changes, Cypher conformance, and performance/storage updates.
+
+### `Tasks/` — Task Specifications & Audit Logs
+- `Tasks/task-1/task-1.md` — Task 1 record selecting `graphsyn.jsonl` and `looptool_23k_messages.jsonl` after auditing all 10 `to-tool-call-datasets` corpora.
+- `Tasks/task-2/task-2.md` — Task 2 record documenting `V1` exogenous-subtracted `FEEDS` precision audit, confidence formula, and scoped `schema_match`.
+- `Tasks/task-3/task-3.md` — Task 3 record finalizing the dual-level Relate schema, user-turn episode units, and Cypher query/eval specs.
+- `Tasks/task-4/task-4.md` — Task 4 record summarizing Relate `v1.5.0` surface verification (`--http`, `--mcp`, `--read-only=live`, `clone`, ontology).
+- `Tasks/task-5/task-5.md` — Task 5 checklist closing 9 pre-implementation documentation bugs and empirical scale/runtime/coverage assumptions.
+- `Tasks/task-6/task-6.md` — Task 6 record detailing the Relate `v1.5.0` → `v1.6.0` upgrade, live surface/query verification, and engineering findings for Phases 2–5.
+
+### `docs/` — Normative Technical Specs
+- `docs/tag_queries.md` — Finalized `Relate v1.6.0` DDL (`'NONE'` vector index), dual-level + hub graph schema, Ontology `1.2.0` contract, and `Q1`–`Q6` Cypher query pack.
+- `docs/eval_protocol.md` — Episode-level split rules, baseline regimes (`FDR-Flat`, `FDR-Trace`, `Schema-Only TAG`, `Trace-Enriched TAG`, `FDR-Iterative`), and metric formulas.
+
+### `audits/` — Empirical Audits & Benchmark Artifacts
+- `audits/to_tool_call_audit.md` — Summary report across all 10 `to-tool-call-datasets` files (244,949 samples, `0%` `outputSchema`, `~69%` `string` params).
+- `audits/to_tool_call_audit.json` — Raw per-file and cross-file counts generated by `scripts/audit_to_tool_call.py`.
+- `audits/feeds_precision_audit.md` — Precision audit report on 70 stratified `FEEDS` edges (`96%` clean precision) and `V1` confidence calibration.
+- `audits/feeds_sample_for_review.json` — Deterministic 70-edge (`50` clean + `20` dropped) stratified reservoir sample inspected in Task 2.
+- `audits/feeds_refinement_eval.json` — Raw `V0`/`V1`/`V2` filter recall and scoped `schema_match` comparison metrics from Task 2.
+- `audits/eval_hygiene_audit.md` — Audit report on catalog duplicates, user-turn topic-shift boundaries, and real `error_rate` variance across competing tools.
+- `audits/eval_hygiene_audit.json` — Raw duplicate counts, BM25 miss diagnostics, and `error_rate` variance metrics from `scripts/audit_eval_hygiene.py`.
+- `audits/relate_surface_verification.md` — Task 4 verification report (`v1.6.0`-updated) for Relate CLI flags, HTTP Query API v2, MCP transports, ontology, and 500-tool latencies.
+- `audits/relate_surface_verification.json` — Raw 500-tool smoke-test timings and surface probe results from `scripts/smoke_test_relate.py`.
+- `audits/pre_build_audit.md` — Consolidated Task 5 audit resolving 4 spec bugs and 5 empirical scale, embedding, `required`-param, coverage, and Phase 5 questions.
+- `audits/pre_build_data_audit.json` — Raw dataset audit output backing Task 5 Items 2, 3, 7, and 8 (`scripts/audit_pre_build_data.py`).
+- `audits/relate_scale_benchmark.json` — Full `14.7k`/`21.5k` Relate `v1.5.0` latency, RSS, and `.rl` bundle measurements from `scripts/bench_relate_scale.py`.
+- `audits/phase2_ingestion_summary.json` — Verified Phase 2 Relate `v1.6.0` node/relationship counts, `.rl` bundle sizes, server RSS, and `Q1`–`Q6` smoke checks for `graphsyn` and `looptool_23k`.
+
+### `scripts/` — Audit, Ingestion & Benchmark Python Scripts
+- `scripts/tag_common.py` — Shared corpus parser, strict `row_idx % 5` train/eval splitter, `V1` trace miner, Ontology `1.2.0` spec, and persistent Relate HTTP v2 client.
+- `scripts/precompute_embeddings.py` — Precomputes `384`-dim `FLOAT32` `BAAI/bge-small-en-v1.5` tool and eval-query `.npz` caches using the existing GPU parent `.venv`.
+- `scripts/ingest_mcp_graph.py` — Loads TAG graphs into Relate `v1.6.0` directory stores (`UNIQUE` constraints, `'NONE'` vector + fulltext indexes, Ontology `1.2.0`), clones `.rl` bundles, and verifies counts/`Q1`–`Q6`.
+- `scripts/audit_to_tool_call.py` — Streams all 10 `to-tool-call-datasets` JSONLs to measure schema, reuse, sequence, and prompt-subtracted `FEEDS` statistics.
+- `scripts/audit_feeds_precision.py` — Extracts key-preserving train `FEEDS` matches, computes value DFs, and builds the 70-edge stratified review sample.
+- `scripts/eval_feeds_refinements.py` — Benchmarks `V0`/`V1`/`V2` exogenous filters, IDF+key-similarity confidence scoring, and scoped `schema_match` recovery.
+- `scripts/audit_eval_hygiene.py` — Measures catalog equivalence duplicates, BM25 miss failure modes, and binomial `error_rate` variance on primary subsets.
+- `scripts/audit_pre_build_data.py` — Computes zero-trace schema signals, reconciled user-turn episode counts, `required` param coverage, and train-to-eval graph ceilings.
+- `scripts/smoke_test_relate.py` — Runs a 500-tool end-to-end `Relate v1.6.0` ingestion, `clone`, Ontology `1.2.0`, HTTP v2 latency, MCP stdio/HTTP, and `--read-only=live` check.
+- `scripts/bench_relate_scale.py` — Benchmarks `14,730` and `21,468` tool graphs comparing `LIST<FLOAT>` vs. `vector(..., 384, FLOAT32)` on Relate.
+- `scripts/profile_relate_queries.py` — Profiles `EXPLAIN` plans and latencies for `UNWIND` vs. `IN` seeks and `tool_ft` index variants at `14.7k` scale.
+
+### `trace_datasets/` — Local Benchmark Corpora
+- `trace_datasets/to-tool-call-datasets/README.md` — Upstream dataset card documenting the 10 Qwen3-format tool-call subsets from HuggingFace.
+- `trace_datasets/to-tool-call-datasets/*.jsonl` — Ten local JSONL files (`2.2 GB` total, gitignored), with `graphsyn.jsonl` and `looptool_23k_messages.jsonl` selected as primary TAG benchmarks.

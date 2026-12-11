@@ -1,0 +1,23 @@
+# Raw downloaded tool-call corpora (2.2 GB; reproducible via HuggingFace download)
+trace_datasets/**/*.jsonl
+
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Relate runtime lock / auth / temporary files (keep persistent judge-ready stores explicit)
+*.auth-token
+.relate.lock
+.relate.writer
+*.tmp
+.DS_Store
+
+# Generated embedding caches and intermediate per-dataset Relate stores
+cache/
+stores/

@@ -1,0 +1,120 @@
+{
+  "graphsyn": {
+    "dataset": "graphsyn",
+    "db_dir": "stores/graphsyn_db",
+    "rl_file": "stores/graphsyn.rl",
+    "rl_size_mb": 45.07,
+    "ingest_rss_mb": 353.1,
+    "serve_rl_rss_mb": 411.0,
+    "index_build_sec": 0.59,
+    "clone_sec": 2.52,
+    "total_sec": 57.84,
+    "corpus_stats": {
+      "n_tools": 14730,
+      "n_params": 29512,
+      "n_param_keys": 7225,
+      "n_eligible_param_keys": 7138,
+      "n_domains": 1185,
+      "n_output_keys": 103603,
+      "n_accepts": 29512,
+      "n_has_key": 29512,
+      "n_mentions_pk": 53520,
+      "n_emits": 103603,
+      "n_in_domain": 1830,
+      "n_feeds_param": 3091,
+      "n_feeds": 2932,
+      "n_feeds_value_flow": 1475,
+      "n_feeds_schema_match": 1457,
+      "n_followed_by": 6434,
+      "n_co_occurs": 13373,
+      "n_eval_multi_episodes": 4971
+    },
+    "verified_node_counts": {
+      "Domain": 1185,
+      "ParamKey": 7225,
+      "Tool": 14730,
+      "Param": 29512,
+      "OutputKey": 103603
+    },
+    "verified_rel_counts": {
+      "ACCEPTS": 29512,
+      "MENTIONS_PARAM_KEY": 53520,
+      "EMITS": 103603,
+      "IN_DOMAIN": 1830,
+      "FEEDS": 2932,
+      "FOLLOWED_BY": 6434,
+      "CO_OCCURS": 13373,
+      "HAS_KEY": 29512,
+      "FEEDS_PARAM": 3091
+    },
+    "smoke_hits": {
+      "q1_vec": 5,
+      "q1_hybrid": 5,
+      "q2": 3,
+      "q2_shortest": 1,
+      "q3": 3,
+      "q4": 1,
+      "q5": 5,
+      "q6": 10
+    }
+  },
+  "looptool_23k": {
+    "dataset": "looptool_23k",
+    "db_dir": "stores/looptool_23k_db",
+    "rl_file": "stores/looptool_23k.rl",
+    "rl_size_mb": 63.86,
+    "ingest_rss_mb": 509.4,
+    "serve_rl_rss_mb": 545.9,
+    "index_build_sec": 0.77,
+    "clone_sec": 3.31,
+    "total_sec": 70.64,
+    "corpus_stats": {
+      "n_tools": 21468,
+      "n_params": 42083,
+      "n_param_keys": 6558,
+      "n_eligible_param_keys": 6422,
+      "n_domains": 6443,
+      "n_output_keys": 126467,
+      "n_accepts": 42083,
+      "n_has_key": 42083,
+      "n_mentions_pk": 71946,
+      "n_emits": 126467,
+      "n_in_domain": 25649,
+      "n_feeds_param": 23037,
+      "n_feeds": 22908,
+      "n_feeds_value_flow": 800,
+      "n_feeds_schema_match": 22108,
+      "n_followed_by": 1319,
+      "n_co_occurs": 10602,
+      "n_eval_multi_episodes": 4247
+    },
+    "verified_node_counts": {
+      "Domain": 6443,
+      "Tool": 21468,
+      "Param": 42083,
+      "OutputKey": 126467,
+      "ParamKey": 6558
+    },
+    "verified_rel_counts": {
+      "ACCEPTS": 42083,
+      "MENTIONS_PARAM_KEY": 71946,
+      "IN_DOMAIN": 25649,
+      "CO_OCCURS": 10602,
+      "EMITS": 126467,
+      "FEEDS": 22908,
+      "FOLLOWED_BY": 1319,
+      "HAS_KEY": 42083,
+      "FEEDS_PARAM": 23037
+    },
+    "smoke_hits": {
+      "q1_vec": 5,
+      "q1_hybrid": 5,
+      "q2": 0,
+      "q2_shortest": 1,
+      "q3": 3,
+      "q4": 1,
+      "q5": 3,
+      "q6": 10
+    }
+  }
+}

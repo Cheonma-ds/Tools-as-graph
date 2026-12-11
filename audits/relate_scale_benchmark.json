@@ -1,0 +1,191 @@
+[
+  {
+    "label": "graphsyn_14730_list",
+    "n_tools": 14730,
+    "n_feeds": 2000,
+    "n_follow": 8000,
+    "use_vector_type": false,
+    "ingest_total_ms": 12177.29,
+    "index_build_ms": 453.06,
+    "clone_ms": 2332.55,
+    "rl_size_mb": 34.77,
+    "ingest_rss_mb": 442.4,
+    "serve_rl_rss_mb": 587.8,
+    "http_latency_ms": {
+      "Q1_vec_only_k20": {
+        "p50": 24.92,
+        "p95": 27.24,
+        "mean": 25.09,
+        "max": 30.11,
+        "engine_p50": 23.36,
+        "engine_p95": 25.37
+      },
+      "Q1_flat_hybrid_k20": {
+        "p50": 116.23,
+        "p95": 125.72,
+        "mean": 117.25,
+        "max": 133.83,
+        "engine_p50": 113.53,
+        "engine_p95": 122.33
+      },
+      "Q1_trace_hybrid_k20": {
+        "p50": 119.15,
+        "p95": 127.18,
+        "mean": 119.89,
+        "max": 133.28,
+        "engine_p50": 115.85,
+        "engine_p95": 123.54
+      },
+      "Q2_bridge_expand": {
+        "p50": 144.35,
+        "p95": 151.21,
+        "mean": 144.99,
+        "max": 169.61,
+        "engine_p50": 142.79,
+        "engine_p95": 149.53
+      },
+      "Q3_param_gap": {
+        "p50": 15.71,
+        "p95": 17.2,
+        "mean": 15.88,
+        "max": 20.62,
+        "engine_p50": 14.14,
+        "engine_p95": 15.34
+      },
+      "Q4_batch_plan": {
+        "p50": 1.95,
+        "p95": 2.63,
+        "mean": 2.05,
+        "max": 2.74,
+        "engine_p50": 0.56,
+        "engine_p95": 1.21
+      }
+    }
+  },
+  {
+    "label": "graphsyn_14730_vec32",
+    "n_tools": 14730,
+    "n_feeds": 2000,
+    "n_follow": 8000,
+    "use_vector_type": true,
+    "ingest_total_ms": 10678.68,
+    "index_build_ms": 195.93,
+    "clone_ms": 2804.25,
+    "rl_size_mb": 85.39,
+    "ingest_rss_mb": 227.4,
+    "serve_rl_rss_mb": 388.2,
+    "http_latency_ms": {
+      "Q1_vec_only_k20": {
+        "p50": 7.53,
+        "p95": 8.07,
+        "mean": 7.57,
+        "max": 8.53,
+        "engine_p50": 6.25,
+        "engine_p95": 6.86
+      },
+      "Q1_flat_hybrid_k20": {
+        "p50": 98.81,
+        "p95": 104.49,
+        "mean": 99.35,
+        "max": 112.08,
+        "engine_p50": 96.6,
+        "engine_p95": 102.34
+      },
+      "Q1_trace_hybrid_k20": {
+        "p50": 101.94,
+        "p95": 106.26,
+        "mean": 101.96,
+        "max": 115.07,
+        "engine_p50": 99.36,
+        "engine_p95": 103.42
+      },
+      "Q2_bridge_expand": {
+        "p50": 143.83,
+        "p95": 150.17,
+        "mean": 144.37,
+        "max": 155.79,
+        "engine_p50": 141.66,
+        "engine_p95": 147.52
+      },
+      "Q3_param_gap": {
+        "p50": 15.86,
+        "p95": 16.94,
+        "mean": 15.95,
+        "max": 17.93,
+        "engine_p50": 14.42,
+        "engine_p95": 15.38
+      },
+      "Q4_batch_plan": {
+        "p50": 1.92,
+        "p95": 2.69,
+        "mean": 2.04,
+        "max": 2.95,
+        "engine_p50": 0.56,
+        "engine_p95": 1.01
+      }
+    }
+  },
+  {
+    "label": "looptool_21468_vec32",
+    "n_tools": 21468,
+    "n_feeds": 1000,
+    "n_follow": 8000,
+    "use_vector_type": true,
+    "ingest_total_ms": 14984.76,
+    "index_build_ms": 275.09,
+    "clone_ms": 3372.79,
+    "rl_size_mb": 124.34,
+    "ingest_rss_mb": 298.1,
+    "serve_rl_rss_mb": 562.2,
+    "http_latency_ms": {
+      "Q1_vec_only_k20": {
+        "p50": 10.17,
+        "p95": 10.76,
+        "mean": 10.21,
+        "max": 11.51,
+        "engine_p50": 8.9,
+        "engine_p95": 9.45
+      },
+      "Q1_flat_hybrid_k20": {
+        "p50": 142.58,
+        "p95": 152.22,
+        "mean": 142.81,
+        "max": 160.75,
+        "engine_p50": 140.9,
+        "engine_p95": 150.74
+      },
+      "Q1_trace_hybrid_k20": {
+        "p50": 148.59,
+        "p95": 158.46,
+        "mean": 148.85,
+        "max": 164.41,
+        "engine_p50": 144.99,
+        "engine_p95": 154.55
+      },
+      "Q2_bridge_expand": {
+        "p50": 161.06,
+        "p95": 168.24,
+        "mean": 161.26,
+        "max": 171.53,
+        "engine_p50": 157.72,
+        "engine_p95": 164.45
+      },
+      "Q3_param_gap": {
+        "p50": 21.88,
+        "p95": 23.84,
+        "mean": 22.1,
+        "max": 27.12,
+        "engine_p50": 20.5,
+        "engine_p95": 22.19
+      },
+      "Q4_batch_plan": {
+        "p50": 1.83,
+        "p95": 2.63,
+        "mean": 1.98,
+        "max": 3.33,
+        "engine_p50": 0.52,
+        "engine_p95": 1.24
+      }
+    }
+  }
+]
