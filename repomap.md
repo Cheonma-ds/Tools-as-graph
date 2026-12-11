@@ -1,9 +1,10 @@
 # Repository Map (`TAG`)
 
-**Version:** `1.02`  
-**AGY CLI Session ID:** `bc0631f9-e0d0-4f7a-8cf2-baab3de83891`
+**Version:** `1.03`  
+**AGY CLI Session ID:** `68d94d19-1635-4459-ba9b-13c0f22e2f74`
 
 ## Changelog
+- `1.03` — Flattened `Tasks/task-1..6/task-1..6.md` to `Tasks/task-1..6.md` (removing subfolders) and added `Tasks/task-7.md` for Phase 3 implementation and verification.
 - `1.02` — Added Phase 2 scripts (`scripts/tag_common.py`, `scripts/precompute_embeddings.py`, `scripts/ingest_mcp_graph.py`), `audits/phase2_ingestion_summary.json`, and gitignored `cache/` / `stores/`; updated `Relate v1.6.0` entries (`docs/tag_queries.md`, `scripts/smoke_test_relate.py`, `audits/relate_surface_verification.md`, `.gitignore`).
 - `1.01` — Added `Tasks/task-6/task-6.md` covering the Relate `v1.5.0 -> v1.6.0` upgrade and implementation findings.
 - `1.0` — Initial `repomap.md` indexing all current root docs, task specs, schema/eval specifications, audit reports, scripts, and dataset artifacts.
@@ -42,12 +43,13 @@ TAG/
 - `relate-1.6.0-release-notes.md` — Verbatim GitHub release notes for Relate `v1.6.0` documenting breaking changes, Cypher conformance, and performance/storage updates.
 
 ### `Tasks/` — Task Specifications & Audit Logs
-- `Tasks/task-1/task-1.md` — Task 1 record selecting `graphsyn.jsonl` and `looptool_23k_messages.jsonl` after auditing all 10 `to-tool-call-datasets` corpora.
-- `Tasks/task-2/task-2.md` — Task 2 record documenting `V1` exogenous-subtracted `FEEDS` precision audit, confidence formula, and scoped `schema_match`.
-- `Tasks/task-3/task-3.md` — Task 3 record finalizing the dual-level Relate schema, user-turn episode units, and Cypher query/eval specs.
-- `Tasks/task-4/task-4.md` — Task 4 record summarizing Relate `v1.5.0` surface verification (`--http`, `--mcp`, `--read-only=live`, `clone`, ontology).
-- `Tasks/task-5/task-5.md` — Task 5 checklist closing 9 pre-implementation documentation bugs and empirical scale/runtime/coverage assumptions.
-- `Tasks/task-6/task-6.md` — Task 6 record detailing the Relate `v1.5.0` → `v1.6.0` upgrade, live surface/query verification, and engineering findings for Phases 2–5.
+- `Tasks/task-1.md` — Task 1 record selecting `graphsyn.jsonl` and `looptool_23k_messages.jsonl` after auditing all 10 `to-tool-call-datasets` corpora.
+- `Tasks/task-2.md` — Task 2 record documenting `V1` exogenous-subtracted `FEEDS` precision audit, confidence formula, and scoped `schema_match`.
+- `Tasks/task-3.md` — Task 3 record finalizing the dual-level Relate schema, user-turn episode units, and Cypher query/eval specs.
+- `Tasks/task-4.md` — Task 4 record summarizing Relate `v1.5.0` surface verification (`--http`, `--mcp`, `--read-only=live`, `clone`, ontology).
+- `Tasks/task-5.md` — Task 5 checklist closing 9 pre-implementation documentation bugs and empirical scale/runtime/coverage assumptions.
+- `Tasks/task-6.md` — Task 6 record detailing the Relate `v1.5.0` → `v1.6.0` upgrade, live surface/query verification, and engineering findings for Phases 2–5.
+- `Tasks/task-7.md` — Task 7 specification and verification checklist for implementing Phase 3 (`scripts/eval_tag.py`).
 
 ### `docs/` — Normative Technical Specs
 - `docs/tag_queries.md` — Finalized `Relate v1.6.0` DDL (`'NONE'` vector index), dual-level + hub graph schema, Ontology `1.2.0` contract, and `Q1`–`Q6` Cypher query pack.

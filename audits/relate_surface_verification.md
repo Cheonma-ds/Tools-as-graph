@@ -1,9 +1,10 @@
 # Task 4 Audit: Relate v1.6.0 Surface, Cypher, MCP & Latency Verification
 
-**Version:** `1.01`  
-**AGY CLI Session ID:** `bc0631f9-e0d0-4f7a-8cf2-baab3de83891`
+**Version:** `1.02`  
+**AGY CLI Session ID:** `68d94d19-1635-4459-ba9b-13c0f22e2f74`
 
 ## Changelog
+- `1.02` — Updated relative link to flattened `Tasks/task-6.md`.
 - `1.01` — Re-ran [smoke_test_relate.py](../scripts/smoke_test_relate.py) against `Relate v1.6.0` (`FLOAT32` vectors, `'NONE'` vector index, Ontology `1.2.0` with relationship `"type"`): updated [relate_surface_verification.json](./relate_surface_verification.json) (`294.1 ms` ingest, `59.16 ms` clone / `1,184.0 KB`, `1.37–6.68 ms` P50/P95).
 - `1.0` — Verified `Relate v1.5.0` CLI flags, Ontology Spec `1.1.0`, directory/bundle cloning, HTTP Query API v2 warm P50/P95 latencies over 500 tools (384-dim embeddings), `--mcp stdio` / streamable HTTP transports, and `--read-only=live` behavior via [smoke_test_relate.py](../scripts/smoke_test_relate.py).
 
@@ -11,7 +12,7 @@
 
 ## 1. Executive Summary
 
-All four Task 4 surface tensions in [plan.md](../plan.md) are resolved against the installed `Relate v1.6.0` binary (raw measurements saved in [relate_surface_verification.json](./relate_surface_verification.json); `v1.5.0` -> `v1.6.0` full-scale audit in [task-6.md](../Tasks/task-6/task-6.md)):
+All four Task 4 surface tensions in [plan.md](../plan.md) are resolved against the installed `Relate v1.6.0` binary (raw measurements saved in [relate_surface_verification.json](./relate_surface_verification.json); `v1.5.0` -> `v1.6.0` full-scale audit in [task-6.md](../Tasks/task-6.md)):
 
 1. **MCP transport (`--mcp PORT|stdio`):** Both `relate serve --mcp stdio` (newline-delimited JSON-RPC, no auth) and `relate serve --mcp <PORT>` (streamable HTTP at `POST /mcp`) work in `v1.6.0`. Note: `relate serve --mcp` exposes Relate's generic Cypher/schema MCP tools (`write_cypher`, `read_cypher`, `get_schema`), so a high-level `select_tools` / `plan_tools` MCP endpoint wraps `relate serve --http` in Phase 5.
 2. **Verified Cypher syntax (no unverified Neo4j/non-existent clauses):** `CREATE VECTOR INDEX` (with explicit `` `vector.quantization.type`: 'NONE' ``), `CREATE FULLTEXT INDEX`, `CALL db.index.vector.queryNodes`, `CALL db.index.fulltext.queryNodes`, `CALL { ... UNION ALL ... }`, `SHORTEST 1`, `EXISTS { ... }`, `COUNT { ... }`, `vector.similarity.cosine`, and `CALL db.stats.retrieve('GRAPH COUNTS')` all execute cleanly on `v1.6.0`.

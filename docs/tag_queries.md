@@ -1,10 +1,11 @@
 # TAG Relate Data Model & Cypher Query Pack
 
-**Version:** `1.02`  
-**AGY CLI Session ID:** `bc0631f9-e0d0-4f7a-8cf2-baab3de83891`
+**Version:** `1.03`  
+**AGY CLI Session ID:** `68d94d19-1635-4459-ba9b-13c0f22e2f74`
 
 ## Changelog
-- `1.02` — Aligned schema DDL, ontology contract, and `Q1`–`Q5` notes to **`Relate v1.6.0`** per [task-6.md](../Tasks/task-6/task-6.md) and user lock-in: added explicit `` `vector.quantization.type`: 'NONE' `` on `tool_vec` (avoiding `v1.6.0`'s `BINARY` default), updated Ontology Spec to `1.2.0` (requiring `"type": "<REL_TYPE>"` on relationships and `ontology.supported_version` capability key), added confidence/probability predicate pushdown inside `Q2` `SHORTEST 1`, and noted `v1.6.0` read-only `CALL` classification (`r`) and cached fulltext posting lists.
+- `1.03` — Updated relative links to flattened `Tasks/task-6.md`.
+- `1.02` — Aligned schema DDL, ontology contract, and `Q1`–`Q5` notes to **`Relate v1.6.0`** per [task-6.md](../Tasks/task-6.md) and user lock-in: added explicit `` `vector.quantization.type`: 'NONE' `` on `tool_vec` (avoiding `v1.6.0`'s `BINARY` default), updated Ontology Spec to `1.2.0` (requiring `"type": "<REL_TYPE>"` on relationships and `ontology.supported_version` capability key), added confidence/probability predicate pushdown inside `Q2` `SHORTEST 1`, and noted `v1.6.0` read-only `CALL` classification (`r`) and cached fulltext posting lists.
 - `1.01` — Resolved pre-build audit issues ([pre_build_audit.md](../audits/pre_build_audit.md)): pinned `BAAI/bge-small-en-v1.5` (`384`-dim) and native `vector(..., 384, FLOAT32)` storage (`3.4x` faster scan); unified flat search text on `t.search_text` + `t.trace_text` (`2.1x` faster fulltext + param parity); split `Q1` into zero-trace `Q1a` (`FDR-Flat` / `Schema-Only TAG`), null-safe reliability-aware `Q1b` (`Trace-Enriched TAG`), and `Q1c` (`FDR-Trace`) with `{limit: $k_ft}` and query sanitization; rewrote `Q2`–`Q4` using `UNWIND` index seeks and explicit bidirectional 1–2 hop + within-episode `CO_OCCURS` expansion (`1.68–1.87 ms` P50 at 21.5k tools); redesigned `Q5` around `(:ParamKey)` + `(:Tool)-[:MENTIONS_PARAM_KEY]->(:ParamKey)` + `(:Domain)` via `CALL (seed) { UNION ALL }` (`4.64 ms` P50 at 21.5k tools) without zero-trace `OutputKey` dependency; calibrated `Q4` `$alt_sim_min` (`0.85`) for BGE-v1.5; expanded `Q6` with uncalled/dead-end and hot-chain queries.
 - `1.0` — Finalized the dual-level Relate v1.5.0 schema (`OutputKey -[:FEEDS_PARAM]-> Param` + materialized `Tool -[:FEEDS]-> Tool` + `Domain` nodes), DDL/indexes/ontology setup, and concrete Cypher queries for Hybrid Seed Search, Scenarios A/B/C, Schema-Only Cold Start, and Graph Health Analytics.
 
@@ -12,7 +13,7 @@
 
 ## 1. Schema Design (`OutputKey`/`Param` + `ParamKey` + Tool Projections)
 
-TAG uses a **dual-level + schema-hub graph** verified on `Relate v1.6.0` (schema/syntax validated in [task-6.md](../Tasks/task-6/task-6.md); `14,730` `graphsyn` and `21,468` `looptool_23k` scale profiled across `v1.5.0`/`v1.6.0`):
+TAG uses a **dual-level + schema-hub graph** verified on `Relate v1.6.0` (schema/syntax validated in [task-6.md](../Tasks/task-6.md); `14,730` `graphsyn` and `21,468` `looptool_23k` scale profiled across `v1.5.0`/`v1.6.0`):
 
 1. **Tool flat & trace text + `FLOAT32` vector storage:**
    - Each `(:Tool)` stores `embedding: vector($vec, 384, FLOAT32)` from `BAAI/bge-small-en-v1.5` over `search_text` (`name + description + category + param names/descriptions`). Explicitly constructing `vector(..., 384, FLOAT32)` prevents `v1.6.0`'s untyped `FLOAT16` default and preserves `3.4x` faster scan + `~200 MB` lower server RSS vs. `LIST<FLOAT>` (`v1.6.0` `.rl` bundles shrink further to `33.62 MB` at `14.7k` and `48.9 MB` at `21.5k`).
