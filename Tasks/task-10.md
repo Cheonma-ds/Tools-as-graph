@@ -1,10 +1,11 @@
 # Task 10: Multi-Session Full Project, Logic, Relate Capability & Web UI Audit Plan
 
-**Version:** `1.02`  
+**Version:** `1.03`  
 **AGY CLI Session ID:** `d8370603-1628-4e4c-abf7-9555bb9aac05`  
 **Status:** `IN_PROGRESS`
 
 ## Changelog
+- `1.03` — Completed Sub-Task `10.2` ([audits/task10_02_results_and_eval_audit.md](../audits/task10_02_results_and_eval_audit.md)), verifying all `N=300`/`N=500` metrics, cross-doc consistency, `8` curated scenario texts, sub-cohort 95% CIs, and Phase-4 runtime/recommendation.
 - `1.02` — Completed Sub-Task `10.1` ([audits/task10_01_system_explainer.md](../audits/task10_01_system_explainer.md)), covering the plain-English timeline (`Tasks 1–9`), dataset/`V1` trace-mining explainer, Relate schema diagram, `Q1–Q6` overview, dependency map, and glossary.
 - `1.01` — Added **Sub-Task 10.3 (Graph Retrieval Logic & Algorithmic Soundness Audit)** positioned directly after `10.1` (system explainer) and `10.2` (empirical results) with a strict evidence-proof bar against nitpicking; renumbered `10.3`–`10.6` to `10.4`–`10.7`, narrowed `10.4` to runtime/MCP/Code-Mode/code health so context stays even leaner, and added tiered git-branch execution guidance to `10.7`.
 - `1.0` — Created multi-session master audit plan dividing project understanding, empirical results verification, live runtime/code audit, Relate `v1.6.0` capability gap analysis, Web UI UX teardown/blueprint, and final roadmap synthesis into 6 thin, context-safe slices (`10.1`–`10.6`).
@@ -40,7 +41,7 @@ To prevent context overload and premature rewrites, every session executing a su
 | Slice | Focus | Target Output | Read Budget (Approx.) | Status |
 |---|---|---|---|---|
 | **10.1** | Plain-English Architecture, Data & History ("What Was Built?") | [audits/task10_01_system_explainer.md](../audits/task10_01_system_explainer.md) | `~1,800` lines | `[x]` Done |
-| **10.2** | Results, Metrics, Curated Scenarios & Phase-4 Gap ("What Proof Do We Have?") | [audits/task10_02_results_and_eval_audit.md](../audits/task10_02_results_and_eval_audit.md) | `~1,100` lines | `[ ]` Pending |
+| **10.2** | Results, Metrics, Curated Scenarios & Phase-4 Gap ("What Proof Do We Have?") | [audits/task10_02_results_and_eval_audit.md](../audits/task10_02_results_and_eval_audit.md) | `~1,100` lines | `[x]` Done |
 | **10.3** | Graph Retrieval Logic & Algorithmic Soundness Audit ("How Does Graph Retrieval Work, and Are Any Flaws Proven to Hurt Results?") | [audits/task10_03_graph_logic_audit.md](../audits/task10_03_graph_logic_audit.md) | `~1,500` lines | `[ ]` Pending |
 | **10.4** | Live Runtime, MCP Server & Code-Mode Engineering Audit ("What Works vs. Fragile/Unwired?") | [audits/task10_04_runtime_and_code_audit.md](../audits/task10_04_runtime_and_code_audit.md) | `~1,500` lines | `[ ]` Pending |
 | **10.5** | Relate `v1.6.0` Capabilities Audit ("Used & Hidden in README" vs. "Unused & Worth Exploring") | [audits/task10_05_relate_capabilities_audit.md](../audits/task10_05_relate_capabilities_audit.md) | `~1,000` lines | `[ ]` Pending |
@@ -94,11 +95,11 @@ To prevent context overload and premature rewrites, every session executing a su
 - **Do NOT read:** `scripts/tag_demo_app.py`, `scripts/tag_planner.py`, raw `demo/curated_scenarios.json`, `relate-1.6.0-release-notes.md`.
 
 **Audit Checklist:**
-- [ ] **10.2.1 Plain-English Metric Translation:** Explain every reported metric (`All Full@10`, `L>=2 Full@10`, `L>=2 Bridge@10`, `ProdCov Req@10`, `Mean Err@10`, `Alt Win@10`, `Parallel F1`, `FDR-Iterative` rounds/tokens, warm P50/P95 latency) in plain words—what a score of `0.4133` vs `0.3033` actually means for an agent in practice.
-- [ ] **10.2.2 Honest Strengths vs. Weaknesses Inventory:** Separate clear wins (e.g., `L>=2` bridge/full-chain recall, required-param producer coverage, error reduction, Regime 2 round-trip savings) from honest limitations or caveats (e.g., `looptool_23k` `27.36 ms` P95 vs `<20 ms` gate on `'NONE'`, `Schema-Only TAG` modest `+0.7`–`+5.0 pp` gains, `59%`/`49%` episodes still missed at `@10`, `looptool_23k`'s `22,108` `schema_match` vs `800` `value_flow` edges).
-- [ ] **10.2.3 Cross-Document Consistency Check:** Verify numbers in `README.md`, `plan.md`, `Tasks/task-8.md`, `audits/task8_smoke_eval.md`, and `audits/task8_smoke_eval.json` match with zero contradictions or stale figures.
-- [ ] **10.2.4 Curated Scenarios Human-Readability Audit:** Inspect all 8 entries in `demo/curated_scenarios.json` (text only). Are the prompts natural and self-explanatory to a judge? Do they clearly showcase Multi-Hop Bridge, Dataflow Gap (`Q3`), Parallel DAG (`Q4`), and Reliability Swap, or are some prompts synthetic/obscure?
-- [ ] **10.2.5 Phase-4 Full-Sweep Decision Analysis:** Check how `--limit 300` sampled episodes (strided vs first-N), compute approximate confidence intervals on `N=300` (and smaller sub-cohorts like `L>=2` `looptool_23k` or `D_t` `ProdCov`), estimate wall-clock runtime of the full `4,971 / 4,247` sweep, and give a clear recommendation: *Keep `N=300`*, *Run full Phase 4*, or *Run targeted `L>=2` + `D_t` slice*.
+- [x] **10.2.1 Plain-English Metric Translation:** Explain every reported metric (`All Full@10`, `L>=2 Full@10`, `L>=2 Bridge@10`, `ProdCov Req@10`, `Mean Err@10`, `Alt Win@10`, `Parallel F1`, `FDR-Iterative` rounds/tokens, warm P50/P95 latency) in plain words—what a score of `0.4133` vs `0.3033` actually means for an agent in practice.
+- [x] **10.2.2 Honest Strengths vs. Weaknesses Inventory:** Separate clear wins (e.g., `L>=2` bridge/full-chain recall, required-param producer coverage, error reduction, Regime 2 round-trip savings) from honest limitations or caveats (e.g., `looptool_23k` `27.36 ms` P95 vs `<20 ms` gate on `'NONE'`, `Schema-Only TAG` modest `+0.7`–`+5.0 pp` gains, `59%`/`49%` episodes still missed at `@10`, `looptool_23k`'s `22,108` `schema_match` vs `800` `value_flow` edges).
+- [x] **10.2.3 Cross-Document Consistency Check:** Verify numbers in `README.md`, `plan.md`, `Tasks/task-8.md`, `audits/task8_smoke_eval.md`, and `audits/task8_smoke_eval.json` match with zero contradictions or stale figures.
+- [x] **10.2.4 Curated Scenarios Human-Readability Audit:** Inspect all 8 entries in `demo/curated_scenarios.json` (text only). Are the prompts natural and self-explanatory to a judge? Do they clearly showcase Multi-Hop Bridge, Dataflow Gap (`Q3`), Parallel DAG (`Q4`), and Reliability Swap, or are some prompts synthetic/obscure?
+- [x] **10.2.5 Phase-4 Full-Sweep Decision Analysis:** Check how `--limit 300` sampled episodes (strided vs first-N), compute approximate confidence intervals on `N=300` (and smaller sub-cohorts like `L>=2` `looptool_23k` or `D_t` `ProdCov`), estimate wall-clock runtime of the full `4,971 / 4,247` sweep, and give a clear recommendation: *Keep `N=300`*, *Run full Phase 4*, or *Run targeted `L>=2` + `D_t` slice*.
 
 **Deliverable & Exit Gate:**
 - Create `audits/task10_02_results_and_eval_audit.md` (`Version: 1.0`, single session ID, changelog).
