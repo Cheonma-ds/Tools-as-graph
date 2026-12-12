@@ -1,10 +1,11 @@
 # Task 10: Multi-Session Full Project, Logic, Relate Capability & Web UI Audit Plan
 
-**Version:** `1.01`  
-**AGY CLI Session ID:** `55e95481-897d-48b9-9906-5cbee1401a48`  
-**Status:** `PLANNED`
+**Version:** `1.02`  
+**AGY CLI Session ID:** `d8370603-1628-4e4c-abf7-9555bb9aac05`  
+**Status:** `IN_PROGRESS`
 
 ## Changelog
+- `1.02` — Completed Sub-Task `10.1` ([audits/task10_01_system_explainer.md](../audits/task10_01_system_explainer.md)), covering the plain-English timeline (`Tasks 1–9`), dataset/`V1` trace-mining explainer, Relate schema diagram, `Q1–Q6` overview, dependency map, and glossary.
 - `1.01` — Added **Sub-Task 10.3 (Graph Retrieval Logic & Algorithmic Soundness Audit)** positioned directly after `10.1` (system explainer) and `10.2` (empirical results) with a strict evidence-proof bar against nitpicking; renumbered `10.3`–`10.6` to `10.4`–`10.7`, narrowed `10.4` to runtime/MCP/Code-Mode/code health so context stays even leaner, and added tiered git-branch execution guidance to `10.7`.
 - `1.0` — Created multi-session master audit plan dividing project understanding, empirical results verification, live runtime/code audit, Relate `v1.6.0` capability gap analysis, Web UI UX teardown/blueprint, and final roadmap synthesis into 6 thin, context-safe slices (`10.1`–`10.6`).
 
@@ -38,7 +39,7 @@ To prevent context overload and premature rewrites, every session executing a su
 
 | Slice | Focus | Target Output | Read Budget (Approx.) | Status |
 |---|---|---|---|---|
-| **10.1** | Plain-English Architecture, Data & History ("What Was Built?") | [audits/task10_01_system_explainer.md](../audits/task10_01_system_explainer.md) | `~1,800` lines | `[ ]` Pending |
+| **10.1** | Plain-English Architecture, Data & History ("What Was Built?") | [audits/task10_01_system_explainer.md](../audits/task10_01_system_explainer.md) | `~1,800` lines | `[x]` Done |
 | **10.2** | Results, Metrics, Curated Scenarios & Phase-4 Gap ("What Proof Do We Have?") | [audits/task10_02_results_and_eval_audit.md](../audits/task10_02_results_and_eval_audit.md) | `~1,100` lines | `[ ]` Pending |
 | **10.3** | Graph Retrieval Logic & Algorithmic Soundness Audit ("How Does Graph Retrieval Work, and Are Any Flaws Proven to Hurt Results?") | [audits/task10_03_graph_logic_audit.md](../audits/task10_03_graph_logic_audit.md) | `~1,500` lines | `[ ]` Pending |
 | **10.4** | Live Runtime, MCP Server & Code-Mode Engineering Audit ("What Works vs. Fragile/Unwired?") | [audits/task10_04_runtime_and_code_audit.md](../audits/task10_04_runtime_and_code_audit.md) | `~1,500` lines | `[ ]` Pending |
@@ -65,11 +66,11 @@ To prevent context overload and premature rewrites, every session executing a su
 - **Do NOT read:** `scripts/tag_demo_app.py`, `scripts/tag_planner.py`, `scripts/eval_tag.py`, `audits/*.json`, `demo/curated_scenarios.json`.
 
 **Audit Checklist:**
-- [ ] **10.1.1 Project Timeline in 1 Page:** Summarize Tasks 1–9 in plain language (what problem each task solved, what assumptions from `idea_proposal.md` had to be corrected, and exactly what Phase 4 skipped and why).
-- [ ] **10.1.2 Dataset & Trace-Mining Explainer:** Explain in plain English what `graphsyn.jsonl` (`14,730` tools) and `looptool_23k_messages.jsonl` (`21,468` tools) actually contain, why the other 8 subsets were dropped, how the strict `row_idx % 5` train/eval split works, and how `V1` exogenous-subtracted `FEEDS` mining recovers output→input dataflow when `outputSchema` is `0%`.
-- [ ] **10.1.3 Visual Graph Schema & Edge Meanings:** Draw a clean Mermaid diagram of all 5 node types (`Tool`, `Param`, `ParamKey`, `OutputKey`, `Domain`) and all 9 relationship types (`ACCEPTS`, `HAS_KEY`, `MENTIONS_PARAM_KEY`, `EMITS`, `FEEDS_PARAM`, `FEEDS`, `FOLLOWED_BY`, `CO_OCCURS`, `IN_DOMAIN`), explaining in one plain sentence what each one actually enables.
-- [ ] **10.1.4 Query Pack Overview (`Q1a/b/c`, `Q2`–`Q6`):** Give a concise high-level summary of what each query takes in and returns, and which consumer (Agent, Executor, Author) uses it *(deep algorithmic/mathematical audit of the retrieval logic happens in `10.3`)*.
-- [ ] **10.1.5 Codebase Dependency Map & Glossary:** Map how `tag_common.py` → `precompute_embeddings.py` → `ingest_mcp_graph.py` → `stores/*.rl` → `tag_planner.py` → `{eval_tag.py, tag_mcp_server.py, tag_demo_app.py}` connect, and include a concise jargon-free glossary.
+- [x] **10.1.1 Project Timeline in 1 Page:** Summarize Tasks 1–9 in plain language (what problem each task solved, what assumptions from `idea_proposal.md` had to be corrected, and exactly what Phase 4 skipped and why).
+- [x] **10.1.2 Dataset & Trace-Mining Explainer:** Explain in plain English what `graphsyn.jsonl` (`14,730` tools) and `looptool_23k_messages.jsonl` (`21,468` tools) actually contain, why the other 8 subsets were dropped, how the strict `row_idx % 5` train/eval split works, and how `V1` exogenous-subtracted `FEEDS` mining recovers output→input dataflow when `outputSchema` is `0%`.
+- [x] **10.1.3 Visual Graph Schema & Edge Meanings:** Draw a clean Mermaid diagram of all 5 node types (`Tool`, `Param`, `ParamKey`, `OutputKey`, `Domain`) and all 9 relationship types (`ACCEPTS`, `HAS_KEY`, `MENTIONS_PARAM_KEY`, `EMITS`, `FEEDS_PARAM`, `FEEDS`, `FOLLOWED_BY`, `CO_OCCURS`, `IN_DOMAIN`), explaining in one plain sentence what each one actually enables.
+- [x] **10.1.4 Query Pack Overview (`Q1a/b/c`, `Q2`–`Q6`):** Give a concise high-level summary of what each query takes in and returns, and which consumer (Agent, Executor, Author) uses it *(deep algorithmic/mathematical audit of the retrieval logic happens in `10.3`)*.
+- [x] **10.1.5 Codebase Dependency Map & Glossary:** Map how `tag_common.py` → `precompute_embeddings.py` → `ingest_mcp_graph.py` → `stores/*.rl` → `tag_planner.py` → `{eval_tag.py, tag_mcp_server.py, tag_demo_app.py}` connect, and include a concise jargon-free glossary.
 
 **Deliverable & Exit Gate:**
 - Create `audits/task10_01_system_explainer.md` (`Version: 1.0`, single session ID, changelog).
