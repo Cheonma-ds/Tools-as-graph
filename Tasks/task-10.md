@@ -1,10 +1,11 @@
 # Task 10: Multi-Session Full Project, Logic, Relate Capability & Web UI Audit Plan
 
-**Version:** `1.03`  
-**AGY CLI Session ID:** `d8370603-1628-4e4c-abf7-9555bb9aac05`  
+**Version:** `1.04`  
+**AGY CLI Session ID:** `d1705556-0ef4-4f1c-8264-6939363abbcb`  
 **Status:** `IN_PROGRESS`
 
 ## Changelog
+- `1.04` — Completed Sub-Task `10.6` ([audits/task10_06_webui_ux_audit.md](../audits/task10_06_webui_ux_audit.md)), delivering the 6-dimension Web UI UX teardown (with live port-8089 API evidence) and buildable redesign blueprint.
 - `1.03` — Completed Sub-Task `10.2` ([audits/task10_02_results_and_eval_audit.md](../audits/task10_02_results_and_eval_audit.md)), verifying all `N=300`/`N=500` metrics, cross-doc consistency, `8` curated scenario texts, sub-cohort 95% CIs, and Phase-4 runtime/recommendation.
 - `1.02` — Completed Sub-Task `10.1` ([audits/task10_01_system_explainer.md](../audits/task10_01_system_explainer.md)), covering the plain-English timeline (`Tasks 1–9`), dataset/`V1` trace-mining explainer, Relate schema diagram, `Q1–Q6` overview, dependency map, and glossary.
 - `1.01` — Added **Sub-Task 10.3 (Graph Retrieval Logic & Algorithmic Soundness Audit)** positioned directly after `10.1` (system explainer) and `10.2` (empirical results) with a strict evidence-proof bar against nitpicking; renumbered `10.3`–`10.6` to `10.4`–`10.7`, narrowed `10.4` to runtime/MCP/Code-Mode/code health so context stays even leaner, and added tiered git-branch execution guidance to `10.7`.
@@ -45,7 +46,7 @@ To prevent context overload and premature rewrites, every session executing a su
 | **10.3** | Graph Retrieval Logic & Algorithmic Soundness Audit ("How Does Graph Retrieval Work, and Are Any Flaws Proven to Hurt Results?") | [audits/task10_03_graph_logic_audit.md](../audits/task10_03_graph_logic_audit.md) | `~1,500` lines | `[ ]` Pending |
 | **10.4** | Live Runtime, MCP Server & Code-Mode Engineering Audit ("What Works vs. Fragile/Unwired?") | [audits/task10_04_runtime_and_code_audit.md](../audits/task10_04_runtime_and_code_audit.md) | `~1,500` lines | `[ ]` Pending |
 | **10.5** | Relate `v1.6.0` Capabilities Audit ("Used & Hidden in README" vs. "Unused & Worth Exploring") | [audits/task10_05_relate_capabilities_audit.md](../audits/task10_05_relate_capabilities_audit.md) | `~1,000` lines | `[ ]` Pending |
-| **10.6** | Local Web UI, Visual Narrative & Judge-UX Teardown ("Why It's Confusing + Redesign Blueprint") | [audits/task10_06_webui_ux_audit.md](../audits/task10_06_webui_ux_audit.md) | `~1,950` lines | `[ ]` Pending |
+| **10.6** | Local Web UI, Visual Narrative & Judge-UX Teardown ("Why It's Confusing + Redesign Blueprint") | [audits/task10_06_webui_ux_audit.md](../audits/task10_06_webui_ux_audit.md) | `~1,950` lines | `[x]` Done |
 | **10.7** | Master Synthesis, Devpost Checklist & Tiered Branch Action Plan (`Tasks 11+`) | [audits/task10_07_master_roadmap.md](../audits/task10_07_master_roadmap.md) | `~1,500` lines *(only `10.1`–`10.6` outputs)* | `[ ]` Pending |
 
 ---
@@ -234,14 +235,14 @@ Every logic finding in this audit **must** be classified into one of three bucke
 - Briefly launch `.venv/bin/python scripts/tag_demo_app.py --port 8089` (or inspect rendered HTML + sample `/api/health`, `/api/scenarios`, `/api/plan`, `/api/codemode`, `/api/audit` JSON responses via `httpx`/`curl`), then stop the server and verify `0` lingering `relate serve` processes.
 
 **Audit Checklist:**
-- [ ] **10.6.1 Brutally Honest UX Diagnosis (What's Broken Today):** Audit `scripts/tag_demo_app.py` across 6 dimensions with exact file/line evidence:
+- [x] **10.6.1 Brutally Honest UX Diagnosis (What's Broken Today):** Audit `scripts/tag_demo_app.py` across 6 dimensions with exact file/line evidence:
   1. **15-Second Comprehension Test:** If you land on `/` knowing nothing about `Q1a`/`Q1c`/`graphsyn`, can you immediately tell what problem is being solved? List every piece of unexplained jargon, raw ID, or cognitive dead-end.
   2. **Visual Hierarchy & Aesthetic Review:** Evaluate typography, spacing, card clutter, color overuse/contrast, layout density, and how `DESIGN.md` translated into actual rendered HTML/CSS.
   3. **Graph Visualization Audit:** Critique the SVG dependency graph—node overlaps, unreadable labels, edge type distinguishability (`FEEDS` vs `FOLLOWED_BY` vs `CO_OCCURS`), spatial layout of parallel stages vs sequential steps, and interactivity (hover, click, edge-layer toggles).
   4. **Side-by-Side Proof Audit:** Does the comparison between `FDR-Flat`, `FDR-Trace`, and `TAG` visually scream *"Flat search missed Tool X; Relate's graph found Tool X via Edge Y in Z ms"*—or is it buried in three similar-looking lists?
   5. **Consumer Flow Audit (Agent / Executor / Tool Author):** Do the tabs cleanly map to the 3 consumers in `idea_proposal.md`, and does Code-Mode visibly link graph stages to generated parallel/sequential code?
   6. **1–2 Minute Video Readiness:** Trace what a screen recording of the current UI looks like for 90 seconds—where would a judge get bored or lost?
-- [ ] **10.6.2 Concrete UI Redesign Blueprint:** Specify the exact target design before any rewrite starts:
+- [x] **10.6.2 Concrete UI Redesign Blueprint:** Specify the exact target design before any rewrite starts:
   - **Information architecture & screen wireframe** (ASCII layout for the Hero Workbench + tabs/drawers).
   - **Exact plain-English copy rewrites** (replacing raw internal labels like `Q1a`, `Q1c`, `ProdCov`, `in_deg` with judge-friendly labels + hover tooltips for technical identifiers).
   - **Interactive "Prove the Graph" mechanics** (e.g., live edge-layer toggles for *Typed Dataflow* / *Trace Sequences* / *Co-occurrence*; hover-linking DAG nodes ↔ Code-Mode lines; 1-click "What can consume this output?" hop explorer; collapsible Live Cypher + `PROFILE` Glass-Box drawer).
