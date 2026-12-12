@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tools as Graphs (TAG) — Live Relate v1.6.0 Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="5" cy="12" r="3" stroke="#D8B4FE" stroke-width="2" />
+            <circle cx="19" cy="6" r="3" stroke="#6EE7B7" stroke-width="2" />
+            <circle cx="19" cy="18" r="3" stroke="#7DD3FC" stroke-width="2" />
+            <path d="M8 10.8L16 7.2" stroke="#6EE7B7" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M8 13.2L16 16.8" stroke="#7DD3FC" stroke-width="1.7" stroke-dasharray="2.5 2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1>Tools as Graphs</h1>
+          <p>Relate v1.6.0 turns flat MCP tool catalogs into typed dataflow &amp; execution graphs.</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="seg-group" id="dataset-toggle" role="group" aria-label="Tool catalog dataset">
+          <button class="seg-btn active" data-dataset="looptool_23k" title="Store: stores/looptool_23k.rl (21,468 RapidAPI tools)">RapidAPI Catalog (21.5k)</button>
+          <button class="seg-btn" data-dataset="graphsyn" title="Store: stores/graphsyn.rl (14,730 multi-domain APIs)">Multi-Domain APIs (14.7k)</button>
+        </div>
+        <span class="pill mint" id="relate-status-pill" title="Connecting to Relate v1.6.0...">
+          <span class="pill-dot"></span> Connecting to Relate…
+        </span>
+        <button class="btn-glass" id="open-proof-btn" type="button" title="Inspect live Relate Cypher queries, Ontology 1.2.0 schema, and CLI verification commands">
+          <span class="mono">&gt;_</span> Live Relate Cypher <span class="badge plum" id="proof-btn-meta">0 queries</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Non-blocking Inline Error Banner -->
+    <div id="error-banner" class="error-banner hidden" role="alert">
+      <div id="error-banner-text"></div>
+      <button type="button" class="btn-ghost btn-sm" id="error-close-btn">Dismiss</button>
+    </div>
+
+    <!-- Primary Consumer-Aligned Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Workspace Views">
+      <button class="tab-btn active" data-tab="agent" role="tab" aria-selected="true">1. Agent Selection</button>
+      <button class="tab-btn" data-tab="codemode" role="tab" aria-selected="false">2. Code-Mode Executor</button>
+      <button class="tab-btn" data-tab="audit" role="tab" aria-selected="false">3. Tool Author Insights</button>
+      <button class="tab-btn" data-tab="eval" role="tab" aria-selected="false">4. Eval Scorecard (N=300)</button>
+    </nav>
+
+    <!-- Shared Compact Query Bar (Tabs 1 & 2) -->
+    <section class="panel query-panel" id="query-panel">
+      <div class="query-top-row">
+        <div class="scenario-field">
+          <div class="label-inline">
+            <label class="field-label" for="scenario-select">Held-Out Demo Scenario</label>
+            <label class="check-inline" title="Show raw mid-conversation presets from the evaluation set">
+              <input type="checkbox" id="show-raw-presets" />
+              <span>Show raw multi-turn presets</span>
+            </label>
+          </div>
+          <select id="scenario-select"></select>
+        </div>
+
+        <details class="search-options">
+          <summary class="btn-ghost">Search Options</summary>
+          <div class="search-options-popover">
+            <div>
+              <label class="field-label" for="mode-toggle">Initial Matcher (Q1)</label>
+              <div class="seg-group" id="mode-toggle">
+                <button class="seg-btn active" data-mode="hybrid" type="button" title="Hybrid fulltext + vector seed retrieval">Hybrid</button>
+                <button class="seg-btn" data-mode="vec" type="button" title="Vector-only seed retrieval">Vector-Only</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="k-select">Top-K Budget</label>
+              <select id="k-select">
+                <option value="10" selected>k = 10</option>
+                <option value="15">k = 15</option>
+                <option value="20">k = 20</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <div class="run-wrap">
+          <button class="btn-primary" id="run-btn" type="button">Run Graph Plan</button>
+        </div>
+      </div>
+
+      <div class="prompt-row">
+        <textarea id="query-input" rows="2" placeholder="Describe a multi-step task across tools (Ctrl/Cmd+Enter to run)..."></textarea>
+      </div>
+
+      <!-- Compact 1-Row Story Bar -->
+      <div id="story-bar" class="story-bar hidden">
+        <span class="story-pill rose" id="story-miss">Flat missed</span>
+        <span class="story-summary" id="story-summary"></span>
+        <span class="story-pill mint" id="story-fix">TAG found</span>
+      </div>
+    </section>
+
+    <!-- TAB 1: Agent Selection (Graph-First Hero Workbench) -->
+    <section id="tab-agent">
+      <div class="kpi-grid" id="plan-kpis"></div>
+
+      <div class="hero-workbench">
+        <!-- Left (62%): Interactive Relate Dependency Graph -->
+        <div class="panel graph-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Relate Dependency Graph</h2>
+              <div class="col-sub">Left-to-right execution stages connected by typed output-to-input edges</div>
+            </div>
+            <div class="seg-group" id="graph-scope-toggle" role="group" aria-label="Graph scope">
+              <button class="seg-btn active" data-scope="chain" type="button">Connected Subgraph</button>
+              <button class="seg-btn" data-scope="all" type="button">All Top-K</button>
+            </div>
+          </div>
+
+          <div class="edge-toolbar" id="edge-layer-controls">
+            <label class="layer-check mint">
+              <input type="checkbox" id="layer-feeds" checked />
+              <span class="swatch mint-solid"></span>
+              <span>Typed Dataflow (<span class="mono">FEEDS</span>)</span>
+            </label>
+            <label class="layer-check sky">
+              <input type="checkbox" id="layer-followed" checked />
+              <span class="swatch sky-dash"></span>
+              <span>Trace Sequence (<span class="mono">FOLLOWED_BY</span>)</span>
+            </label>
+            <label class="layer-check plum">
+              <input type="checkbox" id="layer-cooccurs" />
+              <span class="swatch plum-dot"></span>
+              <span>Parallel Peers (<span class="mono">CO_OCCURS</span>)</span>
+            </label>
+          </div>
+
+          <div class="svg-wrap" id="graph-svg-wrap"></div>
+
+          <div class="node-inspector" id="node-inspector">
+            <div class="inspector-empty">Click any node in the graph to inspect incoming producers, outgoing consumers, historical reliability, and Code-Mode selection.</div>
+          </div>
+
+          <div class="graph-footer">
+            <span class="col-sub" id="selected-count-label">0 tools selected for Code-Mode</span>
+            <button class="btn-primary" id="compile-chain-btn" type="button">Compile Chain to Code-Mode &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Right (38%): Why Relate's Graph Beat Flat Search -->
+        <div class="panel diff-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Why Graph Beat Flat Search</h2>
+              <div class="col-sub">Tools recovered via dataflow &amp; trace links</div>
+            </div>
+            <div class="seg-group" id="baseline-toggle" role="group" aria-label="Baseline comparison">
+              <button class="seg-btn active" data-baseline="fdr_flat" type="button" title="Compare against Flat Description Search (FDR-Flat Q1a)">vs. Flat Search</button>
+              <button class="seg-btn" data-baseline="fdr_trace" type="button" title="Compare against Flat Search + Trace Popularity (FDR-Trace Q1c)">vs. Flat + Trace</button>
+            </div>
+          </div>
+
+          <div id="diff-missed-box" class="miss-strip hidden"></div>
+
+          <div class="diff-group">
+            <div class="diff-group-label" style="color: var(--mint);">Rescued by Relate Graph</div>
+            <div id="diff-rescued-list" class="diff-list"></div>
+          </div>
+
+          <div class="diff-group">
+            <div class="diff-group-label">Direct Matches (Also in Baseline)</div>
+            <div id="diff-direct-list" class="diff-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expandable Full Top-K Comparison -->
+      <details class="panel compare-details" id="full-compare-details">
+        <summary class="compare-summary">
+          <span>Compare Full Top-K Lists (Flat Description Search vs. Flat + Trace Popularity vs. TAG Graph Planner)</span>
+          <span class="badge">Expand Top-K</span>
+        </summary>
+        <div class="compare-grid" style="margin-top: 14px;">
+          <div class="col-card">
+            <div class="col-head">
+              <div>
+                <h3 title="Baseline FDR-Flat (Q1a): zero trace history">Flat Description Search</h3>
+                <div class="col-sub">Text + vector similarity only</div>
+              </div>
+              <span class="pill" id="flat-meta-pill">0 tok</span>
+            </div>
+            <div id="flat-miss-strip" class="miss-strip hidden"></div>
+            <div id="flat-list" class="tool-list"></div>
+          </div>
+
+          <div class="col-card">
+            <div class="col-head">
+              <div>
+                <h3 title="Baseline FDR-Trace (Q1c): description + trace text & call frequency">Flat + Trace Popularity</h3>
+                <div class="col-sub">Flat search boosted by trace stats</div>
+              </div>
+              <span class="pill" id="trace-meta-pill">0 tok</span>
+            </div>
+            <div id="trace-miss-strip" class="miss-strip hidden"></div>
+            <div id="trace-list" class="tool-list"></div>
+          </div>
+
+          <div class="col-card tag-highlight">
+            <div class="col-head">
+              <div>
+                <h3 style="color: var(--plum);" title="Relate Q1b seeds + Q2 graph bridge + Q3 param producer + Q4 DAG staging">TAG Graph Planner</h3>
+                <div class="col-sub">Dataflow + trace graph traversal</div>
+              </div>
+              <span class="pill plum" id="tag-meta-pill">0 tok</span>
+            </div>
+            <div id="tag-list" class="tool-list"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 2: Code-Mode Executor (Focused DAG-to-Python Compiler) -->
+    <section id="tab-codemode" class="hidden">
+      <div class="panel cm-toolbar">
+        <div class="cm-toolbar-top">
+          <div>
+            <h2 class="section-title">Focused Code-Mode Compiler</h2>
+            <div class="col-sub">Compiles only your selected tool chain into staged <span class="mono">asyncio.gather</span> Python with verified <span class="mono">OutputKey &rarr; Param</span> bindings</div>
+          </div>
+          <div class="cm-scope-actions">
+            <span class="pill mint" id="cm-latency-pill">Compiled in — ms</span>
+            <div class="seg-group" id="cm-scope-group">
+              <button class="seg-btn active" id="cm-scope-chain" data-cm-scope="chain" type="button">Connected Chain</button>
+              <button class="seg-btn hidden" id="cm-scope-gold" data-cm-scope="gold" type="button">Eval Gold Chain</button>
+              <button class="seg-btn" id="cm-scope-all" data-cm-scope="all" type="button">All Top-K</button>
+            </div>
+          </div>
+        </div>
+        <div class="cm-chip-selector">
+          <span class="field-label" style="margin:0;">Active Tools (click to toggle):</span>
+          <div class="chip-wrap" id="cm-tool-chips"></div>
+        </div>
+      </div>
+
+      <div class="cm-split">
+        <div class="cm-left">
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">Execution Stages</h3>
+                <div class="col-sub">Independent calls grouped into parallel waves; dependent calls wait for upstream outputs</div>
+              </div>
+            </div>
+            <div id="cm-stages"></div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">Verified Typed Dataflow Bindings</h3>
+                <div class="col-sub">Hover any binding row to highlight the exact line in the generated Python</div>
+              </div>
+            </div>
+            <div class="table-wrap" id="cm-bindings-wrap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">User Inputs Needed &amp; Safety Checks</h3>
+                <div class="col-sub">Required parameters not produced upstream (from <span class="mono">inputs[...]</span>) plus reliability warnings</div>
+              </div>
+            </div>
+            <div id="cm-inputs-wrap"></div>
+            <div id="cm-warnings-wrap" style="margin-top: 12px;"></div>
+            <div style="margin-top: 14px;">
+              <label class="field-label">Unordered Flat Search Contrast (no stages, no dataflow wiring, no reliability checks)</label>
+              <div class="chip-wrap" id="cm-fdr-contrast"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel cm-code-panel">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">Generated Python Code-Mode Skeleton</h3>
+              <div class="col-sub">Deterministic <span class="mono">execute_pipeline(ctx, inputs)</span> generated directly from Relate subgraph</div>
+            </div>
+            <button class="btn-ghost" id="copy-py-btn" type="button">Copy Python</button>
+          </div>
+          <div class="code-viewer" id="cm-python-code"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Tool Author Insights (Live Q6 Audit) -->
+    <section id="tab-audit" class="hidden">
+      <div class="kpi-grid" id="audit-kpis"></div>
+
+      <div class="panel audit-toolbar">
+        <div class="audit-filter-wrap">
+          <label class="field-label" for="audit-filter-input">Filter Tool Author Insights</label>
+          <input id="audit-filter-input" type="text" placeholder="Filter by tool name, provider, category, or dataflow key..." />
+        </div>
+        <button class="btn-ghost" id="refresh-audit-btn" type="button">Refresh Live Audit</button>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">1. Which unreliable tools break downstream pipelines?</h2>
+            <div class="col-sub">High-error producers (&ge; 30% failure rate, min 5 calls) blocking downstream typed consumers</div>
+          </div>
+        </div>
+        <div class="table-wrap" id="audit-bottlenecks"></div>
+      </div>
+
+      <div class="split-2">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">2. Which recurring chains should be fused or cached?</h2>
+              <div class="col-sub">High-support tool pairs observed &ge; 3 times in training traces</div>
+            </div>
+          </div>
+          <div class="table-wrap" id="audit-hot-chains"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">3. Which catalog tools are never called?</h2>
+              <div class="col-sub">Tools with zero observed invocations in training traces</div>
+            </div>
+            <div class="seg-group" id="uncalled-filter-toggle">
+              <button class="seg-btn active" data-uncalled="all" type="button">All</button>
+              <button class="seg-btn" data-uncalled="dead" type="button">Dead-Ends</button>
+              <button class="seg-btn" data-uncalled="linked" type="button">Schema-Linked</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="audit-uncalled"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Honest Eval Scorecard (N=300) -->
+    <section id="tab-eval" class="hidden">
+      <div class="panel eval-header-panel">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <h2 class="section-title">Held-Out Benchmark Scorecard (N=300 Episodes / Store)</h2>
+            <div class="col-sub">Verified strided evaluation across held-out episodes (<span class="mono">row_idx % 5 == 0</span>) comparing TAG vs. Flat Search &amp; Multi-Turn Retry</div>
+          </div>
+          <div class="eval-controls">
+            <div class="seg-group" id="eval-dataset-toggle">
+              <button class="seg-btn active" data-eval-ds="looptool_23k" type="button">RapidAPI Catalog (21.5k)</button>
+              <button class="seg-btn" data-eval-ds="graphsyn" type="button">Multi-Domain APIs (14.7k)</button>
+            </div>
+            <div class="seg-group" id="eval-mode-toggle">
+              <button class="seg-btn active" data-eval-mode="hybrid" type="button">Hybrid (Text + Vector)</button>
+              <button class="seg-btn" data-eval-mode="vec" type="button">Vector-Only</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="eval-kpis"></div>
+
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Full Regime Comparison</h3>
+            <div class="col-sub">Exact metrics from <span class="mono">audits/task8_smoke_eval.md</span> &amp; <span class="mono">audits/task10_02_results_and_eval_audit.md</span></div>
+          </div>
+        </div>
+        <div class="table-wrap" id="eval-table-wrap"></div>
+      </div>
+
+      <div class="panel caveats-panel">
+        <h3 class="section-title" style="color: var(--sky);">Methodology &amp; Honest Caveats</h3>
+        <ul class="caveats-list">
+          <li><strong>Sample size &amp; sub-cohorts:</strong> Results reflect <strong>N=300</strong> evenly strided held-out episodes per dataset (from 4,971 <span class="mono">graphsyn</span> and 4,247 <span class="mono">looptool_23k</span> total eval episodes). Smaller sub-cohorts such as <span class="mono">looptool_23k</span> <span class="mono">ProdCov Req@10</span> (<span class="mono">n=9</span>) and <span class="mono">L&gt;=2</span> (<span class="mono">n=44</span>) carry wider confidence intervals until a full Phase-4 sweep (<span class="mono">--limit 0</span>) is run.</li>
+          <li><strong>Latency scope:</strong> Warm P50/P95 timings measure persistent <span class="mono">httpx</span> Relate v1.6.0 query round-trips on exact <span class="mono">FLOAT32</span> (<span class="mono">NONE</span>) vector indexes and exclude query embedding inference. <span class="mono">looptool_23k</span> (<span class="mono">vec</span>) P95 is <span class="mono">27.36 ms</span> (above the <span class="mono">&lt;20 ms</span> target; <span class="mono">graphsyn</span> passes at <span class="mono">18.64 ms</span>).</li>
+          <li><strong>Remaining misses:</strong> Across <span class="mono">N=300</span> hybrid runs, 49% (<span class="mono">looptool_23k</span>) to 59% (<span class="mono">graphsyn</span>) of multi-tool episodes still miss full chain recall at <span class="mono">k=10</span>, mostly due to zero-seed semantic misses or fusion rank cutoffs.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- Global Slide-Over Live Relate Glass-Box Drawer -->
+  <div id="proof-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="proof-drawer" class="drawer-panel hidden" aria-label="Live Relate Proof Drawer">
+    <div class="drawer-head">
+      <div>
+        <h2>Live Relate v1.6.0 Proof</h2>
+        <div class="col-sub">Parameterized Cypher trace, Ontology 1.2.0 schema, and CLI reproduction</div>
+      </div>
+      <button class="btn-ghost" id="close-proof-btn" type="button">Close</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <div class="section-head">
+          <h3 class="section-title">Active Parameterized Cypher Trace</h3>
+          <div class="seg-group" id="proof-source-toggle">
+            <button class="seg-btn active" data-proof-src="plan" type="button">Agent Plan</button>
+            <button class="seg-btn" data-proof-src="codemode" type="button">Code-Mode</button>
+            <button class="seg-btn" data-proof-src="audit" type="button">Tool Audit</button>
+          </div>
+        </div>
+        <div id="proof-trace-list"></div>
+      </div>
+
+      <div class="drawer-section">
+        <h3 class="section-title" style="margin-bottom:8px;">Ontology 1.2.0 Graph Schema</h3>
+        <div class="svg-wrap" id="proof-ontology-svg"></div>
+        <div id="proof-ontology-meta" class="ontology-meta"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-head">
+          <h3 class="section-title">Direct Terminal &amp; MCP Verification</h3>
+          <button class="btn-ghost btn-sm" id="copy-cli-btn" type="button">Copy Commands</button>
+        </div>
+        <pre class="code-box" id="proof-cli-commands"></pre>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

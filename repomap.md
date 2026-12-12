@@ -1,9 +1,11 @@
 # Repository Map (`TAG`)
 
-**Version:** `1.13`  
+**Version:** `1.15`  
 **AGY CLI Session ID:** `d1705556-0ef4-4f1c-8264-6939363abbcb`
 
 ## Changelog
+- `1.15` — Added `demo/static/{index.html,styles.css,app.js}` and updated `scripts/tag_demo_app.py` summary after rebuilding the Web UI into the Graph-First Story Workbench (`audits/task10_06_webui_ux_audit.md` blueprint).
+- `1.14` — Synced `README.md` (`v1.02`) summary after rewriting it in plain, judge-readable language with a real Flat vs. Graph walkthrough, benchmark methodology, dataset citations, and glossary.
 - `1.13` — Added `audits/task10_06_webui_ux_audit.md` (Sub-Task `10.6` Web UI UX teardown and redesign blueprint) and updated `Tasks/task-10.md` (`v1.04`, `10.6` marked Done).
 - `1.12` — Added `audits/task10_02_results_and_eval_audit.md` (Sub-Task `10.2` results, curated scenarios, and Phase-4 audit) and updated `Tasks/task-10.md` (`v1.03`, `10.2` marked Done).
 - `1.11` — Added `audits/task10_01_system_explainer.md` (Sub-Task `10.1` plain-English system explainer) and updated `Tasks/task-10.md` (`v1.02`, `10.1` marked Done).
@@ -50,7 +52,7 @@ TAG/
 ### Root
 - `AGENTS.md` — Project-wide agent contract (`v1.03`) covering documentation versioning, required reading, `repomap.md` maintenance, Relate v1.6.0 rules, Phase 5 setup/run commands, hackathon criteria, code quality, and git workflow.
 - `DESIGN.md` — Nordic Plum dark-mode design system tokens (colors, typography, spacing, radii, motion) governing the interactive Web UI.
-- `README.md` — Judge-ready root guide with problem framing, Relate schema connectivity, `N=300` verified results, Web UI / MCP launch commands, and direct `.rl` inspection snippets.
+- `README.md` — Judge-friendly root guide (`v1.02`) with a plain-English Flat Search vs. Tools as Graphs walkthrough, dataset role & BibTeX citations, benchmark methodology & verified results, Relate schema/mode rationale, setup/run commands, and a quick glossary.
 - `.gitignore` — Excludes large raw JSONL trace files (`2.2 GB`), `.venv/`, `cache/`, intermediate `stores/*_db/` directories, Python bytecode caches, and Relate lock markers while tracking `stores/*.rl`.
 - `repomap.md` — Canonical repository map listing where every file lives, why it sits there, and a one-line summary.
 - `idea_proposal.md` — Original proposal defining Tools as Graphs (TAG), its three consumers (agent, tool author, executor), and why RelateDB fits.
@@ -71,6 +73,9 @@ TAG/
 
 ### `demo/` & `stores/` — Curated Fixtures & Portable Relate Bundles
 - `demo/curated_scenarios.json` — Eight curated held-out `graphsyn` and `looptool_23k` scenarios with precomputed `384`-dim BGE-v1.5 query vectors and failure/fix explanations.
+- `demo/static/index.html` — Graph-First Story Workbench HTML5 shell (Agent Selection, Code-Mode Executor, Tool Author Insights, Eval Scorecard, and Live Relate Proof drawer).
+- `demo/static/styles.css` — Nordic Plum dark-mode stylesheet enforcing strict 1-color-1-meaning semantic tokens and responsive graph/code layouts.
+- `demo/static/app.js` — Interactive frontend controller, zero-occlusion SVG dependency graph renderer, focused Code-Mode compiler UI, Q6 audit filters, and `N=300` scorecard.
 - `stores/graphsyn.rl` — Persistent portable Relate `v1.6.0` bundle (`45.07 MB`, `14,730` tools, Ontology `1.2.0`) for zero-setup clone-and-run execution.
 - `stores/looptool_23k.rl` — Persistent portable Relate `v1.6.0` bundle (`63.86 MB`, `21,468` tools, Ontology `1.2.0`) for zero-setup clone-and-run execution.
 
@@ -106,7 +111,7 @@ TAG/
 - `scripts/ingest_mcp_graph.py` — Loads TAG graphs into Relate `v1.6.0` directory stores (`UNIQUE` constraints, `'NONE'` vector + fulltext indexes, Ontology `1.2.0`), clones `.rl` bundles, and verifies counts/`Q1`–`Q6`.
 - `scripts/tag_planner.py` — Shared Task 8 Cypher/fusion/DAG planner, Relate `.rl` store pool, lazy 3-tier query embedder (`--embed-worker`), Code-Mode compiler, and Q6 health auditor.
 - `scripts/tag_mcp_server.py` — Phase 5 `mcp 2.x` (`MCPServer`) exposing `plan_tools`, `compile_codemode_skeleton`, and `audit_tool_graph` over `stdio` or `streamable-http` on live `.rl` stores.
-- `scripts/tag_demo_app.py` — Starlette + Uvicorn Nordic Plum Web UI (`http://127.0.0.1:8080`) comparing `FDR-Flat`, `FDR-Trace`, and `TAG` alongside Code-Mode DAGs, Q6 health audits, and live Cypher proof.
+- `scripts/tag_demo_app.py` — Thin Starlette + Uvicorn server with startup query warmup serving the `demo/static/` Graph-First Story Workbench (`http://127.0.0.1:8080`) over live `stores/*.rl`.
 - `scripts/eval_tag.py` — Phase 3/4 evaluation harness (sharing `tag_planner.py`) implementing Regime 1 (`FDR-Flat`, `FDR-Trace`, `Schema-Only TAG`, `Trace-Enriched TAG`), Regime 2 (`FDR-Iterative`), and warm Relate latency benchmarks.
 - `scripts/audit_to_tool_call.py` — Streams all 10 `to-tool-call-datasets` JSONLs to measure schema, reuse, sequence, and prompt-subtracted `FEEDS` statistics.
 - `scripts/audit_feeds_precision.py` — Extracts key-preserving train `FEEDS` matches, computes value DFs, and builds the 70-edge stratified review sample.
