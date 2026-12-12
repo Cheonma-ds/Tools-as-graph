@@ -1,9 +1,11 @@
 # Repository Map (`TAG`)
 
-**Version:** `1.08`  
-**AGY CLI Session ID:** `6ee48675-c2d8-4284-ae21-6239cbb385f4`
+**Version:** `1.10`  
+**AGY CLI Session ID:** `55e95481-897d-48b9-9906-5cbee1401a48`
 
 ## Changelog
+- `1.10` — Synced `Tasks/task-10.md` (`v1.01`) summary to reflect the 7-session audit plan (`10.1`–`10.7`) with the evidence-backed Graph Retrieval Logic & Algorithmic Soundness Audit (`10.3`).
+- `1.09` — Added `Tasks/task-10.md` defining the 6-session full project, Relate `v1.6.0` capability, and Web UI UX audit plan (`10.1`–`10.6`).
 - `1.08` — Synced `AGENTS.md` (`v1.03`), `plan.md` (`v1.07`), and `docs/tag_queries.md` (`v1.06`) summaries after marking Phase 4 deferred on Task 8 evidence and Phase 5 `DONE`.
 - `1.07` — Added Phase 5 deliverables (`DESIGN.md`, `README.md`, `Tasks/task-9.md`, `demo/curated_scenarios.json`, `scripts/tag_planner.py`, `scripts/tag_mcp_server.py`, `scripts/tag_demo_app.py`), tracked persistent `stores/*.rl` bundles (`stores/*_db/` ignored via `.gitignore`), and updated `scripts/eval_tag.py` summary to share `tag_planner.py`.
 - `1.06` — Synced `plan.md` (`v1.06`), `docs/eval_protocol.md` (`v1.02`), and `docs/tag_queries.md` (`v1.05`) summaries with `Relate v1.6.0`, Phase 2–3 completion, and Task 8 updates.
@@ -62,6 +64,7 @@ TAG/
 - `Tasks/task-7.md` — Task 7 specification and verification checklist for implementing Phase 3 (`scripts/eval_tag.py`).
 - `Tasks/task-8.md` — Task 8 specification and verification record fixing Phase 3's four retrieval/ranking flaws (`Q1b`, `Q2`/`Q5`, score-aware fusion, `Q4` `healthier_alts`) prior to Phase 4.
 - `Tasks/task-9.md` — Task 9 specification and verification record for the Phase 5 judge-ready prototype (Web UI, `mcp 2.x` server, curated scenarios, and `.rl` bundle shipping).
+- `Tasks/task-10.md` — Task 10 multi-session master audit plan (`10.1`–`10.7`) covering plain-English system explanation, benchmark/Phase-4 verification, evidence-backed graph retrieval logic audit, live runtime/code audit, Relate `v1.6.0` capability gap matrix, Web UI UX teardown/redesign blueprint, and tiered branch action plan.
 
 ### `demo/` & `stores/` — Curated Fixtures & Portable Relate Bundles
 - `demo/curated_scenarios.json` — Eight curated held-out `graphsyn` and `looptool_23k` scenarios with precomputed `384`-dim BGE-v1.5 query vectors and failure/fix explanations.
