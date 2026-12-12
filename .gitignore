@@ -22,3 +22,7 @@ __pycache__/
 # Persistent single-file .rl bundles (stores/*.rl) are intentionally tracked for clone-and-run
 cache/
 stores/*_db/
+
+# Internal task logs and Task 10 working audit notes (kept locally, excluded from Git)
+Tasks/
+audits/task10_*.md

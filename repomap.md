@@ -1,9 +1,10 @@
 # Repository Map (`TAG`)
 
-**Version:** `1.15`  
-**AGY CLI Session ID:** `d1705556-0ef4-4f1c-8264-6939363abbcb`
+**Version:** `1.16`  
+**AGY CLI Session ID:** `55e95481-897d-48b9-9906-5cbee1401a48`
 
 ## Changelog
+- `1.16` — Gitignored and untracked `Tasks/` and `audits/task10_*.md`, updated `.gitignore`, and replaced `trace_datasets/to-tool-call-datasets/README.md` with a concise public-dataset usage and citation guide.
 - `1.15` — Added `demo/static/{index.html,styles.css,app.js}` and updated `scripts/tag_demo_app.py` summary after rebuilding the Web UI into the Graph-First Story Workbench (`audits/task10_06_webui_ux_audit.md` blueprint).
 - `1.14` — Synced `README.md` (`v1.02`) summary after rewriting it in plain, judge-readable language with a real Flat vs. Graph walkthrough, benchmark methodology, dataset citations, and glossary.
 - `1.13` — Added `audits/task10_06_webui_ux_audit.md` (Sub-Task `10.6` Web UI UX teardown and redesign blueprint) and updated `Tasks/task-10.md` (`v1.04`, `10.6` marked Done).
@@ -30,13 +31,13 @@ TAG/
 ├── AGENTS.md                        # Mandatory project rules, reading guide, setup, hackathon criteria, and git/code contracts
 ├── DESIGN.md                        # Nordic Plum dark-mode design system specification for the Phase 5 Web UI
 ├── README.md                        # Clone-and-run guide, problem framing, schema summary, and verified benchmarks
-├── .gitignore                       # Ignores 2.2 GB raw JSONLs, Python caches/venvs, cache/, stores/*_db/, and Relate locks
+├── .gitignore                       # Ignores raw JSONLs, Tasks/, audits/task10_*.md, venvs/caches, cache/, stores/*_db/, and Relate locks
 ├── repomap.md                       # Living index of every tracked file's location, purpose, and one-line summary
 ├── idea_proposal.md                 # Original product vision and thesis for Tools as Graphs on Relate
 ├── plan.md                          # Master validation and 5-phase build plan with audited metrics and Go/Pivot/Stop gates
 ├── relate-1.6.0-release-notes.md    # Official Relate v1.6.0 GitHub release notes pinned as the engine contract reference
-├── Tasks/                           # Phase-0 through Phase-5 task specs and completion records
-├── demo/                            # Curated eval scenarios with precomputed 384-dim query vectors for zero-PyTorch presets
+├── Tasks/                           # Internal task specs and completion logs (gitignored)
+├── demo/                            # Curated eval scenarios (`curated_scenarios.json`) and Web UI static assets (`static/`)
 ├── docs/                            # Normative graph schema, Cypher query pack, and evaluation protocol specs
 ├── audits/                          # Deterministic empirical audit reports (Markdown) and raw benchmark measurements (JSON)
 ├── scripts/                         # Executable Python audit, ingestion, planner, MCP server, Web UI, and eval scripts
@@ -53,23 +54,11 @@ TAG/
 - `AGENTS.md` — Project-wide agent contract (`v1.03`) covering documentation versioning, required reading, `repomap.md` maintenance, Relate v1.6.0 rules, Phase 5 setup/run commands, hackathon criteria, code quality, and git workflow.
 - `DESIGN.md` — Nordic Plum dark-mode design system tokens (colors, typography, spacing, radii, motion) governing the interactive Web UI.
 - `README.md` — Judge-friendly root guide (`v1.02`) with a plain-English Flat Search vs. Tools as Graphs walkthrough, dataset role & BibTeX citations, benchmark methodology & verified results, Relate schema/mode rationale, setup/run commands, and a quick glossary.
-- `.gitignore` — Excludes large raw JSONL trace files (`2.2 GB`), `.venv/`, `cache/`, intermediate `stores/*_db/` directories, Python bytecode caches, and Relate lock markers while tracking `stores/*.rl`.
+- `.gitignore` — Excludes large raw JSONL trace files (`2.2 GB`), internal `Tasks/` and `audits/task10_*.md` notes, `.venv/`, `cache/`, intermediate `stores/*_db/` directories, Python bytecode caches, and Relate lock markers while tracking `stores/*.rl` and `demo/`.
 - `repomap.md` — Canonical repository map listing where every file lives, why it sits there, and a one-line summary.
 - `idea_proposal.md` — Original proposal defining Tools as Graphs (TAG), its three consumers (agent, tool author, executor), and why RelateDB fits.
 - `plan.md` — Master validation and build plan (`v1.07`) aligned to `Relate v1.6.0` / Ontology `1.2.0`, marking Phases 1–3 and Phase 5 `DONE` (Phase 4 full sweep deferred on Task 8 `N=300` `Strong Go` evidence).
 - `relate-1.6.0-release-notes.md` — Verbatim GitHub release notes for Relate `v1.6.0` documenting breaking changes, Cypher conformance, and performance/storage updates.
-
-### `Tasks/` — Task Specifications & Audit Logs
-- `Tasks/task-1.md` — Task 1 record selecting `graphsyn.jsonl` and `looptool_23k_messages.jsonl` after auditing all 10 `to-tool-call-datasets` corpora.
-- `Tasks/task-2.md` — Task 2 record documenting `V1` exogenous-subtracted `FEEDS` precision audit, confidence formula, and scoped `schema_match`.
-- `Tasks/task-3.md` — Task 3 record finalizing the dual-level Relate schema, user-turn episode units, and Cypher query/eval specs.
-- `Tasks/task-4.md` — Task 4 record summarizing Relate `v1.5.0` surface verification (`--http`, `--mcp`, `--read-only=live`, `clone`, ontology).
-- `Tasks/task-5.md` — Task 5 checklist closing 9 pre-implementation documentation bugs and empirical scale/runtime/coverage assumptions.
-- `Tasks/task-6.md` — Task 6 record detailing the Relate `v1.5.0` → `v1.6.0` upgrade, live surface/query verification, and engineering findings for Phases 2–5.
-- `Tasks/task-7.md` — Task 7 specification and verification checklist for implementing Phase 3 (`scripts/eval_tag.py`).
-- `Tasks/task-8.md` — Task 8 specification and verification record fixing Phase 3's four retrieval/ranking flaws (`Q1b`, `Q2`/`Q5`, score-aware fusion, `Q4` `healthier_alts`) prior to Phase 4.
-- `Tasks/task-9.md` — Task 9 specification and verification record for the Phase 5 judge-ready prototype (Web UI, `mcp 2.x` server, curated scenarios, and `.rl` bundle shipping).
-- `Tasks/task-10.md` — Task 10 multi-session master audit plan (`10.1`–`10.7`) covering plain-English system explanation, benchmark/Phase-4 verification, evidence-backed graph retrieval logic audit, live runtime/code audit, Relate `v1.6.0` capability gap matrix, Web UI UX teardown/redesign blueprint, and tiered branch action plan.
 
 ### `demo/` & `stores/` — Curated Fixtures & Portable Relate Bundles
 - `demo/curated_scenarios.json` — Eight curated held-out `graphsyn` and `looptool_23k` scenarios with precomputed `384`-dim BGE-v1.5 query vectors and failure/fix explanations.
@@ -101,9 +90,6 @@ TAG/
 - `audits/phase3_smoke_eval.json` — Raw Phase 3 smoke evaluation metrics, cohort checks, diagnostics, and 500-query latency percentiles generated by `scripts/eval_tag.py`.
 - `audits/task8_smoke_eval.md` — Task 8 300-episode verification report and side-by-side deltas vs. `FDR-Flat`, `FDR-Trace`, `FDR-Iterative`, and Phase 3 across `graphsyn.rl` and `looptool_23k.rl`.
 - `audits/task8_smoke_eval.json` — Raw Task 8 300-episode evaluation metrics, stage-retention diagnostics, and 500-query warm Relate latency percentiles generated by `scripts/eval_tag.py`.
-- `audits/task10_01_system_explainer.md` — Sub-Task 10.1 plain-English architecture, dataset/V1 trace-mining, Relate graph schema, Q1–Q6 overview, codebase dependency map, and glossary.
-- `audits/task10_02_results_and_eval_audit.md` — Sub-Task 10.2 audit translating all metrics, separating wins from caveats, verifying cross-doc consistency, critiquing curated scenarios, and assessing Phase-4 CIs/runtime.
-- `audits/task10_06_webui_ux_audit.md` — Sub-Task 10.6 6-dimension Web UI UX teardown (backed by live port-8089 API inspection) and buildable redesign blueprint, plain-English copy map, 90-second video flow, and cut list.
 
 ### `scripts/` — Audit, Ingestion & Benchmark Python Scripts
 - `scripts/tag_common.py` — Shared corpus parser, strict `row_idx % 5` train/eval splitter, `V1` trace miner, Ontology `1.2.0` spec, and persistent Relate HTTP v2 client.
@@ -123,5 +109,5 @@ TAG/
 - `scripts/profile_relate_queries.py` — Profiles `EXPLAIN` plans and latencies for `UNWIND` vs. `IN` seeks and `tool_ft` index variants at `14.7k` scale.
 
 ### `trace_datasets/` — Local Benchmark Corpora
-- `trace_datasets/to-tool-call-datasets/README.md` — Upstream dataset card documenting the 10 Qwen3-format tool-call subsets from HuggingFace.
+- `trace_datasets/to-tool-call-datasets/README.md` — Concise note documenting the public Hugging Face dataset (`zhangdw/to-tool-call-datasets`), how TAG splits and uses `graphsyn.jsonl` and `looptool_23k_messages.jsonl`, download commands, and citations.
 - `trace_datasets/to-tool-call-datasets/*.jsonl` — Ten local JSONL files (`2.2 GB` total, gitignored), with `graphsyn.jsonl` and `looptool_23k_messages.jsonl` selected as primary TAG benchmarks.
